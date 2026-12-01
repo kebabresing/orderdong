@@ -9,6 +9,6 @@ export const APP_CONFIG = {
   defaultWifiUsername: 'kopikenangan',
   // Paste link CSV dari Google Sheets (File -> Bagikan -> Publikasikan ke web -> pilih format CSV)
   // Kosongkan '' jika ingin pakai data menu bawaan dari src/data/products.ts
-  googleSheetCsvUrl: '',
+  googleSheetCsvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTozIF1EGldobGu4HMPOPNyPLQZGo3Yz-ciIBrfyCjOXFIJtjNgzdt5vTmYOD5zDZr8fp5GrZlvnfLk/pub?output=csv',
   disclaimer: 'Website replika untuk pembelajaran dan pengembangan — bukan website resmi Jasdor atau Kopi Kenangan.'
 };
