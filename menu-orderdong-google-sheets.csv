@@ -1,0 +1,85 @@
+﻿id,name,category,price,active,is_new,description,image
+new-bluebericano,Bluebericano,Baru!,19000,YA,YA,Perpaduan segar espresso khas Kopi Kenangan dengan sirup blueberry manis asam,/products/bluebericano.png
+new-strawbericano,Strawbericano,Baru!,19000,YA,YA,Espresso khas Kopi Kenangan dipadukan dengan kesegaran rasa stroberi,/products/strawbericano.png
+new-creamy-cheesecake-latte,Creamy Cheesecake Latte,Baru!,22000,YA,YA,Kopi susu creamy dengan paduan rasa cheesecake lembut dan kaya rasa,/products/creamy-cheesecake-latte.png
+new-strawberry-cheesecake-frappe,Strawberry Cheesecake Frappe,Baru!,26000,YA,YA,Minuman frappe lembut rasa cheesecake dengan potongan saus stroberi segar,/products/strawberry-cheesecake-frappe.png
+new-blueberry-cheesecake-frappe,Blueberry Cheesecake Frappe,Baru!,26000,YA,YA,Minuman frappe lembut rasa cheesecake dengan selai blueberry manis segar,/products/blueberry-cheesecake-frappe.png
+new-vanilla-cream-long-bread,Vanilla Cream Long Bread,Baru!,14000,YA,YA,Roti panjang lembut dengan isian krim vanila manis yang lumer di mulut,/products/vanilla-cream-long-bread.png
+coffee-bluebericano,Bluebericano,Coffee,19000,YA,YA,Perpaduan segar espresso khas Kopi Kenangan dengan sirup blueberry manis asam,/products/bluebericano.png
+coffee-strawbericano,Strawbericano,Coffee,19000,YA,YA,Espresso khas Kopi Kenangan dipadukan dengan kesegaran rasa stroberi,/products/strawbericano.png
+coffee-creamy-cheesecake-latte,Creamy Cheesecake Latte,Coffee,22000,YA,YA,Kopi susu creamy dengan paduan rasa cheesecake lembut dan kaya rasa,/products/creamy-cheesecake-latte.png
+29,Americano,Coffee,17000,YA,TIDAK,Kopi hitam dari espresso dan air mineral,https://cdn.kopikenangan.com/public/36155ddd-784d-a7d9-4d02-13d596417078
+24,Avocado Coffee,Coffee,28000,YA,TIDAK,"Perpaduan alpukat, espresso dan susu",https://cdn.kopikenangan.com/public/24081765-c705-34a8-eccb-ebccf7f7ae5a
+27,Butterscotch Aren Latte,Coffee,20000,YA,TIDAK,"Perpaduan Susu, Espresso, Sea Salt, Gula Aren Asli dan Sirup Butterscotch",https://cdn.kopikenangan.com/public/a1cb7272-f6e2-bb69-950d-59bc87515fd2
+28,Butterscotch Sea Salt Latte,Coffee,25000,YA,TIDAK,"Perpaduan susu, espresso, sea salt dan sirup butterscotch dengan topping sea salt macchiato cream",https://cdn.kopikenangan.com/public/e72f731f-d24e-7fed-372b-86eb398a0d22
+14,Cafe Malt Latte,Coffee,23000,YA,TIDAK,"Perpaduan espresso dari 100% biji kopi arabika Bali Kintamani, Oatside, dan sirup hazelnut",https://cdn.kopikenangan.com/public/4c582a52-fbc8-2d9e-0007-f6a1c0b5fed6
+30,Cappuccino,Coffee,22000,YA,TIDAK,"Espresso, susu steamed, buih susu",https://cdn.kopikenangan.com/public/8a0d42d0-4801-ca84-48e9-7b434b22aee4
+16,Caramel Latte,Coffee,26000,YA,TIDAK,"Espresso, susu dan sirup karamel",https://cdn.kopikenangan.com/public/630c892e-17a7-0d8c-301f-9e2d33bf1de8
+18,Caramel Macchiato,Coffee,28000,YA,TIDAK,"Espresso, susu, saus salted caramel dan macchiato cream",https://cdn.kopikenangan.com/public/821509a2-815f-3349-896c-9d15f787ab37
+26,Creamy Aren Latte,Coffee,22000,YA,TIDAK,"Perpaduan espresso, susu creamy dan gula aren asli Indonesia",https://cdn.kopikenangan.com/public/34ac251c-14e6-44b7-d2b9-b4c63f6e2136
+17,Dua Shot Iced Shaken,Coffee,28000,YA,TIDAK,Dua shot espresso dengan susu,https://cdn.kopikenangan.com/public/82e14825-c028-65d6-0c70-c352639bcf23
+9,Dua Shot OG Aren,Coffee,25000,YA,TIDAK,"Perpaduan dua shot espresso, susu, gula aren asli Indonesia dan topping speculoos cookie crumble",https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/7c81b141-162c-4d41-8285-674283926e56?
+19,Hazelnut Latte,Coffee,26000,YA,TIDAK,"Perpaduan espresso, susu, sirup hazelnut dan vanilla",https://cdn.kopikenangan.com/public/5ac8e750-455e-dcf6-a4e4-5fb398bb25bb
+15,Kopi Kenangan Mantan,Coffee,19000,YA,TIDAK,Kopi susu dengan gula aren asli Indonesia,https://cdn.kopikenangan.com/public/da484154-47b1-a756-54a4-8b3490fb0eae
+20,Kopi Susu Black Aren,Coffee,21000,YA,TIDAK,Racikan kopi susu dengan kemewahan rasa gula aren yang lebih kuat & nikmat,https://cdn.kopikenangan.com/public/2ba99b9b-7912-397a-9fea-a21d4073a197
+31,Latte,Coffee,22000,YA,TIDAK,Espresso dengan susu steamed,https://cdn.kopikenangan.com/public/7b33aac1-3e8a-f15d-bb58-158692adf173
+21,Matcha Espresso,Coffee,26000,YA,TIDAK,"Perpaduan espresso, susu dan high quality matcha powder",https://cdn.kopikenangan.com/public/20738f57-23ed-ea72-85f3-cdd8bc468352
+22,Mocha Latte,Coffee,28000,YA,TIDAK,"Perpaduan espresso, susu dan dutch chocolate",https://cdn.kopikenangan.com/public/92fe7698-7b99-9b4b-39db-8b01557fecb3
+62,Oatside Kopi Kenangan Mantan,Coffee,22000,YA,TIDAK,"Perpaduan espresso, Oatside dan gula aren asli Indonesia",https://cdn.kopikenangan.com/public/c651acb8-3df7-7b75-45e2-f207926d863a
+63,Oatside Latte,Coffee,25000,YA,TIDAK,Perpaduan espresso dan Oatside,https://cdn.kopikenangan.com/public/4890326b-b307-b2f8-a6f1-1a6ae4b15804
+64,Oatside Matcha Latte,Coffee,25000,YA,TIDAK,Perpaduan high quality matcha powder dan Oatside,https://cdn.kopikenangan.com/public/d048cf0f-ed3f-8b76-26b0-75f651fe5dc7
+13,Pistachio Aren Latte,Coffee,22000,YA,TIDAK,"Perpaduan espresso, saus pistachio, gula aren asli Indonesia dan susu",https://cdn.kopikenangan.com/public/392219eb-08e1-daf9-69d6-a12a8242e5be
+25,Spanish Latte,Coffee,19000,YA,TIDAK,"Perpaduan espresso, susu dan susu kental manis",https://cdn.kopikenangan.com/public/e3aa23b8-278d-54a0-0769-0de6e82b4d60
+1483,Taro Cloud Latte,Coffee,22000,YA,TIDAK,"Espresso, milk, hazelnut syrup and taro macchiato cream",https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/73af63fc-8f5c-48c0-aece-da0307e77af8?
+23,Vanilla Latte,Coffee,26000,YA,TIDAK,"Perpaduan espresso, susu dan sirup vanilla",https://cdn.kopikenangan.com/public/6831574a-3d7f-d543-9a0c-bd68e7dcb54a
+61,Air Mineral,Non Coffee,9000,YA,TIDAK,Air Mineral,https://cdn.kopikenangan.com/public/a05ec204-65cd-2025-adcf-c7f141ce21c3
+47,Avocado Caramel,Non Coffee,28000,YA,TIDAK,"Perpaduan alpukat, susu dan saus karamel",https://cdn.kopikenangan.com/public/b5179af7-1dd7-aa4e-09f6-e1a1c8295602
+48,Avocado Milk,Non Coffee,24000,YA,TIDAK,Perpaduan alpukat dengan susu,https://cdn.kopikenangan.com/public/9f2e7aa5-3c8a-24cf-5944-84a5cc8d4cc8
+44,Babyccino,Non Coffee,19000,YA,TIDAK,Perpaduan susu dan sirup karamel dengan topping foam dan saus karamel,https://cdn.kopikenangan.com/public/afd5cdf3-964b-a63a-6db2-fb8c08410c61
+42,Butterscotch Sea Salt Crumble,Non Coffee,22000,YA,TIDAK,"Fresh milk, sea salt, butterscotch sauce with sea salt macchiato cream and caramel crumble topping",https://cdn.kopikenangan.com/public/032d2ddc-8df7-6d63-4101-1ccb50298085
+49,Caramel Dutch Choco,Non Coffee,28000,YA,TIDAK,"Perpaduan dutch chocolate, susu dan sirup karamel",https://cdn.kopikenangan.com/public/c241a3f5-7e20-25be-a067-76170345d684
+50,Dutch Chocolate,Non Coffee,26000,YA,TIDAK,Perpaduan dutch chocolate dengan susu,https://cdn.kopikenangan.com/public/e7dfc639-f112-28b7-4cff-8e1cda6f82b5
+46,Hazelnut Choco Milk Tea,Non Coffee,23000,YA,TIDAK,"Perpaduan dutch chocolate, milk tea dan sirup hazelnut",https://cdn.kopikenangan.com/public/9766bcc9-55b8-aa14-2a02-6c94e24ddaf4
+51,Hazelnut Dutch Choco,Non Coffee,28000,YA,TIDAK,"Perpaduan dutch chocolate, sirup hazelnut dan susu",https://cdn.kopikenangan.com/public/d1e575af-ee5a-bbf7-0e41-915c0e5f93d6
+53,Kenangan Milk Tea,Non Coffee,21000,YA,TIDAK,Perpaduan black tea dengan susu,https://cdn.kopikenangan.com/public/5a15d4ef-582c-1391-5e58-e523d6b87398
+52,Lemon Black Tea,Non Coffee,17000,YA,TIDAK,Black tea dengan lemon,https://cdn.kopikenangan.com/public/3be29e5b-7a9d-8cb5-1d97-9667d92378f9
+58,Matcha Latte,Non Coffee,25000,YA,TIDAK,Perpaduan susu dengan high quality matcha powder,https://cdn.kopikenangan.com/public/97f5cfe8-ad68-1598-9430-1b5f732deedc
+54,Milo Dinosaurus,Non Coffee,23000,YA,TIDAK,Susu milo dengan taburan bubuk milo,https://cdn.kopikenangan.com/public/658f1737-546d-133b-ac36-aea2f524920c
+38,OG Thai Tea,Non Coffee,19000,YA,TIDAK,Perpaduan teh khas Thailand dan susu,https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/4f6889ec-6103-4fa0-a447-b7b3ee2742c9?
+55,Oreo Shake,Non Coffee,26000,YA,TIDAK,Susu vanilla dengan remah Oreo,https://cdn.kopikenangan.com/public/8c0d86d6-3c45-8c5e-4679-ae4f6d935583
+56,Raspberry Hibiscus,Non Coffee,20000,YA,TIDAK,Teh buah raspberry hibiscus dan lemon,https://cdn.kopikenangan.com/public/615287c4-c7a7-272c-c38e-df0c89886391
+57,Susu Grass Jelly,Non Coffee,24000,YA,TIDAK,Perpaduan susu dengan gula aren asli Indonesia dengan tambahan grass jelly,https://cdn.kopikenangan.com/public/9717e724-83d5-7c5f-55b9-efbb1b2a7864
+1481,Taro Cloud Matcha,Non Coffee,22000,YA,TIDAK,"High quality matcha powder, milk and taro macchiato cream",https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/ace3b7e3-7320-4adb-b9cb-61752ff91dea?
+1484,Taro Cloud Milk Tea,Non Coffee,19000,YA,TIDAK,"Black tea, milk and taro macchiato cream",https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/72c9b4d3-a487-457d-8e94-060d3aee9b1e?
+1482,Taro Milk,Non Coffee,19000,YA,TIDAK,High quality taro powder with milk,https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/d388cac3-16df-4519-9e80-f8ef633048b9?
+39,Thai Tea Loaded,Non Coffee,27000,YA,TIDAK,"Perpaduan teh khas Thailand, susu, macchiato cream dengan grass jelly dan topping cookie crumble",https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/6663aa38-c764-4ead-9db4-5a79634e9a77?
+frappe-strawberry-cheesecake-frappe,Strawberry Cheesecake Frappe,Kenangan Frappe,26000,YA,YA,Minuman frappe lembut rasa cheesecake dengan potongan saus stroberi segar,/products/strawberry-cheesecake-frappe.png
+frappe-blueberry-cheesecake-frappe,Blueberry Cheesecake Frappe,Kenangan Frappe,26000,YA,YA,Minuman frappe lembut rasa cheesecake dengan selai blueberry manis segar,/products/blueberry-cheesecake-frappe.png
+65,Butterscotch Kenangan Frappe,Kenangan Frappe,30000,YA,TIDAK,Ice blended kopi susu dan saus Butterscotch dengan whipped cream vanilla / chocolate dan topping caramel crumble,https://cdn.kopikenangan.com/public/36ac278e-5212-00b3-ce73-e347a88b0372
+69,Dutch Choco Kenangan Frappe,Kenangan Frappe,29000,YA,TIDAK,"Ice blended dengan rasa dutch chocolate, whipped cream vanilla / cokelat dan saus coklat",https://cdn.kopikenangan.com/public/0bf0ec79-18a9-414f-4b7e-e50b940495bf
+67,Kopi Kenangan Mantan Frappe,Kenangan Frappe,27000,YA,TIDAK,"Ice blended kopi susu gula aren, whipped cream vanilla / chocolate dan saus gula aren",https://cdn.kopikenangan.com/public/18899b9c-b242-468f-1839-c096e27b0225
+66,Matcha Kenangan Frappe,Kenangan Frappe,32000,YA,TIDAK,Ice blended high quality matcha powder dengan whipped cream vanilla / chocolate & taburan matcha powder di atasnya,https://cdn.kopikenangan.com/public/f3c9aacf-fbae-370a-082d-9e719e4909e7
+68,Vanilla Kenangan Frappe,Kenangan Frappe,25000,YA,TIDAK,Ice blended rasa vanilla dengan whipped cream vanilla / chocolate,https://cdn.kopikenangan.com/public/839fa121-427c-110e-6550-479d604d1f2d
+food-vanilla-cream-long-bread,Vanilla Cream Long Bread,Food,14000,YA,YA,Roti panjang lembut dengan isian krim vanila manis yang lumer di mulut,/products/vanilla-cream-long-bread.png
+87,Adam Ayam Toast,Food,19000,YA,TIDAK,"Roti toast tebal dengan isi daging luncheon ayam, keju slice, ditambah topping",https://cdn.kopikenangan.com/public/79146711-94ca-c5cf-8b18-11205acac4b7
+86,Bambang Choco Cheese Toast,Food,17000,YA,TIDAK,"Roti toast tebal dengan isi krim coklat, keju slice & topping susu kental manis",https://cdn.kopikenangan.com/public/bccc5e24-0e25-1a67-1361-5b22783c1833
+92,Butter Croissant,Food,15000,YA,TIDAK,"A classic charm of our golden-brown croissant, with flaky layers and enriched with 100% European butter",https://cdn.kopikenangan.com/public/c45258b8-74b3-fb41-090d-b9f3a58cc343
+1561,Choco Peanut Butter Panini,Food,19000,YA,TIDAK,Roti panini dengan isian selai kacang & meses coklat,https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/ebb8c338-239c-4fa8-ab74-0ce949897828?
+471,Chocolate Choux Puff,Food,12000,YA,TIDAK,Choux Pastry renyah berisi krim cokelat,https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/207e4c8e-2d59-4bdd-8c15-a5c4176dce1a?
+93,Chocolate Croissant,Food,19000,YA,TIDAK,Croissant pastry yang renyah dengan lapisan butter dan isian cokelat,https://cdn.kopikenangan.com/public/c1f26135-eacc-4eca-0444-8356c507e0db
+1560,Classic Peanut Butter Panini,Food,17000,YA,TIDAK,Roti panini dengan isian selai kacang,https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/897b3ee2-0ee9-4a10-84b7-6ad64ccc3fcb?
+476,Donut Almond,Food,13000,YA,TIDAK,Donut dengan white chocolate dan topping almonds,https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/ee829769-9e58-4125-b31f-7aa1e8dbfad2?
+1490,Double Choco Bagel,Food,18000,YA,TIDAK,Roti bagel bercita rasa coklat dengan topping choco chip dan isian choco spread,https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/63681082-b5b6-4943-b58b-96c6b8c64734?
+99,Friend Chip Cookie,Food,17000,YA,TIDAK,Soft cookie cokelat dengan paduan choco chips dan taburan sea salt,https://cdn.kopikenangan.com/public/bf62a77f-41cf-babb-97e1-4dfc6a889487
+96,Roti Coklat Klasik,Food,9000,YA,TIDAK,Roti bantal lembut dengan isi krim coklat,https://cdn.kopikenangan.com/public/b10ffd87-6f6e-fb75-8a37-2b1e993bdc8a
+140,Roti Keju Manis,Food,13000,YA,TIDAK,Roti bantal lembut isi keju golden cheddar dan krim butter,https://cdn.kopikenangan.com/public/682e9719-e692-1872-c174-d634a34ff67d
+141,Roti Srikaya,Food,15000,YA,TIDAK,Roti bantal lembut isi selai srikaya,https://cdn.kopikenangan.com/public/a5bbc92a-9abe-d2f3-daf9-b00dca1ac336
+148,Roti Susu Manis,Food,10000,YA,TIDAK,Roti bantal isi krim susu dan remahan susu manis,https://cdn.kopikenangan.com/public/c84c79bb-893d-c83d-3562-c48b40c66aa8
+89,Salt Bread Choco Butter,Food,11000,YA,TIDAK,Roti bercita rasa gurih dengan isian butter cokelat,https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/091b6b3e-dd10-45fc-9d49-a905dc713228?
+472,Salt Bread Original,Food,11000,YA,TIDAK,Roti bercita rasa gurih dengan sensasi buttery,https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/13fe0b4c-b159-4b60-91ae-b3a6f6552746?
+470,Strawberry Choux Puff,Food,12000,YA,TIDAK,Choux Pastry renyah berisi krim strawberry lembut,https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/573912ec-701c-4e99-802e-affd7eef6e9b?
+1562,Strawberry Peanut Butter Panini,Food,19000,YA,TIDAK,Peanut Butter Strawberry Panini,https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/1818734e-23b9-4404-99b1-2667d706981b?
+5,Sweet Honey Soft Baked Cookie,Food,21000,YA,TIDAK,Soft baked cookie buttery dengan perpaduan rasa madu,https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/690b5282-8bfe-4066-b34e-8091c54e7914?
+1489,Triple Cheese Bagel,Food,18000,YA,TIDAK,Roti bagel bercita rasa keju dari keju parmesan dengan topping keju mozarella dan lelehan keju cheddar,https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/186b5436-c2a5-4b4e-bef4-319943616c12?
+469,Vanilla Choux Puff,Food,12000,YA,TIDAK,Choux Pastry renyah berisi krim vanilla creamy,https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/856c89ab-af73-4fd8-a990-58013c896c6c?
+88,Wahyu Sapi Toast,Food,19000,YA,TIDAK,"Roti toast tebal dengan isi daging luncheon sapi, keju slice, ditambah topping",https://cdn.kopikenangan.com/public/9844851e-1ef8-dc73-309f-24bad50dffab

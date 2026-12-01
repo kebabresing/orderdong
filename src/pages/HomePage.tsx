@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Outlet, Product, CartItem } from '../types';
-import { CATEGORIES_DATA, PRODUCTS_DATA } from '../data/products';
+import { useProducts } from '../hooks/useProducts';
 import { formatRupiah } from '../utils/formatters';
 import { ProductModal } from '../components/modals/ProductModal';
 
@@ -37,6 +37,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   onOpenFee,
   onOpenWifi
 }) => {
+  const { products, categories, isSyncing, refreshProducts } = useProducts();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -53,7 +54,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   // Filter products by search or selected category (deduplicate by name when searching)
   const filteredProducts = useMemo(() => {
-    let list = PRODUCTS_DATA;
+    let list = products;
     if (activeCategory !== 'all') {
       list = list.filter((p) => p.category_id === activeCategory);
     }
@@ -73,18 +74,18 @@ export const HomePage: React.FC<HomePageProps> = ({
       });
     }
     return list;
-  }, [activeCategory, searchQuery]);
+  }, [products, activeCategory, searchQuery]);
 
   // Group products by category for default scrollable view
   const groupedProducts = useMemo(() => {
     if (searchQuery.trim() || activeCategory !== 'all') {
       return null;
     }
-    return CATEGORIES_DATA.map((cat) => ({
+    return categories.map((cat) => ({
       ...cat,
-      items: PRODUCTS_DATA.filter((p) => p.category_id === cat.id)
+      items: products.filter((p) => p.category_id === cat.id)
     })).filter((g) => g.items.length > 0);
-  }, [activeCategory, searchQuery]);
+  }, [products, categories, activeCategory, searchQuery]);
 
   const handleCategoryClick = (catId: string) => {
     setActiveCategory(catId);
@@ -93,9 +94,10 @@ export const HomePage: React.FC<HomePageProps> = ({
     }
   };
 
-  const handleRefresh = () => {
+  const handleRefresh = async () => {
     setIsRefreshing(true);
-    setTimeout(() => setIsRefreshing(false), 500);
+    await refreshProducts();
+    setTimeout(() => setIsRefreshing(false), 450);
   };
 
   const renderProductCard = (product: Product) => {
@@ -105,6 +107,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       (product.addons && product.addons.length > 0)
     );
     const isNewItem =
+      Boolean(product.is_promo) ||
       product.category_id === 'GRP_NEW_PRODUCT' ||
       product.id.startsWith('coffee-bluebericano') ||
       product.id.startsWith('coffee-strawbericano') ||
@@ -221,7 +224,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               className="w-8 h-8 rounded-full text-[#1d1d1f] hover:bg-black/[0.05] flex items-center justify-center active:scale-90 transition cursor-pointer focus:outline-none"
             >
               <svg
-                className={`w-[16px] h-[16px] ${isRefreshing ? 'animate-spin text-[#007aff]' : ''}`}
+                className={`w-[16px] h-[16px] ${isRefreshing || isSyncing ? 'animate-spin text-[#007aff]' : ''}`}
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -271,7 +274,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               Semua
             </button>
 
-            {CATEGORIES_DATA.map((cat) => {
+            {categories.map((cat) => {
               const isActive = activeCategory === cat.id;
               return (
                 <button
@@ -400,7 +403,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div>
                 {!searchQuery && activeCategory !== 'all' && (
                   <h2 className="text-[21px] font-extrabold leading-tight text-[#1f1f1f] mb-4">
-                    {CATEGORIES_DATA.find((c) => c.id === activeCategory)?.name || 'Menu'}
+                    {categories.find((c) => c.id === activeCategory)?.name || 'Menu'}
                   </h2>
                 )}
                 <div className="grid grid-cols-2 gap-x-4 gap-y-6">

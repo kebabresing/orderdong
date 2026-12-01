@@ -7,5 +7,8 @@ export const APP_CONFIG = {
   adminPhone: '0858-7703-8255',
   defaultOutletId: '510',
   defaultWifiUsername: 'kopikenangan',
+  // Paste link CSV dari Google Sheets (File -> Bagikan -> Publikasikan ke web -> pilih format CSV)
+  // Kosongkan '' jika ingin pakai data menu bawaan dari src/data/products.ts
+  googleSheetCsvUrl: '',
   disclaimer: 'Website replika untuk pembelajaran dan pengembangan — bukan website resmi Jasdor atau Kopi Kenangan.'
 };
