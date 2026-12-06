@@ -10,6 +10,18 @@ export interface CategoryInfo {
   count: number;
 }
 
+interface SheetRowInput {
+  id?: string;
+  name?: string;
+  category?: string;
+  price?: string | number;
+  large_delta?: string | number;
+  active?: string | boolean;
+  is_new?: string | boolean;
+  description?: string;
+  image?: string;
+}
+
 const CATEGORY_ORDER: { id: string; name: string; aliases: string[] }[] = [
   { id: 'GRP_NEW_PRODUCT', name: 'Baru!', aliases: ['baru!', 'baru', 'new', 'new product'] },
   { id: 'Menu0002', name: 'Coffee', aliases: ['coffee', 'kopi'] },
@@ -31,16 +43,13 @@ function resolveCategory(rawCat: string): { id: string; name: string } {
   };
 }
 
-/**
- * RFC-4180 compliant CSV parser (handles quoted fields, escaped quotes, and commas inside quotes)
- */
 function parseCsv(text: string): string[][] {
   const rows: string[][] = [];
   let row: string[] = [];
   let field = '';
   let inQuotes = false;
 
-  const clean = text.replace(/^\uFEFF/, ''); // strip UTF-8 BOM if present
+  const clean = text.replace(/^\uFEFF/, '');
 
   for (let i = 0; i < clean.length; i++) {
     const ch = clean[i];
@@ -86,18 +95,183 @@ function parseCsv(text: string): string[][] {
   return rows.filter((r) => r.some((cell) => cell !== ''));
 }
 
-function parsePrice(raw: string): number {
-  const digits = (raw || '').replace(/[^\d]/g, '');
+function parsePrice(raw: string | number | undefined): number {
+  if (typeof raw === 'number') return Number.isFinite(raw) && raw > 0 ? Math.floor(raw) : 0;
+  const digits = String(raw || '').replace(/[^\d]/g, '');
   const n = parseInt(digits, 10);
   return Number.isFinite(n) && n > 0 ? n : 0;
 }
 
-function parseBool(raw: string, defaultVal: boolean): boolean {
-  const v = (raw || '').trim().toLowerCase();
+function parseOptionalDelta(raw: string | number | undefined): number | null {
+  if (raw === undefined || raw === null || String(raw).trim() === '') return null;
+  if (typeof raw === 'number') return Number.isFinite(raw) && raw >= 0 ? Math.floor(raw) : null;
+  const digits = String(raw).replace(/[^\d]/g, '');
+  if (!digits) return null;
+  const n = parseInt(digits, 10);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+}
+
+function parseBool(raw: string | boolean | undefined, defaultVal: boolean): boolean {
+  if (typeof raw === 'boolean') return raw;
+  const v = String(raw || '').trim().toLowerCase();
   if (!v) return defaultVal;
   if (['ya', 'yes', 'true', '1', 'aktif', 'on'].includes(v)) return true;
   if (['tidak', 'no', 'false', '0', 'nonaktif', 'off', 'habis'].includes(v)) return false;
   return defaultVal;
+}
+
+function applyLargeDelta(options: Product['options'], largeDelta: number | null): Product['options'] {
+  if (largeDelta === null || !Array.isArray(options) || options.length === 0) return options;
+  return options.map((opt) => {
+    if (opt.key !== 'size') return opt;
+    return {
+      ...opt,
+      choices: opt.choices.map((c) =>
+        c.label.toLowerCase() === 'large' ? { ...c, price: largeDelta } : c
+      )
+    };
+  });
+}
+
+function buildProductsFromRows(sheetRows: SheetRowInput[]): {
+  products: Product[];
+  categories: CategoryInfo[];
+} {
+  const byId = new Map<string, Product>();
+  const byName = new Map<string, Product>();
+  PRODUCTS_DATA.forEach((p) => {
+    byId.set(p.id.toLowerCase(), p);
+    if (!byName.has(p.name.toLowerCase())) {
+      byName.set(p.name.toLowerCase(), p);
+    }
+  });
+
+  const drinkOptionsTemplate =
+    PRODUCTS_DATA.find((p) => p.category_id === 'Menu0002' && p.options && p.options.length > 0) ||
+    PRODUCTS_DATA[0];
+
+  const liveList: Product[] = [];
+
+  for (let r = 0; r < sheetRows.length; r++) {
+    const row = sheetRows[r];
+    const name = String(row.name || '').trim();
+    if (!name) continue;
+
+    if (!parseBool(row.active, true)) continue;
+
+    const rawId = String(row.id || '').trim();
+    const existing =
+      (rawId ? byId.get(rawId.toLowerCase()) : undefined) ||
+      byName.get(name.toLowerCase());
+
+    const parsedPrice = parsePrice(row.price);
+    const price = parsedPrice > 0 ? parsedPrice : existing?.price || 0;
+    if (price <= 0) continue;
+
+    const rawCat = String(row.category || existing?.category_name || 'Coffee');
+    const cat = resolveCategory(rawCat);
+
+    const desc =
+      row.description && String(row.description).trim()
+        ? String(row.description).trim()
+        : existing?.description || '';
+
+    const image =
+      row.image && String(row.image).trim()
+        ? String(row.image).trim()
+        : existing?.image || '/products/bluebericano.png';
+
+    const isNew = parseBool(row.is_new, cat.id === 'GRP_NEW_PRODUCT');
+    const isFood = cat.id === 'Group0005';
+    const id = rawId || `sheet-${r + 1}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+
+    const baseOptions = existing?.options ?? (isFood ? [] : drinkOptionsTemplate?.options || []);
+    const largeDelta = parseOptionalDelta(row.large_delta);
+
+    liveList.push({
+      ...(existing || {}),
+      id,
+      slug_id: existing?.slug_id || id,
+      name,
+      description: desc,
+      image,
+      price,
+      price_display: formatRupiah(price),
+      category_id: cat.id,
+      category_name: cat.name,
+      options: applyLargeDelta(baseOptions, largeDelta),
+      addons: existing?.addons ?? (isFood ? [] : drinkOptionsTemplate?.addons || []),
+      is_promo: isNew,
+      original_price: null
+    });
+  }
+
+  const catMap = new Map<string, CategoryInfo>();
+  CATEGORY_ORDER.forEach((c) => {
+    const count = liveList.filter((p) => p.category_id === c.id).length;
+    if (count > 0) catMap.set(c.id, { id: c.id, name: c.name, count });
+  });
+  liveList.forEach((p) => {
+    if (!catMap.has(p.category_id)) {
+      const count = liveList.filter((x) => x.category_id === p.category_id).length;
+      catMap.set(p.category_id, { id: p.category_id, name: p.category_name, count });
+    }
+  });
+
+  return { products: liveList, categories: Array.from(catMap.values()) };
+}
+
+function csvToRowInputs(csvText: string): SheetRowInput[] {
+  const rows = parseCsv(csvText);
+  if (rows.length < 2) throw new Error('Sheet kosong');
+
+  const headers = rows[0].map((h) => h.toLowerCase().trim());
+  const col = (names: string[]) => headers.findIndex((h) => names.includes(h));
+
+  const idxId = col(['id', 'kode']);
+  const idxName = col(['name', 'nama', 'nama menu', 'menu', 'produk']);
+  const idxCategory = col(['category', 'kategori']);
+  const idxPrice = col(['price', 'harga', 'harga normal']);
+  const idxLarge = col(['large_delta', 'large', 'tambahan_large', 'harga_large']);
+  const idxActive = col(['active', 'aktif', 'tersedia', 'status']);
+  const idxIsNew = col(['is_new', 'new', 'baru']);
+  const idxDesc = col(['description', 'deskripsi', 'keterangan']);
+  const idxImage = col(['image', 'gambar', 'foto', 'image_url']);
+
+  if (idxName === -1 || idxPrice === -1) {
+    throw new Error('Header wajib "name" dan "price" tidak ditemukan');
+  }
+
+  const result: SheetRowInput[] = [];
+  for (let r = 1; r < rows.length; r++) {
+    const cells = rows[r];
+    result.push({
+      id: idxId > -1 ? cells[idxId] : undefined,
+      name: cells[idxName],
+      category: idxCategory > -1 ? cells[idxCategory] : undefined,
+      price: cells[idxPrice],
+      large_delta: idxLarge > -1 ? cells[idxLarge] : undefined,
+      active: idxActive > -1 ? cells[idxActive] : undefined,
+      is_new: idxIsNew > -1 ? cells[idxIsNew] : undefined,
+      description: idxDesc > -1 ? cells[idxDesc] : undefined,
+      image: idxImage > -1 ? cells[idxImage] : undefined
+    });
+  }
+  return result;
+}
+
+function jsonItemToRowInput(item: Record<string, any>): SheetRowInput {
+  return {
+    id: item.id ?? item.kode,
+    name: item.name ?? item.nama ?? item['nama menu'] ?? item.menu ?? item.produk,
+    category: item.category ?? item.kategori,
+    price: item.price ?? item.harga ?? item['harga normal'],
+    large_delta: item.large_delta ?? item.large ?? item.tambahan_large ?? item.harga_large,
+    active: item.active ?? item.aktif ?? item.tersedia ?? item.status,
+    is_new: item.is_new ?? item.new ?? item.baru,
+    description: item.description ?? item.deskripsi ?? item.keterangan,
+    image: item.image ?? item.gambar ?? item.foto ?? item.image_url
+  };
 }
 
 export function useProducts() {
@@ -107,9 +281,10 @@ export function useProducts() {
   const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
 
-  const syncFromGoogleSheet = useCallback(async (forceBustCache = false) => {
+  const syncFromGoogleSheet = useCallback(async (forceBustCache = true) => {
+    const apiUrl = (APP_CONFIG.googleSheetApiUrl || '').trim();
     const csvUrl = (APP_CONFIG.googleSheetCsvUrl || '').trim();
-    if (!csvUrl) return;
+    if (!apiUrl && !csvUrl) return;
 
     setIsSyncing(true);
     setSyncError(null);
@@ -118,132 +293,47 @@ export function useProducts() {
     const timeoutId = setTimeout(() => controller.abort(), 10000);
 
     try {
-      const separator = csvUrl.includes('?') ? '&' : '?';
-      const url = forceBustCache ? `${csvUrl}${separator}_t=${Date.now()}` : csvUrl;
+      let rowInputs: SheetRowInput[] = [];
 
-      const res = await fetch(url, {
-        cache: forceBustCache ? 'no-store' : 'default',
-        signal: controller.signal
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-      const csvText = await res.text();
-      const rows = parseCsv(csvText);
-      if (rows.length < 2) throw new Error('Sheet kosong');
-
-      // Map headers flexibly (case-insensitive)
-      const headers = rows[0].map((h) => h.toLowerCase().trim());
-      const col = (names: string[]) => headers.findIndex((h) => names.includes(h));
-
-      const idxId = col(['id', 'kode']);
-      const idxName = col(['name', 'nama', 'nama menu', 'menu', 'produk']);
-      const idxCategory = col(['category', 'kategori']);
-      const idxPrice = col(['price', 'harga', 'harga normal']);
-      const idxActive = col(['active', 'aktif', 'tersedia', 'status']);
-      const idxIsNew = col(['is_new', 'new', 'baru']);
-      const idxDesc = col(['description', 'deskripsi', 'keterangan']);
-      const idxImage = col(['image', 'gambar', 'foto', 'image_url']);
-
-      if (idxName === -1 || idxPrice === -1) {
-        throw new Error('Header wajib "name" dan "price" tidak ditemukan');
+      // Priority 1: Google Apps Script Web App JSON (0 delay, instant updates)
+      if (apiUrl) {
+        const sep = apiUrl.includes('?') ? '&' : '?';
+        const url = forceBustCache ? `${apiUrl}${sep}_t=${Date.now()}` : apiUrl;
+        const res = await fetch(url, {
+          cache: 'no-store',
+          signal: controller.signal
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const items = Array.isArray(json) ? json : Array.isArray(json?.items) ? json.items : [];
+        rowInputs = items.map(jsonItemToRowInput);
+      } else if (csvUrl) {
+        // Priority 2: Published Google Sheet CSV fallback
+        const sep = csvUrl.includes('?') ? '&' : '?';
+        const url = forceBustCache ? `${csvUrl}${sep}_t=${Date.now()}` : csvUrl;
+        const res = await fetch(url, {
+          cache: forceBustCache ? 'no-store' : 'default',
+          signal: controller.signal
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const csvText = await res.text();
+        rowInputs = csvToRowInputs(csvText);
       }
 
-      // Build lookup maps from bundled data to preserve options, addons, and HD images
-      const byId = new Map<string, Product>();
-      const byName = new Map<string, Product>();
-      PRODUCTS_DATA.forEach((p) => {
-        byId.set(p.id.toLowerCase(), p);
-        if (!byName.has(p.name.toLowerCase())) {
-          byName.set(p.name.toLowerCase(), p);
+      if (rowInputs.length > 0) {
+        const built = buildProductsFromRows(rowInputs);
+        if (built.products.length > 0) {
+          setProducts(built.products);
+          setCategories(built.categories);
+          setLastSyncedAt(new Date());
         }
-      });
-
-      const drinkOptionsTemplate =
-        PRODUCTS_DATA.find((p) => p.category_id === 'Menu0002' && p.options && p.options.length > 0) ||
-        PRODUCTS_DATA[0];
-
-      const liveList: Product[] = [];
-
-      for (let r = 1; r < rows.length; r++) {
-        const cells = rows[r];
-        const name = (cells[idxName] || '').trim();
-        if (!name) continue;
-
-        const isActive = idxActive > -1 ? parseBool(cells[idxActive], true) : true;
-        if (!isActive) continue;
-
-        const rawId = idxId > -1 ? (cells[idxId] || '').trim() : '';
-        const existing =
-          (rawId ? byId.get(rawId.toLowerCase()) : undefined) ||
-          byName.get(name.toLowerCase());
-
-        const parsedPrice = parsePrice(cells[idxPrice]);
-        const price = parsedPrice > 0 ? parsedPrice : existing?.price || 0;
-        if (price <= 0) continue;
-
-        const rawCat = idxCategory > -1 ? cells[idxCategory] : existing?.category_name || 'Coffee';
-        const cat = resolveCategory(rawCat);
-
-        const desc =
-          idxDesc > -1 && cells[idxDesc]
-            ? cells[idxDesc]
-            : existing?.description || '';
-
-        const image =
-          idxImage > -1 && cells[idxImage]
-            ? cells[idxImage]
-            : existing?.image || '/products/bluebericano.png';
-
-        const isNew =
-          idxIsNew > -1
-            ? parseBool(cells[idxIsNew], cat.id === 'GRP_NEW_PRODUCT')
-            : cat.id === 'GRP_NEW_PRODUCT';
-
-        const isFood = cat.id === 'Group0005';
-        const id = rawId || `sheet-${r}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-
-        liveList.push({
-          ...(existing || {}),
-          id,
-          slug_id: existing?.slug_id || id,
-          name,
-          description: desc,
-          image,
-          price,
-          price_display: formatRupiah(price),
-          category_id: cat.id,
-          category_name: cat.name,
-          options: existing?.options ?? (isFood ? [] : drinkOptionsTemplate?.options || []),
-          addons: existing?.addons ?? (isFood ? [] : drinkOptionsTemplate?.addons || []),
-          is_promo: isNew,
-          original_price: null
-        });
-      }
-
-      if (liveList.length > 0) {
-        // Rebuild ordered category list
-        const catMap = new Map<string, CategoryInfo>();
-        CATEGORY_ORDER.forEach((c) => {
-          const count = liveList.filter((p) => p.category_id === c.id).length;
-          if (count > 0) catMap.set(c.id, { id: c.id, name: c.name, count });
-        });
-        liveList.forEach((p) => {
-          if (!catMap.has(p.category_id)) {
-            const count = liveList.filter((x) => x.category_id === p.category_id).length;
-            catMap.set(p.category_id, { id: p.category_id, name: p.category_name, count });
-          }
-        });
-
-        setProducts(liveList);
-        setCategories(Array.from(catMap.values()));
-        setLastSyncedAt(new Date());
       }
     } catch (err: any) {
       const message =
         err?.name === 'AbortError'
-          ? 'Koneksi ke Google Sheets lambat (timeout). Menampilkan data tersimpan.'
+          ? 'Koneksi sinkronisasi lambat (timeout). Menampilkan data tersimpan.'
           : 'Gagal memuat harga live. Menampilkan data tersimpan.';
-      console.warn('[useProducts] Google Sheet sync fallback to local data:', err?.message || err);
+      console.warn('[useProducts] Sync fallback to local data:', err?.message || err);
       setSyncError(message);
     } finally {
       clearTimeout(timeoutId);
@@ -251,8 +341,17 @@ export function useProducts() {
     }
   }, []);
 
+  // Initial load + automatic re-sync when user returns to browser tab
   useEffect(() => {
     syncFromGoogleSheet(true);
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        syncFromGoogleSheet(true);
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => document.removeEventListener('visibilitychange', handleVisibility);
   }, [syncFromGoogleSheet]);
 
   return {

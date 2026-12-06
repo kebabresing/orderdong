@@ -187,53 +187,53 @@ export const HomePage: React.FC<HomePageProps> = ({
     <div className="flex flex-col min-h-screen bg-white">
       {/* Sticky iOS 27 Liquid Glass Top Header */}
       <header className="sticky top-0 z-40 ios-glass-header">
-        {/* Row 1: Floating Liquid Glass Circular Buttons + Capsule Outlet Selector */}
-        <div className="px-3.5 pt-3 pb-2 flex items-center gap-2">
+        {/* Row 1: Compact Minimal Top Bar (Menu + Outlet + Riwayat) */}
+        <div className="px-3.5 pt-2.5 pb-1.5 flex items-center gap-2">
           {/* Left: Circular Liquid Glass Menu Button */}
           <button
             type="button"
             onClick={onOpenMenu}
             aria-label="Menu Utama"
             title="Menu Utama"
-            className="w-10 h-10 rounded-full ios-glass-pill text-[#1d1d1f] flex items-center justify-center shrink-0 active:scale-95 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007aff]/40"
+            className="w-9 h-9 rounded-full ios-glass-pill text-[#1d1d1f] flex items-center justify-center shrink-0 active:scale-95 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007aff]/40"
           >
-            <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-[17px] h-[17px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 7h16M4 12h16M4 17h16" />
             </svg>
           </button>
 
-          {/* Center: Floating Liquid Glass Capsule Outlet Pill */}
+          {/* Center: Compact Liquid Glass Capsule Outlet Pill */}
           <button
             type="button"
             onClick={onSwitchOutlet}
-            className="flex-1 min-w-0 h-11 rounded-full ios-glass-pill pl-3.5 pr-2 flex items-center justify-between gap-2 text-left active:scale-[0.98] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007aff]/40"
+            className="flex-1 min-w-0 h-10 rounded-full ios-glass-pill pl-3.5 pr-2 flex items-center justify-between gap-2 text-left active:scale-[0.98] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007aff]/40"
           >
             <div className="min-w-0 flex-1">
-              <p className="text-[13px] font-extrabold text-[#1d1d1f] truncate leading-tight tracking-[-0.01em]">
-                {currentOutlet ? currentOutlet.name : 'Pilih Outlet Terdekat'}
+              <p className="text-[12.5px] font-extrabold text-[#1d1d1f] truncate leading-tight tracking-[-0.01em]">
+                {currentOutlet ? currentOutlet.name : 'Pilih Outlet'}
               </p>
-              <p className="text-[10.5px] font-medium text-[#6e6e73] truncate leading-tight mt-0.5">
-                {currentOutlet ? currentOutlet.address : 'Ketuk untuk memilih outlet Kopi Kenangan'}
+              <p className="text-[10px] font-medium text-[#6e6e73] truncate leading-tight mt-0.5">
+                {currentOutlet ? currentOutlet.address : 'Ketuk untuk memilih outlet'}
               </p>
             </div>
-            <span className="w-7 h-7 rounded-full bg-black/[0.045] border border-white/80 text-[#1659b7] flex items-center justify-center shrink-0">
-              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.4" d="M19 9l-7 7-7-7" />
+            <span className="w-6 h-6 rounded-full bg-black/[0.045] text-[#1659b7] flex items-center justify-center shrink-0">
+              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" />
               </svg>
             </span>
           </button>
 
-          {/* Right: Grouped Liquid Glass Action Capsule (Refresh + Riwayat) */}
-          <div className="h-10 rounded-full ios-glass-pill px-1 flex items-center gap-0.5 shrink-0">
+          {/* Right: Compact Grouped Action Capsule (Refresh + Riwayat) */}
+          <div className="h-9 rounded-full ios-glass-pill px-1 flex items-center gap-0.5 shrink-0">
             <button
               type="button"
               onClick={handleRefresh}
               aria-label="Refresh Menu"
               title="Refresh Menu"
-              className="w-8 h-8 rounded-full text-[#1d1d1f] hover:bg-black/[0.05] flex items-center justify-center active:scale-90 transition cursor-pointer focus:outline-none"
+              className="w-7 h-7 rounded-full text-[#1d1d1f] hover:bg-black/[0.05] flex items-center justify-center active:scale-90 transition cursor-pointer focus:outline-none"
             >
               <svg
-                className={`w-[16px] h-[16px] ${isRefreshing || isSyncing ? 'animate-spin text-[#007aff]' : ''}`}
+                className={`w-[15px] h-[15px] ${isRefreshing || isSyncing ? 'animate-spin text-[#007aff]' : ''}`}
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -247,16 +247,16 @@ export const HomePage: React.FC<HomePageProps> = ({
               </svg>
             </button>
 
-            <span className="w-px h-4 bg-black/[0.08]" />
+            <span className="w-px h-3.5 bg-black/[0.08]" />
 
             <button
               type="button"
               onClick={onOpenOrder}
               aria-label="Riwayat Pesanan"
               title="Riwayat & Lacak Pesanan"
-              className="w-8 h-8 rounded-full text-[#1d1d1f] hover:bg-black/[0.05] flex items-center justify-center active:scale-90 transition cursor-pointer focus:outline-none"
+              className="w-7 h-7 rounded-full text-[#1d1d1f] hover:bg-black/[0.05] flex items-center justify-center active:scale-90 transition cursor-pointer focus:outline-none"
             >
-              <svg className="w-[16px] h-[16px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-[15px] h-[15px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -268,13 +268,13 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
 
-        {/* Row 2: iOS 27 Liquid Glass Floating Segmented Pill Tabs */}
-        <div className="px-3.5 py-1.5 overflow-x-auto no-scrollbar">
-          <div className="inline-flex items-center gap-1 p-1 rounded-full ios-glass-track w-max">
+        {/* Row 2: Compact Category Tabs */}
+        <div className="px-3.5 py-1 overflow-x-auto no-scrollbar">
+          <div className="inline-flex items-center gap-0.5 p-0.5 rounded-full ios-glass-track w-max">
             <button
               type="button"
               onClick={() => handleCategoryClick('all')}
-              className={`h-8 px-3.5 rounded-full text-[12.5px] whitespace-nowrap transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007aff]/40 ${
+              className={`h-7 px-3 rounded-full text-[12px] whitespace-nowrap transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007aff]/40 ${
                 activeCategory === 'all'
                   ? 'ios-glass-tab-active font-extrabold text-[#1d1d1f]'
                   : 'font-semibold text-[#6e6e73] hover:text-[#1d1d1f]'
@@ -290,7 +290,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   key={cat.id}
                   type="button"
                   onClick={() => handleCategoryClick(cat.id)}
-                  className={`h-8 px-3.5 rounded-full text-[12.5px] whitespace-nowrap transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007aff]/40 ${
+                  className={`h-7 px-3 rounded-full text-[12px] whitespace-nowrap transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007aff]/40 ${
                     isActive
                       ? 'ios-glass-tab-active font-extrabold text-[#1d1d1f]'
                       : 'font-semibold text-[#6e6e73] hover:text-[#1d1d1f]'
@@ -303,11 +303,11 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
 
-        {/* Row 3: iOS 27 Liquid Glass Search Capsule */}
-        <div className="px-3.5 pt-1 pb-3">
-          <div className="relative flex items-center rounded-full ios-glass-search transition-all duration-200">
+        {/* Row 3: Slim Search Capsule + Inline Fee/WiFi Quick Icons */}
+        <div className="px-3.5 pt-1 pb-2.5 flex items-center gap-2">
+          <div className="relative flex-1 flex items-center rounded-full ios-glass-search transition-all duration-200">
             <svg
-              className="w-4 h-4 text-[#8e8e93] absolute left-3.5 pointer-events-none"
+              className="w-3.5 h-3.5 text-[#8e8e93] absolute left-3 pointer-events-none"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -318,67 +318,46 @@ export const HomePage: React.FC<HomePageProps> = ({
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari produk"
-              className="w-full h-10 pl-10 pr-9 bg-transparent rounded-full text-[13.5px] font-medium text-[#1d1d1f] placeholder-[#8e8e93] focus:outline-none"
+              placeholder="Cari menu..."
+              className="w-full h-9 pl-8 pr-8 bg-transparent rounded-full text-[13px] font-medium text-[#1d1d1f] placeholder-[#8e8e93] focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 w-5 h-5 rounded-full bg-[#8e8e93]/30 hover:bg-[#8e8e93]/50 text-[#1d1d1f] text-[10px] font-bold flex items-center justify-center cursor-pointer transition"
+                className="absolute right-2 w-4 h-4 rounded-full bg-[#8e8e93]/30 hover:bg-[#8e8e93]/50 text-[#1d1d1f] text-[9px] font-bold flex items-center justify-center cursor-pointer transition"
               >
                 ✕
               </button>
             )}
           </div>
-        </div>
-      </header>
 
-      {/* Quick Info Liquid Glass Pills (iOS 27 Native Style — no emojis) */}
-      <div className="px-3.5 pt-3 pb-1 flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <button
-          type="button"
-          onClick={onOpenFee}
-          className="h-9 px-3.5 rounded-full ios-glass-pill inline-flex items-center gap-2 text-[12px] font-bold text-[#1d1d1f] whitespace-nowrap cursor-pointer active:scale-[0.96] transition-all duration-200 focus:outline-none"
-        >
-          <span className="w-5 h-5 rounded-full bg-[#1659b7]/10 text-[#1659b7] flex items-center justify-center shrink-0">
-            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <button
+            type="button"
+            onClick={onOpenFee}
+            className="h-9 px-3 rounded-full ios-glass-pill text-[11.5px] font-bold text-[#1659b7] whitespace-nowrap shrink-0 active:scale-95 transition cursor-pointer focus:outline-none"
+          >
+            Info Fee
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenWifi}
+            aria-label="Password WiFi"
+            title="Password WiFi"
+            className="w-9 h-9 rounded-full ios-glass-pill text-[#1d1d1f] flex items-center justify-center shrink-0 active:scale-95 transition cursor-pointer focus:outline-none"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                strokeWidth="2.2"
-                d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"
-              />
-            </svg>
-          </span>
-          <span className="tracking-[-0.01em]">Diskon 50%</span>
-          <span className="text-[#8e8e93] font-semibold">· Fee mulai 3k</span>
-          <svg className="w-3 h-3 text-[#aeaeb2] -ml-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.4" d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
-
-        <button
-          type="button"
-          onClick={onOpenWifi}
-          className="h-9 px-3.5 rounded-full ios-glass-pill inline-flex items-center gap-2 text-[12px] font-bold text-[#1d1d1f] whitespace-nowrap cursor-pointer active:scale-[0.96] transition-all duration-200 focus:outline-none"
-        >
-          <span className="w-5 h-5 rounded-full bg-black/[0.05] text-[#1d1d1f] flex items-center justify-center shrink-0">
-            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2.2"
+                strokeWidth="2"
                 d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"
               />
             </svg>
-          </span>
-          <span className="tracking-[-0.01em]">WiFi</span>
-          <svg className="w-3 h-3 text-[#aeaeb2] -ml-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.4" d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
-      </div>
+          </button>
+        </div>
+      </header>
 
       {/* Subtle Sync Fallback Notice if Google Sheets fails */}
       {syncError && !dismissSyncError && (
