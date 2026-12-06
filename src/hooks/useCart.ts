@@ -11,12 +11,12 @@ interface PricingTier {
 }
 
 // Single Source of Truth — matches FeeModal & user's fee rules:
-// - Tanpa Minimal: Diskon 50% maks. Rp35.000, Fee Rp5.000
-// - Min. Rp50.000: Diskon 50% maks. Rp30.000, Fee Rp4.000
+// - Tanpa Minimal: Diskon 50% maks. Rp35.000, Fee Rp6.000
+// - Min. Rp50.000: Diskon 50% maks. Rp30.000, Fee Rp5.000
 // - Min. Rp70.000: Diskon 50% maks. Rp30.000, Fee Rp3.000
 const PRICING_TIERS: PricingTier[] = [
-  { label: 'Tanpa Minimal', minSubtotal: 0, maxDiscount: 35000, fee: 5000 },
-  { label: 'Min. Rp50.000', minSubtotal: 50000, maxDiscount: 30000, fee: 4000 },
+  { label: 'Tanpa Minimal', minSubtotal: 0, maxDiscount: 35000, fee: 6000 },
+  { label: 'Min. Rp50.000', minSubtotal: 50000, maxDiscount: 30000, fee: 5000 },
   { label: 'Min. Rp70.000', minSubtotal: 70000, maxDiscount: 30000, fee: 3000 }
 ];
 

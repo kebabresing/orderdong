@@ -45,7 +45,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
     },
     {
       title: 'Informasi Fee',
-      subtitle: 'Tanpa minimal Rp5k · Min 50k Rp4k · Min 70k Rp3k',
+      subtitle: 'Tanpa minimal Rp6k · Min 50k Rp5k · Min 70k Rp3k',
       onClick: onOpenFee,
       icon: (
         <path

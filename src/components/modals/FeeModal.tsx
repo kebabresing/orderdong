@@ -11,7 +11,7 @@ const FEE_TIERS = [
     label: 'Tanpa Minimal',
     minLabel: 'TANPA MINIMAL',
     potongan: 'Potongan hingga Rp35.000',
-    fee: 'Rp5.000',
+    fee: 'Rp6.000',
     icon: '🛍️',
     highlight: false
   },
@@ -19,7 +19,7 @@ const FEE_TIERS = [
     label: 'Min. Rp50.000',
     minLabel: 'MIN. Rp50.000',
     potongan: 'Potongan hingga Rp30.000',
-    fee: 'Rp4.000',
+    fee: 'Rp5.000',
     icon: '🛒',
     highlight: true
   },
