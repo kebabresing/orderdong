@@ -241,7 +241,7 @@ export function useProducts() {
   }, []);
 
   useEffect(() => {
-    syncFromGoogleSheet(false);
+    syncFromGoogleSheet(true);
   }, [syncFromGoogleSheet]);
 
   return {

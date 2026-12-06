@@ -9,6 +9,9 @@ interface KeranjangPageProps {
   discount: number;
   fee: number;
   grandTotal: number;
+  activeTierLabel: string;
+  maxDiscount: number;
+  isDiscountCapped: boolean;
   currentOutlet: Outlet | null;
   onUpdateQuantity: (cartItemId: string, delta: number) => void;
   onRemoveItem: (cartItemId: string) => void;
@@ -24,6 +27,9 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
   discount,
   fee,
   grandTotal,
+  activeTierLabel,
+  maxDiscount,
+  isDiscountCapped,
   currentOutlet,
   onUpdateQuantity,
   onRemoveItem,
@@ -35,12 +41,7 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
   const [customerName, setCustomerName] = useState('');
   const [nameError, setNameError] = useState(false);
 
-  const feeLabel =
-    subtotal >= 70000
-      ? 'Min. Rp70.000'
-      : subtotal >= 50000
-      ? 'Min. Rp50.000'
-      : 'Tanpa Minimal';
+  const feeLabel = activeTierLabel;
 
   const generateWhatsAppOrderUrl = () => {
     let text = `Halo Admin, saya ingin memesan Kopi Kenangan:\n\n`;
@@ -186,7 +187,6 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
             {/* Cart Items Cards */}
             <div className="space-y-3.5">
               {items.map((item) => {
-                const discountedItemTotal = Math.round(item.totalItemPrice * 0.5);
                 return (
                   <div
                     key={item.cartItemId}
@@ -220,11 +220,13 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
 
                         <div className="flex items-baseline gap-2 mt-2.5">
                           <span className="text-[14px] font-extrabold text-[#1f1f1f]">
-                            {formatRupiah(discountedItemTotal)}
-                          </span>
-                          <span className="text-[11.5px] font-bold text-[#9b9b9b] line-through">
                             {formatRupiah(item.totalItemPrice)}
                           </span>
+                          {item.quantity > 1 && (
+                            <span className="text-[11px] font-semibold text-[#867e80]">
+                              ({formatRupiah(item.unitPrice)} × {item.quantity})
+                            </span>
+                          )}
                         </div>
                       </div>
 
@@ -330,7 +332,14 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                 <span className="font-bold text-[#1f1f1f]">{formatRupiah(subtotal)}</span>
               </div>
               <div className="flex items-center justify-between text-[#047857]">
-                <span className="font-bold">Diskon 50%</span>
+                <span className="font-bold">
+                  Diskon 50%{' '}
+                  {isDiscountCapped && (
+                    <span className="text-[10.5px] font-semibold text-[#047857]/80">
+                      (Maks. {formatRupiah(maxDiscount)})
+                    </span>
+                  )}
+                </span>
                 <span className="font-extrabold">−{formatRupiah(discount)}</span>
               </div>
               <div className="flex items-center justify-between text-[#555555]">

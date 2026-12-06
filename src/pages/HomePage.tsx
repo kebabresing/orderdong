@@ -115,7 +115,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       product.id.startsWith('frappe-strawberry-cheesecake') ||
       product.id.startsWith('frappe-blueberry-cheesecake') ||
       product.id.startsWith('food-vanilla-cream-long-bread');
-    const discountedPrice = Math.round(product.price * 0.5);
+    const discountedPrice = Math.floor(product.price * 0.5);
 
     return (
       <article
@@ -425,7 +425,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           >
             <div className="text-left">
               <span className="block text-[11px] font-bold text-white/90 leading-tight">
-                {totalItems} produk
+                {totalItems} produk · termasuk fee
               </span>
               <div className="flex items-baseline gap-2 mt-0.5">
                 <span className="text-[18px] font-extrabold leading-none">

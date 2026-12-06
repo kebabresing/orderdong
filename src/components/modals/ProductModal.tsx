@@ -65,8 +65,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
   const addonsDelta = selectedAddons.reduce((sum, a) => sum + (a.price || 0), 0);
   const unitPrice = product.price + optionsDelta + addonsDelta;
   const totalPrice = unitPrice * quantity;
-  const discountedUnitPrice = Math.round(unitPrice * 0.5);
-  const discountedTotalPrice = discountedUnitPrice * quantity;
+  const discountedUnitPrice = Math.floor(unitPrice * 0.5);
+  const discountedTotalPrice = Math.floor(totalPrice * 0.5);
 
   const handleSelectOption = (optKey: string, choice: ProductChoice) => {
     setSelectedOptions((prev) => ({

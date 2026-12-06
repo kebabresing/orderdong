@@ -27,6 +27,9 @@ export const MainLayout: React.FC = () => {
     discount,
     fee,
     grandTotal,
+    activeTierLabel,
+    maxDiscount,
+    isDiscountCapped,
     addToCart,
     removeFromCart,
     updateQuantity,
@@ -120,6 +123,9 @@ export const MainLayout: React.FC = () => {
             discount={discount}
             fee={fee}
             grandTotal={grandTotal}
+            activeTierLabel={activeTierLabel}
+            maxDiscount={maxDiscount}
+            isDiscountCapped={isDiscountCapped}
             currentOutlet={selectedOutlet}
             onUpdateQuantity={updateQuantity}
             onRemoveItem={removeFromCart}
