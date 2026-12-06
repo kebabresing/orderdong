@@ -114,11 +114,17 @@ export function useProducts() {
     setIsSyncing(true);
     setSyncError(null);
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
     try {
       const separator = csvUrl.includes('?') ? '&' : '?';
       const url = forceBustCache ? `${csvUrl}${separator}_t=${Date.now()}` : csvUrl;
 
-      const res = await fetch(url, { cache: forceBustCache ? 'no-store' : 'default' });
+      const res = await fetch(url, {
+        cache: forceBustCache ? 'no-store' : 'default',
+        signal: controller.signal
+      });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
       const csvText = await res.text();
@@ -233,9 +239,14 @@ export function useProducts() {
         setLastSyncedAt(new Date());
       }
     } catch (err: any) {
+      const message =
+        err?.name === 'AbortError'
+          ? 'Koneksi ke Google Sheets lambat (timeout). Menampilkan data tersimpan.'
+          : 'Gagal memuat harga live. Menampilkan data tersimpan.';
       console.warn('[useProducts] Google Sheet sync fallback to local data:', err?.message || err);
-      setSyncError(err?.message || 'Gagal sinkronisasi');
+      setSyncError(message);
     } finally {
+      clearTimeout(timeoutId);
       setIsSyncing(false);
     }
   }, []);

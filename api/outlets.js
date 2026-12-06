@@ -15,6 +15,11 @@ function proxyJasdor(path) {
       }
     };
     const req = https.request(options, (res) => {
+      if (res.statusCode && res.statusCode >= 400) {
+        res.resume();
+        reject(new Error(`Upstream HTTP ${res.statusCode}`));
+        return;
+      }
       let data = '';
       res.on('data', chunk => (data += chunk));
       res.on('end', () => resolve(data));
@@ -95,12 +100,23 @@ export default async function handler(req, res) {
     return;
   }
 
-  const { lat, lng, q } = req.query;
+  if (req.method !== 'GET') {
+    res.status(405).json({ success: false, error: 'Method not allowed', outlets: [] });
+    return;
+  }
+
+  const { lat, lng, q } = req.query || {};
 
   try {
     const params = [];
-    if (lat && lng) params.push(`lat=${lat}&lng=${lng}`);
-    if (q) params.push(`q=${encodeURIComponent(q)}`);
+    const latNum = lat !== undefined ? Number(lat) : NaN;
+    const lngNum = lng !== undefined ? Number(lng) : NaN;
+    if (Number.isFinite(latNum) && Number.isFinite(lngNum) && latNum >= -90 && latNum <= 90 && lngNum >= -180 && lngNum <= 180) {
+      params.push(`lat=${latNum}&lng=${lngNum}`);
+    }
+    if (typeof q === 'string' && q.trim()) {
+      params.push(`q=${encodeURIComponent(q.trim().slice(0, 100))}`);
+    }
     const qs = params.length > 0 ? `?${params.join('&')}` : '';
 
     const html = await proxyJasdor(`/pilih-outlet${qs}`);

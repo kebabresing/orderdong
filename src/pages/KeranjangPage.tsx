@@ -40,6 +40,7 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
 }) => {
   const [customerName, setCustomerName] = useState('');
   const [nameError, setNameError] = useState(false);
+  const [outletError, setOutletError] = useState(false);
 
   const feeLabel = activeTierLabel;
 
@@ -74,6 +75,13 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
   };
 
   const handleOrder = () => {
+    if (!currentOutlet) {
+      setOutletError(true);
+      onSwitchOutlet();
+      return;
+    }
+    setOutletError(false);
+
     if (!customerName.trim()) {
       setNameError(true);
       const inputEl = document.getElementById('input-nama-pemesan');
@@ -82,7 +90,13 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
       return;
     }
     setNameError(false);
-    window.open(generateWhatsAppOrderUrl(), '_blank', 'noopener,noreferrer');
+
+    const waUrl = generateWhatsAppOrderUrl();
+    const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
+    // Fallback for iOS Safari / Instagram / TikTok in-app browsers that block window.open
+    if (!popup) {
+      window.location.href = waUrl;
+    }
   };
 
   return (
@@ -152,7 +166,7 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
         <>
           <main className="flex-1 px-4 pt-4 pb-32 space-y-5">
             {/* Outlet Summary Card */}
-            {currentOutlet && (
+            {currentOutlet ? (
               <div className="rounded-[10px] border border-[#ececec] bg-white px-4 py-3.5 shadow-[0_4px_16px_rgba(15,23,42,0.08)] flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-[13px] font-extrabold text-[#1f1f1f] truncate">
@@ -170,6 +184,22 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                   Ubah
                 </button>
               </div>
+            ) : (
+              <button
+                type="button"
+                onClick={onSwitchOutlet}
+                className={`w-full rounded-[10px] border px-4 py-3.5 text-left flex items-center justify-between gap-3 cursor-pointer transition ${
+                  outletError
+                    ? 'border-[#bf1926] bg-[#fef2f2] text-[#bf1926]'
+                    : 'border-[#bcd3f0] bg-[#eff5fd] text-[#1659b7]'
+                }`}
+              >
+                <div>
+                  <p className="text-[13px] font-extrabold">Pilih Outlet Terlebih Dahulu</p>
+                  <p className="text-[11px] opacity-80 mt-0.5">Wajib pilih outlet pickup sebelum memesan</p>
+                </div>
+                <span className="text-[12px] font-extrabold shrink-0">Pilih →</span>
+              </button>
             )}
 
             {/* Order Items Section Header: "Pesan" + Outlined Blue Pill "Tambah Pesanan +" */}
@@ -235,6 +265,13 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                           src={item.image}
                           alt={item.name}
                           className="w-full h-full object-contain"
+                          onError={(e) => {
+                            const target = e.currentTarget;
+                            if (!target.dataset.fallbackApplied) {
+                              target.dataset.fallbackApplied = '1';
+                              target.src = '/products/bluebericano.png';
+                            }
+                          }}
                         />
                       </div>
                     </div>

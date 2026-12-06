@@ -58,10 +58,14 @@ export const PilihOutletPage: React.FC<PilihOutletPageProps> = ({
   // Fetch real-time outlets when GPS coordinates or search query changes
   useEffect(() => {
     let active = true;
+    let controller: AbortController | null = null;
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
 
     async function loadLiveOutlets() {
       if ((location.lat && location.lng) || searchQuery.trim().length > 1) {
         setIsLoadingLive(true);
+        controller = new AbortController();
+        timeoutId = setTimeout(() => controller?.abort(), 8000);
         try {
           const params = new URLSearchParams();
           if (location.lat && location.lng) {
@@ -72,7 +76,9 @@ export const PilihOutletPage: React.FC<PilihOutletPageProps> = ({
             params.set('q', searchQuery.trim());
           }
 
-          const res = await fetch(`/api/outlets?${params.toString()}`);
+          const res = await fetch(`/api/outlets?${params.toString()}`, {
+            signal: controller.signal
+          });
           const contentType = res.headers.get('content-type') || '';
           if (res.ok && contentType.includes('application/json')) {
             const data = await res.json();
@@ -82,8 +88,12 @@ export const PilihOutletPage: React.FC<PilihOutletPageProps> = ({
               return;
             }
           }
-        } catch (err) {
-          console.warn('[PilihOutlet] Live fetch fallback to local data:', err);
+        } catch (err: any) {
+          if (err?.name !== 'AbortError') {
+            console.warn('[PilihOutlet] Live fetch fallback to local data:', err);
+          }
+        } finally {
+          if (timeoutId) clearTimeout(timeoutId);
         }
         if (active) {
           setIsLoadingLive(false);
@@ -100,6 +110,8 @@ export const PilihOutletPage: React.FC<PilihOutletPageProps> = ({
     return () => {
       active = false;
       clearTimeout(debounceTimer);
+      if (timeoutId) clearTimeout(timeoutId);
+      controller?.abort();
     };
   }, [location.lat, location.lng, searchQuery]);
 

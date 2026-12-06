@@ -59,15 +59,45 @@ export function calculateCartPricing(subtotal: number) {
   };
 }
 
+function sanitizeStoredCart(raw: unknown): CartItem[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter(
+      (i): i is CartItem =>
+        typeof i === 'object' &&
+        i !== null &&
+        typeof i.cartItemId === 'string' &&
+        typeof i.name === 'string' &&
+        typeof i.unitPrice === 'number' &&
+        Number.isFinite(i.unitPrice) &&
+        i.unitPrice > 0 &&
+        typeof i.quantity === 'number' &&
+        Number.isFinite(i.quantity) &&
+        i.quantity > 0
+    )
+    .map((i) => ({
+      ...i,
+      selectedOptions: i.selectedOptions && typeof i.selectedOptions === 'object' ? i.selectedOptions : {},
+      selectedAddons: Array.isArray(i.selectedAddons) ? i.selectedAddons : [],
+      notes: typeof i.notes === 'string' ? i.notes : '',
+      totalItemPrice: i.unitPrice * i.quantity
+    }));
+}
+
 export function useCart() {
   const [items, setItems] = useState<CartItem[]>(() => {
     try {
       const stored = localStorage.getItem(CART_STORAGE_KEY);
       if (stored) {
-        return JSON.parse(stored);
+        return sanitizeStoredCart(JSON.parse(stored));
       }
     } catch (e) {
-      console.error('Error loading cart:', e);
+      console.warn('[useCart] Corrupted cart storage, resetting:', e);
+      try {
+        localStorage.removeItem(CART_STORAGE_KEY);
+      } catch {
+        // ignore
+      }
     }
     return [];
   });

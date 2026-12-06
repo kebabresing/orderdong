@@ -133,6 +133,13 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               src={product.image}
               alt={product.name}
               className="h-44 w-44 object-contain mix-blend-multiply"
+              onError={(e) => {
+                const target = e.currentTarget;
+                if (!target.dataset.fallbackApplied) {
+                  target.dataset.fallbackApplied = '1';
+                  target.src = '/products/bluebericano.png';
+                }
+              }}
             />
           </div>
 

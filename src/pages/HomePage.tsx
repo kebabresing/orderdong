@@ -37,11 +37,12 @@ export const HomePage: React.FC<HomePageProps> = ({
   onOpenFee,
   onOpenWifi
 }) => {
-  const { products, categories, isSyncing, refreshProducts } = useProducts();
+  const { products, categories, isSyncing, syncError, refreshProducts } = useProducts();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [dismissSyncError, setDismissSyncError] = useState(false);
 
   // Map productId -> quantity in cart for crimson "1 x" badge on product cards
   const cartQtyByProduct = useMemo(() => {
@@ -95,6 +96,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   const handleRefresh = async () => {
+    setDismissSyncError(false);
     setIsRefreshing(true);
     await refreshProducts();
     setTimeout(() => setIsRefreshing(false), 450);
@@ -130,6 +132,13 @@ export const HomePage: React.FC<HomePageProps> = ({
             alt={product.name}
             className="w-[88%] h-[88%] object-contain group-hover:scale-105 transition-transform duration-300"
             loading="lazy"
+            onError={(e) => {
+              const target = e.currentTarget;
+              if (!target.dataset.fallbackApplied) {
+                target.dataset.fallbackApplied = '1';
+                target.src = '/products/bluebericano.png';
+              }
+            }}
           />
 
           {/* Top-left Crimson Badges ("1 x" & "Custom") */}
@@ -370,6 +379,30 @@ export const HomePage: React.FC<HomePageProps> = ({
           </svg>
         </button>
       </div>
+
+      {/* Subtle Sync Fallback Notice if Google Sheets fails */}
+      {syncError && !dismissSyncError && (
+        <div className="mx-3.5 mt-2 rounded-2xl bg-[#fff9e6] border border-[#f2e2b6] px-3.5 py-2 flex items-center justify-between gap-2 text-[11px] text-[#784b08]">
+          <span className="font-semibold leading-snug">{syncError}</span>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleRefresh}
+              className="font-extrabold text-[#1659b7] hover:underline cursor-pointer"
+            >
+              Coba Lagi
+            </button>
+            <button
+              type="button"
+              onClick={() => setDismissSyncError(true)}
+              aria-label="Tutup pemberitahuan"
+              className="text-[#92600a] hover:text-[#1d1d1f] cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Main Product Catalog */}
       <main className={`px-3.5 pt-3 flex-1 ${totalItems > 0 ? 'pb-28' : 'pb-10'}`}>

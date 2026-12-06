@@ -39,18 +39,45 @@ export function isSecureEnvironment(): boolean {
   return window.location.protocol === 'https:' || isLocalhost;
 }
 
+function safeStorageGet(key: string): string | null {
+  try {
+    return typeof localStorage !== 'undefined' ? localStorage.getItem(key) : null;
+  } catch {
+    return null;
+  }
+}
+
+function safeStorageSet(key: string, value: string) {
+  try {
+    if (typeof localStorage !== 'undefined') localStorage.setItem(key, value);
+  } catch {
+    // Safari Private Mode / restricted WebView
+  }
+}
+
+function safeStorageRemove(key: string) {
+  try {
+    if (typeof localStorage !== 'undefined') localStorage.removeItem(key);
+  } catch {
+    // ignore
+  }
+}
+
 export function useLocation() {
   const [location, setLocation] = useState<LocationState>(() => {
     const os = detectOS();
-    const storedLat = typeof localStorage !== 'undefined' ? localStorage.getItem('jasdor_user_lat') : null;
-    const storedLng = typeof localStorage !== 'undefined' ? localStorage.getItem('jasdor_user_lng') : null;
-    const storedAcc = typeof localStorage !== 'undefined' ? localStorage.getItem('jasdor_user_acc') : null;
+    const storedLat = safeStorageGet('jasdor_user_lat');
+    const storedLng = safeStorageGet('jasdor_user_lng');
+    const storedAcc = safeStorageGet('jasdor_user_acc');
 
-    if (storedLat && storedLng) {
+    const parsedLat = storedLat ? parseFloat(storedLat) : NaN;
+    const parsedLng = storedLng ? parseFloat(storedLng) : NaN;
+
+    if (Number.isFinite(parsedLat) && Number.isFinite(parsedLng)) {
       return {
-        lat: parseFloat(storedLat),
-        lng: parseFloat(storedLng),
-        accuracy: storedAcc ? parseFloat(storedAcc) : null,
+        lat: parsedLat,
+        lng: parsedLng,
+        accuracy: storedAcc && Number.isFinite(parseFloat(storedAcc)) ? parseFloat(storedAcc) : null,
         status: 'granted',
         errorMessage: null,
         deviceOs: os
@@ -123,9 +150,9 @@ export function useLocation() {
       }
 
       const { latitude, longitude, accuracy } = position.coords;
-      localStorage.setItem('jasdor_user_lat', latitude.toString());
-      localStorage.setItem('jasdor_user_lng', longitude.toString());
-      localStorage.setItem('jasdor_user_acc', accuracy.toString());
+      safeStorageSet('jasdor_user_lat', latitude.toString());
+      safeStorageSet('jasdor_user_lng', longitude.toString());
+      safeStorageSet('jasdor_user_acc', accuracy.toString());
 
       setLocation({
         lat: latitude,
@@ -168,9 +195,9 @@ export function useLocation() {
   }, []);
 
   const clearLocation = useCallback(() => {
-    localStorage.removeItem('jasdor_user_lat');
-    localStorage.removeItem('jasdor_user_lng');
-    localStorage.removeItem('jasdor_user_acc');
+    safeStorageRemove('jasdor_user_lat');
+    safeStorageRemove('jasdor_user_lng');
+    safeStorageRemove('jasdor_user_acc');
     setLocation({
       lat: null,
       lng: null,
@@ -182,9 +209,9 @@ export function useLocation() {
   }, []);
 
   const setManualCoordinates = useCallback((lat: number, lng: number, _cityName?: string) => {
-    localStorage.setItem('jasdor_user_lat', lat.toString());
-    localStorage.setItem('jasdor_user_lng', lng.toString());
-    localStorage.setItem('jasdor_user_acc', '500');
+    safeStorageSet('jasdor_user_lat', lat.toString());
+    safeStorageSet('jasdor_user_lng', lng.toString());
+    safeStorageSet('jasdor_user_acc', '500');
     setLocation({
       lat,
       lng,
