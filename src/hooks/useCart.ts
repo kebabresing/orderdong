@@ -32,32 +32,30 @@ export function calculateCartPricing(subtotal: number) {
     };
   }
 
-  const rawHalf = Math.floor(subtotal * 0.5);
-  const eligibleTiers = PRICING_TIERS.filter((t) => subtotal >= t.minSubtotal);
-
-  // Automatically pick the eligible tier that gives the lowest grandTotal for the customer
-  let best = eligibleTiers[0];
-  let bestDiscount = Math.min(rawHalf, best.maxDiscount);
-  let bestTotal = Math.max(0, subtotal - bestDiscount + best.fee);
-
-  for (let i = 1; i < eligibleTiers.length; i++) {
-    const tier = eligibleTiers[i];
-    const disc = Math.min(rawHalf, tier.maxDiscount);
-    const total = Math.max(0, subtotal - disc + tier.fee);
-    if (total < bestTotal) {
-      best = tier;
-      bestDiscount = disc;
-      bestTotal = total;
-    }
+  // Strict tier selection by subtotal threshold:
+  // - >= 70.000 -> Min. Rp70.000 (Fee Rp3.000, maks. diskon Rp30.000)
+  // - >= 50.000 -> Min. Rp50.000 (Fee Rp5.000, maks. diskon Rp30.000)
+  // - <  50.000 -> Tanpa Minimal (Fee Rp6.000, maks. diskon Rp35.000)
+  let tier: PricingTier;
+  if (subtotal >= 70000) {
+    tier = PRICING_TIERS[2];
+  } else if (subtotal >= 50000) {
+    tier = PRICING_TIERS[1];
+  } else {
+    tier = PRICING_TIERS[0];
   }
 
+  const rawHalf = Math.floor(subtotal * 0.5);
+  const discount = Math.min(rawHalf, tier.maxDiscount);
+  const grandTotal = Math.max(0, subtotal - discount + tier.fee);
+
   return {
-    discount: bestDiscount,
-    fee: best.fee,
-    grandTotal: bestTotal,
-    activeTierLabel: best.label,
-    maxDiscount: best.maxDiscount,
-    isDiscountCapped: rawHalf > best.maxDiscount
+    discount,
+    fee: tier.fee,
+    grandTotal,
+    activeTierLabel: tier.label,
+    maxDiscount: tier.maxDiscount,
+    isDiscountCapped: rawHalf > tier.maxDiscount
   };
 }
 
