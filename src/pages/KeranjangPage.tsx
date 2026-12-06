@@ -1,7 +1,38 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Outlet, CartItem } from '../types';
 import { formatRupiah } from '../utils/formatters';
 import { APP_CONFIG } from '../data/config';
+
+interface TimeSlotOption {
+  value: string;
+  label: string;
+  isTomorrow: boolean;
+}
+
+function generateQuarterHourSlots(count = 24): TimeSlotOption[] {
+  const now = new Date();
+  const start = new Date(now.getTime());
+  const minutes = start.getMinutes();
+  const nextQuarter = Math.ceil((minutes + 1) / 15) * 15;
+  start.setMinutes(nextQuarter, 0, 0);
+
+  const todayDate = now.getDate();
+  const slots: TimeSlotOption[] = [];
+
+  for (let i = 0; i < count; i++) {
+    const slotDate = new Date(start.getTime() + i * 15 * 60 * 1000);
+    const hh = String(slotDate.getHours()).padStart(2, '0');
+    const mm = String(slotDate.getMinutes()).padStart(2, '0');
+    const isTomorrow = slotDate.getDate() !== todayDate;
+    const timeStr = `${hh}:${mm}`;
+    slots.push({
+      value: isTomorrow ? `${timeStr} WIB (Besok)` : `${timeStr} WIB`,
+      label: timeStr,
+      isTomorrow
+    });
+  }
+  return slots;
+}
 
 interface KeranjangPageProps {
   items: CartItem[];
@@ -42,12 +73,21 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
   const [nameError, setNameError] = useState(false);
   const [outletError, setOutletError] = useState(false);
 
+  const timeSlots = useMemo(() => generateQuarterHourSlots(24), []);
+  const [checkoutTimeMode, setCheckoutTimeMode] = useState<'now' | 'scheduled'>('now');
+  const [selectedTimeSlot, setSelectedTimeSlot] = useState<string>(() => timeSlots[0]?.value || '');
+
   const feeLabel = activeTierLabel;
+  const checkoutTimeText =
+    checkoutTimeMode === 'now'
+      ? 'Sekarang (Secepatnya)'
+      : `Jam ${selectedTimeSlot || timeSlots[0]?.value || 'Sekarang'}`;
 
   const generateWhatsAppOrderUrl = () => {
     let text = `Halo Admin, saya ingin memesan Kopi Kenangan:\n\n`;
     text += `👤 *Nama Pemesan:* ${customerName.trim()}\n`;
     text += `📍 *Outlet:* ${currentOutlet?.name || 'Default Outlet'}\n`;
+    text += `⏰ *Waktu Checkout:* ${checkoutTimeText}\n`;
     text += `\n*Daftar Pesanan:*\n`;
 
     items.forEach((item, index) => {
@@ -359,6 +399,87 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                 <p className="mt-1.5 text-[11.5px] font-bold text-[#bf1926]">
                   Nama pemesan wajib diisi sebelum menekan tombol Pesan.
                 </p>
+              )}
+            </div>
+
+            {/* Checkout Time Selector Card (Sekarang / Kelipatan 15 Menit) */}
+            <div className="rounded-[10px] border border-[#ececec] bg-white p-4 shadow-[0_4px_16px_rgba(15,23,42,0.08)]">
+              <div className="flex items-center justify-between gap-2 mb-2.5">
+                <div className="flex items-center gap-1.5">
+                  <svg className="w-4 h-4 text-[#1659b7]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2.2"
+                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <span className="text-[13px] font-extrabold text-[#1f1f1f]">
+                    Waktu Checkout
+                  </span>
+                </div>
+                <span className="text-[11px] font-bold text-[#1659b7]">
+                  {checkoutTimeMode === 'now' ? 'Sekarang' : selectedTimeSlot}
+                </span>
+              </div>
+
+              {/* Mode Toggle: Sekarang vs Pilih Jam */}
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCheckoutTimeMode('now')}
+                  className={`h-10 rounded-lg text-[12.5px] font-extrabold border transition cursor-pointer ${
+                    checkoutTimeMode === 'now'
+                      ? 'bg-[#1659b7] border-[#1659b7] text-white shadow-xs'
+                      : 'bg-[#fafafa] border-[#e5e5e5] text-[#555555] hover:border-[#bcd3f0]'
+                  }`}
+                >
+                  Sekarang
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCheckoutTimeMode('scheduled')}
+                  className={`h-10 rounded-lg text-[12.5px] font-extrabold border transition cursor-pointer ${
+                    checkoutTimeMode === 'scheduled'
+                      ? 'bg-[#1659b7] border-[#1659b7] text-white shadow-xs'
+                      : 'bg-[#fafafa] border-[#e5e5e5] text-[#555555] hover:border-[#bcd3f0]'
+                  }`}
+                >
+                  Pilih Jam (15 mnt)
+                </button>
+              </div>
+
+              {/* 15-Minute Slots Grid */}
+              {checkoutTimeMode === 'scheduled' && (
+                <div className="mt-3 pt-3 border-t border-[#f2f2f2]">
+                  <p className="text-[11px] text-[#867e80] mb-2">
+                    Pilih jam checkout (kelipatan 15 menit):
+                  </p>
+                  <div className="grid grid-cols-4 gap-1.5 max-h-40 overflow-y-auto pr-0.5">
+                    {timeSlots.map((slot) => {
+                      const isSelected = selectedTimeSlot === slot.value;
+                      return (
+                        <button
+                          key={slot.value}
+                          type="button"
+                          onClick={() => setSelectedTimeSlot(slot.value)}
+                          className={`py-2 px-1.5 rounded-lg text-center border transition cursor-pointer ${
+                            isSelected
+                              ? 'bg-[#eff5fd] border-[#1659b7] text-[#1659b7] font-extrabold'
+                              : 'bg-white border-[#ececec] text-[#1f1f1f] font-semibold hover:border-[#bcd3f0]'
+                          }`}
+                        >
+                          <span className="block text-[12px] leading-none">{slot.label}</span>
+                          {slot.isTomorrow && (
+                            <span className="block text-[9px] text-[#867e80] mt-0.5 leading-none">
+                              Besok
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               )}
             </div>
 
