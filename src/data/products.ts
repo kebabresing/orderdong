@@ -54,11 +54,6 @@ export const PRODUCTS_DATA: Product[] = [
             "value": "large",
             "label": "Large",
             "price": 8000
-          },
-          {
-            "value": "jumbo",
-            "label": "Jumbo",
-            "price": 12000
           }
         ]
       },
@@ -359,11 +354,6 @@ export const PRODUCTS_DATA: Product[] = [
             "value": "large",
             "label": "Large",
             "price": 8000
-          },
-          {
-            "value": "jumbo",
-            "label": "Jumbo",
-            "price": 12000
           }
         ]
       },
@@ -1700,11 +1690,6 @@ export const PRODUCTS_DATA: Product[] = [
             "value": "large",
             "label": "Large",
             "price": 8000
-          },
-          {
-            "value": "jumbo",
-            "label": "Jumbo",
-            "price": 12000
           }
         ]
       },
@@ -2005,11 +1990,6 @@ export const PRODUCTS_DATA: Product[] = [
             "value": "large",
             "label": "Large",
             "price": 8000
-          },
-          {
-            "value": "jumbo",
-            "label": "Jumbo",
-            "price": 12000
           }
         ]
       },
@@ -2648,11 +2628,6 @@ export const PRODUCTS_DATA: Product[] = [
             "value": "large",
             "label": "Large",
             "price": 3000
-          },
-          {
-            "value": "jumbo",
-            "label": "Jumbo",
-            "price": 12000
           }
         ]
       },
