@@ -74,14 +74,17 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
   const [outletError, setOutletError] = useState(false);
 
   const timeSlots = useMemo(() => generateQuarterHourSlots(24), []);
-  const [checkoutTimeMode, setCheckoutTimeMode] = useState<'now' | 'scheduled'>('now');
+  const [checkoutTimeMode, setCheckoutTimeMode] = useState<'now' | 'scheduled' | null>(null);
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<string>(() => timeSlots[0]?.value || '');
+  const [timeError, setTimeError] = useState(false);
 
   const feeLabel = activeTierLabel;
   const checkoutTimeText =
     checkoutTimeMode === 'now'
       ? 'Sekarang (Secepatnya)'
-      : `Jam ${selectedTimeSlot || timeSlots[0]?.value || 'Sekarang'}`;
+      : checkoutTimeMode === 'scheduled'
+      ? `Jam ${selectedTimeSlot || timeSlots[0]?.value || ''}`
+      : '';
 
   const generateWhatsAppOrderUrl = () => {
     let text = `Halo Admin, saya ingin memesan Kopi Kenangan:\n\n`;
@@ -130,6 +133,14 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
       return;
     }
     setNameError(false);
+
+    if (!checkoutTimeMode || (checkoutTimeMode === 'scheduled' && !selectedTimeSlot)) {
+      setTimeError(true);
+      const timeCardEl = document.getElementById('waktu-checkout-card');
+      timeCardEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    setTimeError(false);
 
     const waUrl = generateWhatsAppOrderUrl();
     const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
@@ -402,8 +413,13 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
               )}
             </div>
 
-            {/* Checkout Time Selector Card (Sekarang / Kelipatan 15 Menit) */}
-            <div className="rounded-[10px] border border-[#ececec] bg-white p-4 shadow-[0_4px_16px_rgba(15,23,42,0.08)]">
+            {/* Checkout Time Selector Card (Wajib Pilih: Sekarang / Kelipatan 15 Menit) */}
+            <div
+              id="waktu-checkout-card"
+              className={`rounded-[10px] border bg-white p-4 shadow-[0_4px_16px_rgba(15,23,42,0.08)] transition ${
+                timeError ? 'border-[#bf1926] ring-2 ring-[#bf1926]/15' : 'border-[#ececec]'
+              }`}
+            >
               <div className="flex items-center justify-between gap-2 mb-2.5">
                 <div className="flex items-center gap-1.5">
                   <svg className="w-4 h-4 text-[#1659b7]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -415,19 +431,30 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                     />
                   </svg>
                   <span className="text-[13px] font-extrabold text-[#1f1f1f]">
-                    Waktu Checkout
+                    Waktu Checkout <span className="text-[#bf1926]">*</span>
                   </span>
                 </div>
-                <span className="text-[11px] font-bold text-[#1659b7]">
-                  {checkoutTimeMode === 'now' ? 'Sekarang' : selectedTimeSlot}
+                <span
+                  className={`text-[11px] font-bold ${
+                    checkoutTimeMode ? 'text-[#1659b7]' : 'text-[#9a9a9a]'
+                  }`}
+                >
+                  {checkoutTimeMode === 'now'
+                    ? 'Sekarang'
+                    : checkoutTimeMode === 'scheduled'
+                    ? selectedTimeSlot
+                    : 'Belum dipilih'}
                 </span>
               </div>
 
-              {/* Mode Toggle: Sekarang vs Pilih Jam */}
+              {/* Mode Toggle: Sekarang vs Pilih Jam (both unselected by default) */}
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
-                  onClick={() => setCheckoutTimeMode('now')}
+                  onClick={() => {
+                    setCheckoutTimeMode('now');
+                    setTimeError(false);
+                  }}
                   className={`h-10 rounded-lg text-[12.5px] font-extrabold border transition cursor-pointer ${
                     checkoutTimeMode === 'now'
                       ? 'bg-[#1659b7] border-[#1659b7] text-white shadow-xs'
@@ -438,7 +465,10 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setCheckoutTimeMode('scheduled')}
+                  onClick={() => {
+                    setCheckoutTimeMode('scheduled');
+                    setTimeError(false);
+                  }}
                   className={`h-10 rounded-lg text-[12.5px] font-extrabold border transition cursor-pointer ${
                     checkoutTimeMode === 'scheduled'
                       ? 'bg-[#1659b7] border-[#1659b7] text-white shadow-xs'
@@ -448,6 +478,12 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                   Pilih Jam (15 mnt)
                 </button>
               </div>
+
+              {timeError && (
+                <p className="mt-2 text-[11.5px] font-bold text-[#bf1926]">
+                  Pilih waktu checkout terlebih dahulu sebelum menekan tombol Pesan.
+                </p>
+              )}
 
               {/* 15-Minute Slots Grid */}
               {checkoutTimeMode === 'scheduled' && (
