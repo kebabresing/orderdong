@@ -1,19 +1,23 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Outlet, CartItem } from '../types';
 import { formatRupiah } from '../utils/formatters';
 import { APP_CONFIG } from '../data/config';
 
+const MIN_LEAD_MS = 15 * 60 * 1000; // Minimal 15 menit dari waktu sekarang
+
 interface TimeSlotOption {
   value: string;
   label: string;
+  timestamp: number;
   isTomorrow: boolean;
+  isTooClose: boolean;
 }
 
-function generateQuarterHourSlots(count = 24): TimeSlotOption[] {
-  const now = new Date();
-  const start = new Date(now.getTime());
-  const minutes = start.getMinutes();
-  const nextQuarter = Math.ceil((minutes + 1) / 15) * 15;
+function generateQuarterHourSlots(nowMs: number, count = 25): TimeSlotOption[] {
+  const now = new Date(nowMs);
+  const start = new Date(nowMs);
+  // Mulai dari kelipatan 15 menit berikutnya yang belum lewat (> sekarang)
+  const nextQuarter = (Math.floor(start.getMinutes() / 15) + 1) * 15;
   start.setMinutes(nextQuarter, 0, 0);
 
   const todayDate = now.getDate();
@@ -21,14 +25,18 @@ function generateQuarterHourSlots(count = 24): TimeSlotOption[] {
 
   for (let i = 0; i < count; i++) {
     const slotDate = new Date(start.getTime() + i * 15 * 60 * 1000);
+    const ts = slotDate.getTime();
     const hh = String(slotDate.getHours()).padStart(2, '0');
     const mm = String(slotDate.getMinutes()).padStart(2, '0');
     const isTomorrow = slotDate.getDate() !== todayDate;
+    const isTooClose = ts - nowMs < MIN_LEAD_MS;
     const timeStr = `${hh}:${mm}`;
     slots.push({
       value: isTomorrow ? `${timeStr} WIB (Besok)` : `${timeStr} WIB`,
       label: timeStr,
-      isTomorrow
+      timestamp: ts,
+      isTomorrow,
+      isTooClose
     });
   }
   return slots;
@@ -73,17 +81,33 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
   const [nameError, setNameError] = useState(false);
   const [outletError, setOutletError] = useState(false);
 
-  const timeSlots = useMemo(() => generateQuarterHourSlots(24), []);
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setNowMs(Date.now()), 15000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const timeSlots = useMemo(() => generateQuarterHourSlots(nowMs, 25), [nowMs]);
   const [checkoutTimeMode, setCheckoutTimeMode] = useState<'now' | 'scheduled' | null>(null);
-  const [selectedTimeSlot, setSelectedTimeSlot] = useState<string>(() => timeSlots[0]?.value || '');
-  const [timeError, setTimeError] = useState(false);
+  const [selectedTimeSlot, setSelectedTimeSlot] = useState<string>('');
+  const [timeError, setTimeError] = useState<string | null>(null);
+
+  // Auto-clear selected slot if time passes and it becomes < 15 minutes away
+  useEffect(() => {
+    if (checkoutTimeMode === 'scheduled' && selectedTimeSlot) {
+      const found = timeSlots.find((s) => s.value === selectedTimeSlot);
+      if (!found || found.isTooClose) {
+        setSelectedTimeSlot('');
+      }
+    }
+  }, [timeSlots, checkoutTimeMode, selectedTimeSlot]);
 
   const feeLabel = activeTierLabel;
   const checkoutTimeText =
     checkoutTimeMode === 'now'
       ? 'Sekarang (Secepatnya)'
-      : checkoutTimeMode === 'scheduled'
-      ? `Jam ${selectedTimeSlot || timeSlots[0]?.value || ''}`
+      : checkoutTimeMode === 'scheduled' && selectedTimeSlot
+      ? `Jam ${selectedTimeSlot}`
       : '';
 
   const generateWhatsAppOrderUrl = () => {
@@ -134,13 +158,32 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
     }
     setNameError(false);
 
-    if (!checkoutTimeMode || (checkoutTimeMode === 'scheduled' && !selectedTimeSlot)) {
-      setTimeError(true);
+    if (!checkoutTimeMode) {
+      setTimeError('Pilih waktu checkout terlebih dahulu sebelum menekan tombol Pesan.');
       const timeCardEl = document.getElementById('waktu-checkout-card');
       timeCardEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
-    setTimeError(false);
+
+    if (checkoutTimeMode === 'scheduled') {
+      const freshSlots = generateQuarterHourSlots(Date.now(), 25);
+      const chosen = freshSlots.find((s) => s.value === selectedTimeSlot);
+      if (!selectedTimeSlot || !chosen) {
+        setTimeError('Silakan pilih salah satu jam checkout terlebih dahulu.');
+        const timeCardEl = document.getElementById('waktu-checkout-card');
+        timeCardEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      if (chosen.isTooClose) {
+        setSelectedTimeSlot('');
+        setNowMs(Date.now());
+        setTimeError('Jam tersebut sudah terlalu mepet (< 15 menit). Pilih jam berikutnya atau pilih Sekarang.');
+        const timeCardEl = document.getElementById('waktu-checkout-card');
+        timeCardEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+    }
+    setTimeError(null);
 
     const waUrl = generateWhatsAppOrderUrl();
     const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
@@ -436,12 +479,14 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                 </div>
                 <span
                   className={`text-[11px] font-bold ${
-                    checkoutTimeMode ? 'text-[#1659b7]' : 'text-[#9a9a9a]'
+                    checkoutTimeMode === 'now' || (checkoutTimeMode === 'scheduled' && selectedTimeSlot)
+                      ? 'text-[#1659b7]'
+                      : 'text-[#9a9a9a]'
                   }`}
                 >
                   {checkoutTimeMode === 'now'
                     ? 'Sekarang'
-                    : checkoutTimeMode === 'scheduled'
+                    : checkoutTimeMode === 'scheduled' && selectedTimeSlot
                     ? selectedTimeSlot
                     : 'Belum dipilih'}
                 </span>
@@ -453,9 +498,9 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                   type="button"
                   onClick={() => {
                     setCheckoutTimeMode('now');
-                    setTimeError(false);
+                    setTimeError(null);
                   }}
-                  className={`h-10 rounded-lg text-[12.5px] font-extrabold border transition cursor-pointer ${
+                  className={`h-10 rounded-lg text-[12.5px] font-extrabold border transition cursor-pointer focus:outline-none ${
                     checkoutTimeMode === 'now'
                       ? 'bg-[#1659b7] border-[#1659b7] text-white shadow-xs'
                       : 'bg-[#fafafa] border-[#e5e5e5] text-[#555555] hover:border-[#bcd3f0]'
@@ -466,10 +511,11 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                 <button
                   type="button"
                   onClick={() => {
+                    setNowMs(Date.now());
                     setCheckoutTimeMode('scheduled');
-                    setTimeError(false);
+                    setTimeError(null);
                   }}
-                  className={`h-10 rounded-lg text-[12.5px] font-extrabold border transition cursor-pointer ${
+                  className={`h-10 rounded-lg text-[12.5px] font-extrabold border transition cursor-pointer focus:outline-none ${
                     checkoutTimeMode === 'scheduled'
                       ? 'bg-[#1659b7] border-[#1659b7] text-white shadow-xs'
                       : 'bg-[#fafafa] border-[#e5e5e5] text-[#555555] hover:border-[#bcd3f0]'
@@ -481,7 +527,7 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
 
               {timeError && (
                 <p className="mt-2 text-[11.5px] font-bold text-[#bf1926]">
-                  Pilih waktu checkout terlebih dahulu sebelum menekan tombol Pesan.
+                  {timeError}
                 </p>
               )}
 
@@ -489,27 +535,42 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
               {checkoutTimeMode === 'scheduled' && (
                 <div className="mt-3 pt-3 border-t border-[#f2f2f2]">
                   <p className="text-[11px] text-[#867e80] mb-2">
-                    Pilih jam checkout (kelipatan 15 menit):
+                    Pilih jam checkout (minimal 15 menit dari sekarang):
                   </p>
                   <div className="grid grid-cols-4 gap-1.5 max-h-40 overflow-y-auto pr-0.5">
                     {timeSlots.map((slot) => {
-                      const isSelected = selectedTimeSlot === slot.value;
+                      const isSelected = selectedTimeSlot === slot.value && !slot.isTooClose;
                       return (
                         <button
                           key={slot.value}
                           type="button"
-                          onClick={() => setSelectedTimeSlot(slot.value)}
-                          className={`py-2 px-1.5 rounded-lg text-center border transition cursor-pointer ${
-                            isSelected
-                              ? 'bg-[#eff5fd] border-[#1659b7] text-[#1659b7] font-extrabold'
-                              : 'bg-white border-[#ececec] text-[#1f1f1f] font-semibold hover:border-[#bcd3f0]'
+                          disabled={slot.isTooClose}
+                          onClick={() => {
+                            if (slot.isTooClose) return;
+                            setSelectedTimeSlot(slot.value);
+                            setTimeError(null);
+                          }}
+                          className={`py-2 px-1.5 rounded-lg text-center border transition focus:outline-none ${
+                            slot.isTooClose
+                              ? 'bg-[#f5f5f5] border-[#eeeeee] text-[#bdbdbd] cursor-not-allowed'
+                              : isSelected
+                              ? 'bg-[#eff5fd] border-[#1659b7] text-[#1659b7] font-extrabold cursor-pointer'
+                              : 'bg-white border-[#ececec] text-[#1f1f1f] font-semibold hover:border-[#bcd3f0] cursor-pointer'
                           }`}
                         >
-                          <span className="block text-[12px] leading-none">{slot.label}</span>
-                          {slot.isTomorrow && (
-                            <span className="block text-[9px] text-[#867e80] mt-0.5 leading-none">
-                              Besok
+                          <span className={`block text-[12px] leading-none ${slot.isTooClose ? 'line-through' : ''}`}>
+                            {slot.label}
+                          </span>
+                          {slot.isTooClose ? (
+                            <span className="block text-[9px] text-[#bdbdbd] mt-0.5 leading-none">
+                              Mepet
                             </span>
+                          ) : (
+                            slot.isTomorrow && (
+                              <span className="block text-[9px] text-[#867e80] mt-0.5 leading-none">
+                                Besok
+                              </span>
+                            )
                           )}
                         </button>
                       );
