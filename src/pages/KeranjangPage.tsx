@@ -91,6 +91,7 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
   const [checkoutTimeMode, setCheckoutTimeMode] = useState<'now' | 'scheduled' | null>(null);
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<string>('');
   const [timeError, setTimeError] = useState<string | null>(null);
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
 
   // Auto-clear selected slot if time passes and it becomes < 15 minutes away
   useEffect(() => {
@@ -141,11 +142,11 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
     return `https://wa.me/${APP_CONFIG.adminWhatsappNumber}?text=${encodeURIComponent(text)}`;
   };
 
-  const handleOrder = () => {
+  const validateBeforeCheckout = (): boolean => {
     if (!currentOutlet) {
       setOutletError(true);
       onSwitchOutlet();
-      return;
+      return false;
     }
     setOutletError(false);
 
@@ -154,7 +155,7 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
       const inputEl = document.getElementById('input-nama-pemesan');
       inputEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       inputEl?.focus();
-      return;
+      return false;
     }
     setNameError(false);
 
@@ -162,7 +163,7 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
       setTimeError('Pilih waktu checkout terlebih dahulu sebelum menekan tombol Pesan.');
       const timeCardEl = document.getElementById('waktu-checkout-card');
       timeCardEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
+      return false;
     }
 
     if (checkoutTimeMode === 'scheduled') {
@@ -172,7 +173,7 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
         setTimeError('Silakan pilih salah satu jam checkout terlebih dahulu.');
         const timeCardEl = document.getElementById('waktu-checkout-card');
         timeCardEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
+        return false;
       }
       if (chosen.isTooClose) {
         setSelectedTimeSlot('');
@@ -180,11 +181,24 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
         setTimeError('Jam tersebut sudah terlalu mepet (< 15 menit). Pilih jam berikutnya atau pilih Sekarang.');
         const timeCardEl = document.getElementById('waktu-checkout-card');
         timeCardEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
+        return false;
       }
     }
     setTimeError(null);
+    return true;
+  };
 
+  const handleOrder = () => {
+    if (!validateBeforeCheckout()) return;
+    setShowConfirmModal(true);
+  };
+
+  const handleConfirmSendWhatsApp = () => {
+    if (!validateBeforeCheckout()) {
+      setShowConfirmModal(false);
+      return;
+    }
+    setShowConfirmModal(false);
     const waUrl = generateWhatsAppOrderUrl();
     const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
     // Fallback for iOS Safari / Instagram / TikTok in-app browsers that block window.open
@@ -637,11 +651,179 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
             <button
               type="button"
               onClick={handleOrder}
-              className="h-[50px] px-8 rounded-[8px] bg-[#1659b7] hover:bg-[#124a9a] text-white text-[16px] font-extrabold shadow-[0_3px_12px_rgba(22,89,183,0.22)] active:scale-[0.98] transition cursor-pointer shrink-0"
+              className="h-[50px] px-8 rounded-[8px] bg-[#1659b7] hover:bg-[#124a9a] text-white text-[16px] font-extrabold shadow-[0_3px_12px_rgba(22,89,183,0.22)] active:scale-[0.98] transition cursor-pointer shrink-0 focus:outline-none"
             >
               Pesan
             </button>
           </div>
+
+          {/* Checkout Confirmation Popup Modal */}
+          {showConfirmModal && (
+            <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+              <div
+                className="fixed inset-0 bg-black/50 backdrop-blur-[2px] transition-opacity"
+                onClick={() => setShowConfirmModal(false)}
+              />
+
+              <div className="relative z-10 w-full max-w-[420px] bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+                {/* Handle bar on mobile */}
+                <div className="flex justify-center pt-3 pb-1 sm:hidden">
+                  <div className="w-10 h-1.5 bg-[#e5e5e5] rounded-full" />
+                </div>
+
+                {/* Modal Header */}
+                <div className="px-5 py-3.5 border-b border-[#ececec] flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-xl bg-[#eff5fd] text-[#1659b7] border border-[#bcd3f0] flex items-center justify-center shrink-0">
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2.2"
+                          d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
+                      </svg>
+                    </div>
+                    <div>
+                      <h2 className="text-[15px] font-extrabold text-[#1f1f1f]">
+                        Konfirmasi Pesanan
+                      </h2>
+                      <p className="text-[11px] text-[#867e80]">
+                        Pastikan detail pesanan sudah benar
+                      </p>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmModal(false)}
+                    aria-label="Tutup"
+                    className="w-8 h-8 rounded-full bg-[#f6f6f6] hover:bg-[#ececec] text-[#555555] flex items-center justify-center transition cursor-pointer focus:outline-none"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+
+                {/* Modal Body */}
+                <div className="p-5 overflow-y-auto space-y-3.5 text-[12.5px]">
+                  {/* Customer, Outlet & Time Summary */}
+                  <div className="rounded-xl bg-[#f8fafc] border border-[#e8eef5] p-3.5 space-y-2.5">
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="text-[#867e80] shrink-0">Nama Pemesan</span>
+                      <span className="font-extrabold text-[#1f1f1f] text-right">
+                        {customerName.trim()}
+                      </span>
+                    </div>
+                    <div className="flex items-start justify-between gap-3 border-t border-[#eef2f6] pt-2">
+                      <span className="text-[#867e80] shrink-0">Outlet Pickup</span>
+                      <div className="text-right min-w-0">
+                        <span className="font-extrabold text-[#1659b7] block">
+                          {currentOutlet?.name}
+                        </span>
+                        {currentOutlet?.address && (
+                          <span className="text-[10.5px] text-[#867e80] line-clamp-1 block mt-0.5">
+                            {currentOutlet.address}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <div className="flex items-start justify-between gap-3 border-t border-[#eef2f6] pt-2">
+                      <span className="text-[#867e80] shrink-0">Waktu Checkout</span>
+                      <span className="font-extrabold text-[#1f1f1f] text-right">
+                        {checkoutTimeText}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Ordered Items List */}
+                  <div className="rounded-xl border border-[#ececec] p-3.5 space-y-2">
+                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#867e80]">
+                      Daftar Menu ({items.reduce((acc, i) => acc + i.quantity, 0)} item)
+                    </p>
+                    <div className="divide-y divide-[#f3f3f3] max-h-40 overflow-y-auto pr-1">
+                      {items.map((item) => {
+                        const opts = Object.values(item.selectedOptions).map((o) => o.label);
+                        const addons = item.selectedAddons.map((a) => a.name);
+                        return (
+                          <div key={item.cartItemId} className="py-2 first:pt-1 last:pb-0 flex items-start justify-between gap-2">
+                            <div className="min-w-0">
+                              <p className="font-extrabold text-[#1f1f1f] leading-snug">
+                                {item.quantity}x {item.name}
+                              </p>
+                              {opts.length > 0 && (
+                                <p className="text-[11px] text-[#867e80] leading-snug">
+                                  {opts.join(' · ')}
+                                </p>
+                              )}
+                              {addons.length > 0 && (
+                                <p className="text-[11px] text-[#c39155] font-semibold">
+                                  + {addons.join(', ')}
+                                </p>
+                              )}
+                              {item.notes && (
+                                <p className="text-[10.5px] text-[#867e80] italic">
+                                  &ldquo;{item.notes}&rdquo;
+                                </p>
+                              )}
+                            </div>
+                            <span className="font-bold text-[#1f1f1f] shrink-0">
+                              {formatRupiah(item.totalItemPrice)}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Final Price Summary */}
+                  <div className="rounded-xl border border-[#ececec] p-3.5 space-y-1.5">
+                    <div className="flex justify-between text-[#555555]">
+                      <span>Subtotal</span>
+                      <span className="font-bold text-[#1f1f1f]">{formatRupiah(subtotal)}</span>
+                    </div>
+                    <div className="flex justify-between text-[#047857]">
+                      <span className="font-bold">Diskon 50%</span>
+                      <span className="font-extrabold">−{formatRupiah(discount)}</span>
+                    </div>
+                    <div className="flex justify-between text-[#555555]">
+                      <span>Biaya Jasa ({feeLabel})</span>
+                      <span className="font-bold text-[#1f1f1f]">{formatRupiah(fee)}</span>
+                    </div>
+                    <div className="flex justify-between items-baseline pt-2 mt-1 border-t border-dashed border-[#e5e5e5]">
+                      <span className="text-[13px] font-extrabold text-[#1f1f1f]">Total Bayar</span>
+                      <span className="text-[16px] font-extrabold text-[#1659b7]">
+                        {formatRupiah(grandTotal)}
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="text-[11px] text-[#867e80] text-center leading-relaxed">
+                    Pastikan outlet pickup &amp; pesanan sudah sesuai sebelum dikirim ke Admin WhatsApp.
+                  </p>
+                </div>
+
+                {/* Modal Footer Actions */}
+                <div className="px-5 py-3.5 border-t border-[#ececec] bg-white grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmModal(false)}
+                    className="h-11 rounded-xl border border-[#dcdcdc] bg-white hover:bg-[#f6f6f6] text-[#1f1f1f] text-[13px] font-extrabold transition cursor-pointer focus:outline-none"
+                  >
+                    Cek Lagi
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleConfirmSendWhatsApp}
+                    className="h-11 rounded-xl bg-[#1659b7] hover:bg-[#124a9a] text-white text-[13px] font-extrabold shadow-[0_3px_12px_rgba(22,89,183,0.25)] active:scale-[0.98] transition cursor-pointer focus:outline-none"
+                  >
+                    Lanjut ke WA
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
         </>
       )}
     </div>
