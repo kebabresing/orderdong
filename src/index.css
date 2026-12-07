@@ -117,6 +117,89 @@ body {
     inset 0 1.5px 1px rgba(255, 255, 255, 0.42);
 }
 
+.ios-glass-modal {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(244, 248, 255, 0.74) 100%
+  );
+  backdrop-filter: blur(36px) saturate(200%);
+  -webkit-backdrop-filter: blur(36px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 24px 60px rgba(15, 23, 42, 0.18),
+    0 8px 24px rgba(22, 89, 183, 0.12),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 2px rgba(22, 89, 183, 0.05);
+}
+
+.ios-glass-inner-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 4px 16px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+@keyframes orderdongGlassPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes orderdongPinDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.82);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes orderdongRipple {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-orderdong-pop {
+  animation: orderdongGlassPop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-orderdong-pin {
+  animation: orderdongPinDrop 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+.animate-orderdong-ripple {
+  animation: orderdongRipple 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-orderdong-ripple-delayed {
+  animation: orderdongRipple 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.55s infinite;
+}
+
 /* Custom scrollbar hiding */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
