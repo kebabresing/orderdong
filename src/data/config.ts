@@ -7,9 +7,8 @@ export const APP_CONFIG = {
   adminPhone: '0858-7703-8255',
   defaultOutletId: '510',
   defaultWifiUsername: 'kopikenangan',
-  // Opsi 1 (REKOMENDASI - 0 delay / instan): Paste URL Web App dari Google Apps Script (lihat file google-apps-script.js)
+  // Opsional: kosongkan '' agar langsung memakai data menu & harga terbaru dari src/data/products.ts (tanpa Google Sheets)
   googleSheetApiUrl: '',
-  // Opsi 2 (Fallback CSV): Link Publish to web (.csv) dari Google Sheets
-  googleSheetCsvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTozIF1EGldobGu4HMPOPNyPLQZGo3Yz-ciIBrfyCjOXFIJtjNgzdt5vTmYOD5zDZr8fp5GrZlvnfLk/pub?output=csv',
+  googleSheetCsvUrl: '',
   disclaimer: 'Website replika untuk pembelajaran dan pengembangan — bukan website resmi Jasdor atau Kopi Kenangan.'
 };
