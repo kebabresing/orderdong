@@ -297,18 +297,25 @@ export function useProducts() {
 
       // Priority 1: Google Apps Script Web App JSON (0 delay, instant updates)
       if (apiUrl) {
-        const sep = apiUrl.includes('?') ? '&' : '?';
-        const url = forceBustCache ? `${apiUrl}${sep}_t=${Date.now()}` : apiUrl;
-        const res = await fetch(url, {
-          cache: 'no-store',
-          signal: controller.signal
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        const items = Array.isArray(json) ? json : Array.isArray(json?.items) ? json.items : [];
-        rowInputs = items.map(jsonItemToRowInput);
-      } else if (csvUrl) {
-        // Priority 2: Published Google Sheet CSV fallback
+        try {
+          const sep = apiUrl.includes('?') ? '&' : '?';
+          const url = forceBustCache ? `${apiUrl}${sep}_t=${Date.now()}` : apiUrl;
+          const res = await fetch(url, {
+            cache: 'no-store',
+            signal: controller.signal
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const json = await res.json();
+          const items = Array.isArray(json) ? json : Array.isArray(json?.items) ? json.items : [];
+          rowInputs = items.map(jsonItemToRowInput);
+        } catch (apiErr) {
+          if (!csvUrl) throw apiErr;
+          console.warn('[useProducts] Apps Script failed, falling back to CSV:', apiErr);
+        }
+      }
+
+      // Priority 2: Published Google Sheet CSV fallback
+      if (rowInputs.length === 0 && csvUrl) {
         const sep = csvUrl.includes('?') ? '&' : '?';
         const url = forceBustCache ? `${csvUrl}${sep}_t=${Date.now()}` : csvUrl;
         const res = await fetch(url, {
