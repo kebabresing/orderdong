@@ -25,20 +25,29 @@ export function generateOrderId(now = new Date()): string {
   return `OD-${yyyy}${mm}${dd}-${rand}`;
 }
 
+export function isSafeWhatsAppUrl(url: unknown): url is string {
+  return typeof url === 'string' && /^https:\/\/wa\.me\/\d{8,16}\?text=/.test(url);
+}
+
 export function loadOrderHistory(): SavedOrder[] {
   try {
     const raw = localStorage.getItem(HISTORY_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (o): o is SavedOrder =>
-        typeof o === 'object' &&
-        o !== null &&
-        typeof o.id === 'string' &&
-        typeof o.outletName === 'string' &&
-        Array.isArray(o.items)
-    );
+    return parsed
+      .filter(
+        (o): o is SavedOrder =>
+          typeof o === 'object' &&
+          o !== null &&
+          typeof o.id === 'string' &&
+          typeof o.outletName === 'string' &&
+          Array.isArray(o.items)
+      )
+      .map((o) => ({
+        ...o,
+        waUrl: isSafeWhatsAppUrl(o.waUrl) ? o.waUrl : ''
+      }));
   } catch {
     return [];
   }

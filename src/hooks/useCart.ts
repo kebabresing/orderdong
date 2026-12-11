@@ -2,6 +2,9 @@ import { useState, useEffect } from 'react';
 import { CartItem } from '../types';
 
 const CART_STORAGE_KEY = 'jasdor_cart';
+export const MAX_CART_ITEM_QTY = 50;
+export const MAX_CART_DISTINCT_ITEMS = 30;
+export const MAX_ITEM_NOTES_LEN = 160;
 
 interface PricingTier {
   label: string;
@@ -20,34 +23,56 @@ const PRICING_TIERS: PricingTier[] = [
   { label: 'Min. Rp70.000', minSubtotal: 70000, maxDiscount: 30000, fee: 3000 }
 ];
 
-export function calculateCartPricing(subtotal: number) {
-  if (subtotal <= 0) {
+export function getItemAddonsUnitPrice(item: Pick<CartItem, 'selectedAddons'>): number {
+  if (!Array.isArray(item.selectedAddons)) return 0;
+  return item.selectedAddons.reduce((sum, addon) => {
+    const price = Number(addon?.price);
+    return sum + (Number.isFinite(price) && price > 0 ? price : 0);
+  }, 0);
+}
+
+export function getItemDiscountedTotal(
+  item: Pick<CartItem, 'unitPrice' | 'quantity' | 'selectedAddons'>
+): number {
+  const addonsUnit = getItemAddonsUnitPrice(item);
+  const discountableUnit = Math.max(0, item.unitPrice - addonsUnit);
+  return Math.floor(discountableUnit * item.quantity * 0.5) + addonsUnit * item.quantity;
+}
+
+export function calculateCartPricing(discountableSubtotal: number, addonsSubtotal = 0) {
+  const safeDiscountable = Math.max(0, discountableSubtotal);
+  const safeAddons = Math.max(0, addonsSubtotal);
+  const totalBeforeDiscount = safeDiscountable + safeAddons;
+
+  if (totalBeforeDiscount <= 0) {
     return {
       discount: 0,
       fee: 0,
       grandTotal: 0,
       activeTierLabel: 'Tanpa Minimal',
       maxDiscount: 35000,
-      isDiscountCapped: false
+      isDiscountCapped: false,
+      discountableSubtotal: 0,
+      addonsSubtotal: 0
     };
   }
 
-  // Strict tier selection by subtotal threshold:
+  // Strict tier selection by voucher-eligible subtotal (Topping/Syrup add-ons are excluded from 50% voucher):
   // - >= 70.000 -> Min. Rp70.000 (Fee Rp3.000, maks. diskon Rp30.000)
   // - >= 50.000 -> Min. Rp50.000 (Fee Rp5.000, maks. diskon Rp30.000)
   // - <  50.000 -> Tanpa Minimal (Fee Rp6.000, maks. diskon Rp35.000)
   let tier: PricingTier;
-  if (subtotal >= 70000) {
+  if (safeDiscountable >= 70000) {
     tier = PRICING_TIERS[2];
-  } else if (subtotal >= 50000) {
+  } else if (safeDiscountable >= 50000) {
     tier = PRICING_TIERS[1];
   } else {
     tier = PRICING_TIERS[0];
   }
 
-  const rawHalf = Math.floor(subtotal * 0.5);
+  const rawHalf = Math.floor(safeDiscountable * 0.5);
   const discount = Math.min(rawHalf, tier.maxDiscount);
-  const grandTotal = Math.max(0, subtotal - discount + tier.fee);
+  const grandTotal = Math.max(0, safeDiscountable - discount + safeAddons + tier.fee);
 
   return {
     discount,
@@ -55,7 +80,9 @@ export function calculateCartPricing(subtotal: number) {
     grandTotal,
     activeTierLabel: tier.label,
     maxDiscount: tier.maxDiscount,
-    isDiscountCapped: rawHalf > tier.maxDiscount
+    isDiscountCapped: rawHalf > tier.maxDiscount,
+    discountableSubtotal: safeDiscountable,
+    addonsSubtotal: safeAddons
   };
 }
 
@@ -75,13 +102,32 @@ function sanitizeStoredCart(raw: unknown): CartItem[] {
         Number.isFinite(i.quantity) &&
         i.quantity > 0
     )
-    .map((i) => ({
-      ...i,
-      selectedOptions: i.selectedOptions && typeof i.selectedOptions === 'object' ? i.selectedOptions : {},
-      selectedAddons: Array.isArray(i.selectedAddons) ? i.selectedAddons : [],
-      notes: typeof i.notes === 'string' ? i.notes : '',
-      totalItemPrice: i.unitPrice * i.quantity
-    }));
+    .slice(0, MAX_CART_DISTINCT_ITEMS)
+    .map((i) => {
+      const safeQty = Math.min(MAX_CART_ITEM_QTY, Math.max(1, Math.floor(i.quantity)));
+      const safeAddons = Array.isArray(i.selectedAddons)
+        ? i.selectedAddons
+            .filter(
+              (a) =>
+                a &&
+                typeof a.value === 'string' &&
+                typeof a.name === 'string' &&
+                typeof a.price === 'number' &&
+                Number.isFinite(a.price) &&
+                a.price >= 0
+            )
+            .slice(0, 15)
+        : [];
+      const safeNotes = typeof i.notes === 'string' ? i.notes.slice(0, MAX_ITEM_NOTES_LEN) : '';
+      return {
+        ...i,
+        quantity: safeQty,
+        selectedOptions: i.selectedOptions && typeof i.selectedOptions === 'object' ? i.selectedOptions : {},
+        selectedAddons: safeAddons,
+        notes: safeNotes,
+        totalItemPrice: i.unitPrice * safeQty
+      };
+    });
 }
 
 export function useCart() {
@@ -112,18 +158,20 @@ export function useCart() {
 
   const addToCart = (item: CartItem) => {
     setItems((prev) => {
+      const safeItemQty = Math.min(MAX_CART_ITEM_QTY, Math.max(1, Math.floor(item.quantity)));
+      const safeNotes = (item.notes || '').slice(0, MAX_ITEM_NOTES_LEN);
       const existingIndex = prev.findIndex(
         (i) =>
           i.productId === item.productId &&
           JSON.stringify(i.selectedOptions) === JSON.stringify(item.selectedOptions) &&
           JSON.stringify(i.selectedAddons) === JSON.stringify(item.selectedAddons) &&
-          i.notes === item.notes
+          i.notes === safeNotes
       );
 
       if (existingIndex > -1) {
         const updated = [...prev];
         const existing = updated[existingIndex];
-        const newQty = existing.quantity + item.quantity;
+        const newQty = Math.min(MAX_CART_ITEM_QTY, existing.quantity + safeItemQty);
         updated[existingIndex] = {
           ...existing,
           quantity: newQty,
@@ -131,7 +179,18 @@ export function useCart() {
         };
         return updated;
       }
-      return [...prev, item];
+      if (prev.length >= MAX_CART_DISTINCT_ITEMS) {
+        return prev;
+      }
+      return [
+        ...prev,
+        {
+          ...item,
+          quantity: safeItemQty,
+          notes: safeNotes,
+          totalItemPrice: item.unitPrice * safeItemQty
+        }
+      ];
     });
   };
 
@@ -144,7 +203,7 @@ export function useCart() {
       prev
         .map((i) => {
           if (i.cartItemId === cartItemId) {
-            const newQty = i.quantity + delta;
+            const newQty = Math.min(MAX_CART_ITEM_QTY, i.quantity + delta);
             if (newQty <= 0) return null;
             return {
               ...i,
@@ -164,6 +223,11 @@ export function useCart() {
 
   const totalItems = items.reduce((sum, i) => sum + i.quantity, 0);
   const subtotal = items.reduce((sum, i) => sum + i.totalItemPrice, 0);
+  const addonsSubtotal = items.reduce(
+    (sum, i) => sum + getItemAddonsUnitPrice(i) * i.quantity,
+    0
+  );
+  const discountableSubtotal = Math.max(0, subtotal - addonsSubtotal);
   const {
     discount,
     fee,
@@ -171,12 +235,14 @@ export function useCart() {
     activeTierLabel,
     maxDiscount,
     isDiscountCapped
-  } = calculateCartPricing(subtotal);
+  } = calculateCartPricing(discountableSubtotal, addonsSubtotal);
 
   return {
     items,
     totalItems,
     subtotal,
+    discountableSubtotal,
+    addonsSubtotal,
     discount,
     fee,
     grandTotal,

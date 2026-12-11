@@ -14,6 +14,21 @@ interface FaqModalProps {
   onClose: () => void;
 }
 
+function renderSafeBoldText(text: string): React.ReactNode[] {
+  const parts = text.split(/(<strong>[\s\S]*?<\/strong>)/gi);
+  return parts.map((part, idx) => {
+    const match = part.match(/^<strong>([\s\S]*?)<\/strong>$/i);
+    if (match) {
+      return (
+        <strong key={idx} className="font-extrabold text-[#1d1d1f]">
+          {match[1]}
+        </strong>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
+
 export const FaqModal: React.FC<FaqModalProps> = ({ isOpen, onClose }) => {
   return (
     <ModalWrapper
@@ -32,10 +47,9 @@ export const FaqModal: React.FC<FaqModalProps> = ({ isOpen, onClose }) => {
                 {faq.question}
               </GlassAccordionTrigger>
               <GlassAccordionContent>
-                <div
-                  className="text-[12px] text-[#4b5563] leading-relaxed"
-                  dangerouslySetInnerHTML={{ __html: faq.answer }}
-                />
+                <p className="text-[12px] text-[#4b5563] leading-relaxed">
+                  {renderSafeBoldText(faq.answer)}
+                </p>
               </GlassAccordionContent>
             </GlassAccordionItem>
           ))}

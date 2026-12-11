@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ArrowLeft, Minus, Plus } from 'lucide-react';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { Product, ProductChoice, ProductAddonChoice, CartItem } from '../../types';
+import { MAX_CART_ITEM_QTY, MAX_ITEM_NOTES_LEN } from '../../hooks/useCart';
 import { formatRupiah } from '../../utils/formatters';
 
 interface ProductModalProps {
@@ -67,10 +68,12 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
   const optionsDelta = Object.values(selectedOptions).reduce((sum, o) => sum + (o.price || 0), 0);
   const addonsDelta = selectedAddons.reduce((sum, a) => sum + (a.price || 0), 0);
-  const unitPrice = product.price + optionsDelta + addonsDelta;
+  const discountableUnit = product.price + optionsDelta;
+  const unitPrice = discountableUnit + addonsDelta;
   const totalPrice = unitPrice * quantity;
-  const discountedUnitPrice = Math.floor(unitPrice * 0.5);
-  const discountedTotalPrice = Math.floor(totalPrice * 0.5);
+  // Topping & Syrup add-ons are excluded from Kopi Kenangan's 50% voucher
+  const discountedUnitPrice = Math.floor(discountableUnit * 0.5) + addonsDelta;
+  const discountedTotalPrice = Math.floor(discountableUnit * quantity * 0.5) + addonsDelta * quantity;
 
   const handleSelectOption = (optKey: string, choice: ProductChoice) => {
     setSelectedOptions((prev) => {
@@ -266,12 +269,12 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                       }
                       className="w-full flex items-center justify-between py-1 cursor-pointer"
                     >
-                      <div className="flex items-baseline gap-1.5">
+                      <div className="flex items-baseline gap-1.5 flex-wrap">
                         <span className="text-[14px] font-extrabold text-[#1f1f1f]">
                           {group.label || group.name}
                         </span>
                         <span className="text-[11px] font-semibold text-[#9a9a9a]">
-                          Optional · May select multiple
+                          Optional · Harga normal
                         </span>
                         {groupSelectedCount > 0 && (
                           <span className="text-[10px] font-extrabold bg-[#eff5fd] text-[#1659b7] px-1.5 py-0.5 rounded">
@@ -348,8 +351,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               </div>
               <textarea
                 value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                placeholder="Tambahkan catatan"
+                onChange={(e) => setNotes(e.target.value.slice(0, MAX_ITEM_NOTES_LEN))}
+                maxLength={MAX_ITEM_NOTES_LEN}
+                placeholder="Tambahkan catatan (maks. 160 karakter)"
                 rows={3}
                 className="w-full p-3 rounded-[10px] border border-[#eaeaea] bg-[#fafafa] text-[12.5px] text-[#1f1f1f] placeholder-[#9a9a9a] focus:outline-none focus:border-[#1659b7] focus:bg-white transition resize-none"
               />
@@ -374,9 +378,10 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             </span>
             <button
               type="button"
-              onClick={() => setQuantity((q) => q + 1)}
+              onClick={() => setQuantity((q) => Math.min(MAX_CART_ITEM_QTY, q + 1))}
+              disabled={quantity >= MAX_CART_ITEM_QTY}
               aria-label="Tambah jumlah"
-              className="w-10 h-full text-[#1f1f1f] flex items-center justify-center hover:bg-[#f6f6f6] rounded-r-full transition cursor-pointer focus:outline-none"
+              className="w-10 h-full text-[#1f1f1f] disabled:text-[#c7c7c7] flex items-center justify-center hover:bg-[#f6f6f6] rounded-r-full transition cursor-pointer focus:outline-none"
             >
               <Plus className="w-4 h-4" />
             </button>

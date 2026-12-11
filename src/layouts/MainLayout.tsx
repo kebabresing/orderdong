@@ -6,7 +6,7 @@ import { HomePage } from '../pages/HomePage';
 import { CartItem, Outlet } from '../types';
 import { formatRupiah } from '../utils/formatters';
 import { useOutlet } from '../hooks/useOutlet';
-import { useCart } from '../hooks/useCart';
+import { useCart, getItemDiscountedTotal } from '../hooks/useCart';
 
 // Lazy-loaded pages (keeps 727-outlet dataset & secondary screens out of initial bundle)
 const PilihOutletPage = lazy(() =>
@@ -61,6 +61,7 @@ export const MainLayout: React.FC = () => {
     items,
     totalItems,
     subtotal,
+    addonsSubtotal,
     discount,
     fee,
     grandTotal,
@@ -110,7 +111,7 @@ export const MainLayout: React.FC = () => {
   const handleAddToCartWithToast = (item: CartItem) => {
     addToCart(item);
     toast.success(`${item.name} masuk keranjang`, {
-      description: `${item.quantity}x · ${formatRupiah(Math.floor(item.totalItemPrice * 0.5))}`
+      description: `${item.quantity}x · ${formatRupiah(getItemDiscountedTotal(item))}`
     });
   };
 
@@ -172,6 +173,7 @@ export const MainLayout: React.FC = () => {
             <KeranjangPage
               items={items}
               subtotal={subtotal}
+              addonsSubtotal={addonsSubtotal}
               discount={discount}
               fee={fee}
               grandTotal={grandTotal}

@@ -11,7 +11,7 @@ export const FAQ_DATA: FaqItem[] = [
   },
   {
     "question": "Kenapa ukuran Jumbo & menu Bundling tidak tersedia?",
-    "answer": "Sesuai ketentuan voucher resmi Kopi Kenangan, ukuran <strong>Jumbo</strong> dan paket <strong>Bundling/Promo</strong> tidak bisa digabung dengan voucher diskon 50%. Semua menu Regular & Large di Orderdong sudah pasti masuk diskon."
+    "answer": "Sesuai ketentuan voucher resmi Kopi Kenangan, ukuran <strong>Jumbo</strong>, paket <strong>Bundling/Promo</strong>, serta tambahan <strong>Topping/Syrup</strong> tidak terpotong voucher diskon 50%. Semua harga dasar menu Regular, Large, Juwara Beans, & Oatside di Orderdong otomatis masuk diskon 50%."
   },
   {
     "question": "Bagaimana cara pemesanan & pembayarannya?",

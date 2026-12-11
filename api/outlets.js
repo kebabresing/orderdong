@@ -1,5 +1,27 @@
 import https from 'https';
 
+const MAX_UPSTREAM_BYTES = 2 * 1024 * 1024; // 2 MB hard cap against memory DoS
+const ALLOWED_ORIGINS = new Set([
+  'https://orderdong.xyz',
+  'https://www.orderdong.xyz',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173'
+]);
+
+function decodeHtmlText(str) {
+  if (!str) return '';
+  return str
+    .replace(/<[^>]*>/g, '')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#0*39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function proxyJasdor(path) {
   return new Promise((resolve, reject) => {
     const options = {
@@ -11,7 +33,7 @@ function proxyJasdor(path) {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
         'X-Live-Search': '1',
         'X-Requested-With': 'XMLHttpRequest',
-        'Accept': '*/*'
+        'Accept': 'text/html,*/*'
       }
     };
     const req = https.request(options, (res) => {
@@ -20,12 +42,24 @@ function proxyJasdor(path) {
         reject(new Error(`Upstream HTTP ${res.statusCode}`));
         return;
       }
-      let data = '';
-      res.on('data', chunk => (data += chunk));
-      res.on('end', () => resolve(data));
+      const chunks = [];
+      let totalBytes = 0;
+      res.on('data', (chunk) => {
+        totalBytes += chunk.length;
+        if (totalBytes > MAX_UPSTREAM_BYTES) {
+          req.destroy();
+          reject(new Error('Upstream response exceeded size limit'));
+          return;
+        }
+        chunks.push(chunk);
+      });
+      res.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
     });
     req.on('error', reject);
-    req.setTimeout(12000, () => { req.destroy(); reject(new Error('timeout')); });
+    req.setTimeout(10000, () => {
+      req.destroy();
+      reject(new Error('timeout'));
+    });
     req.end();
   });
 }
@@ -37,20 +71,19 @@ function parseOutlets(html) {
 
   while ((m = labelRegex.exec(html)) !== null) {
     const block = m[0];
-    const nameMatch  = block.match(/data-outlet-name=["']([^"']*)["']/);
-    const addrMatch  = block.match(/data-outlet-address=["']([^"']*)["']/);
-    const distMatch  = block.match(/data-outlet-distance=["']([^"']*)["']/);
+    const nameMatch = block.match(/data-outlet-name=["']([^"']*)["']/);
+    const addrMatch = block.match(/data-outlet-address=["']([^"']*)["']/);
+    const distMatch = block.match(/data-outlet-distance=["']([^"']*)["']/);
     const radioMatch = block.match(/<input[^>]*value=["']([^"']*)["'][^>]*class=["'][^"']*outlet-radio/);
     const hoursMatch = block.match(/(\d{2}:\d{2}\s*-\s*\d{2}:\d{2}\s*WIB)/);
     const isDriveThru = block.includes('Drive Thru');
-    const isOpen      = !block.includes('Tutup') && !block.includes('Closed');
+    const isOpen = !block.includes('Tutup') && !block.includes('Closed');
 
-    // Extract real lat/lng from Google Maps URL in block
     const mapsMatch = block.match(/maps\.google\.com\/maps\/search[^"']*query=([-\d.]+),([-\d.]+)/);
     const mapsMatch2 = block.match(/google\.com\/maps\/search[^\s"']*query=([-\d.]+),([-\d.]+)/);
-    const mapHref = block.match(/href=["']([^"']*google\.com\/maps[^"']*)["']/);
 
-    let lat = null, lng = null;
+    let lat = null;
+    let lng = null;
     if (mapsMatch) {
       lat = parseFloat(mapsMatch[1]);
       lng = parseFloat(mapsMatch[2]);
@@ -58,19 +91,24 @@ function parseOutlets(html) {
       lat = parseFloat(mapsMatch2[1]);
       lng = parseFloat(mapsMatch2[2]);
     }
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+      lat = null;
+      lng = null;
+    }
 
-    const name = nameMatch ? nameMatch[1].trim() : '';
+    const name = nameMatch ? decodeHtmlText(nameMatch[1]).slice(0, 140) : '';
     if (!name) continue;
 
-    const id = radioMatch ? radioMatch[1] : String(outlets.length + 1);
-    const address = addrMatch ? addrMatch[1].trim() : '';
-    const distance = distMatch ? distMatch[1].trim() : '';
-    const hours = hoursMatch ? hoursMatch[1].trim() : '07:00 - 23:00 WIB';
+    const rawId = radioMatch ? radioMatch[1].replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) : '';
+    const id = rawId || String(outlets.length + 1);
+    const address = addrMatch ? decodeHtmlText(addrMatch[1]).slice(0, 300) : '';
+    const distance = distMatch ? decodeHtmlText(distMatch[1]).slice(0, 32) : '';
+    const hours = hoursMatch ? decodeHtmlText(hoursMatch[1]).slice(0, 40) : '07:00 - 23:00 WIB';
 
-    // Build maps URL — prefer real coords from block, else search by name
-    const mapsUrl = (lat && lng)
-      ? `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`
-      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}`;
+    const mapsUrl =
+      lat !== null && lng !== null
+        ? `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`
+        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}`;
 
     outlets.push({
       id,
@@ -91,8 +129,16 @@ function parseOutlets(html) {
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const origin = req.headers?.origin || '';
+  const allowOrigin =
+    ALLOWED_ORIGINS.has(origin) || origin.endsWith('.vercel.app')
+      ? origin
+      : 'https://orderdong.xyz';
+
+  res.setHeader('Access-Control-Allow-Origin', allowOrigin);
+  res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Cache-Control', 's-maxage=30, stale-while-revalidate=120');
 
   if (req.method === 'OPTIONS') {
@@ -111,7 +157,14 @@ export default async function handler(req, res) {
     const params = [];
     const latNum = lat !== undefined ? Number(lat) : NaN;
     const lngNum = lng !== undefined ? Number(lng) : NaN;
-    if (Number.isFinite(latNum) && Number.isFinite(lngNum) && latNum >= -90 && latNum <= 90 && lngNum >= -180 && lngNum <= 180) {
+    if (
+      Number.isFinite(latNum) &&
+      Number.isFinite(lngNum) &&
+      latNum >= -90 &&
+      latNum <= 90 &&
+      lngNum >= -180 &&
+      lngNum <= 180
+    ) {
       params.push(`lat=${latNum}&lng=${lngNum}`);
     }
     if (typeof q === 'string' && q.trim()) {
@@ -128,10 +181,10 @@ export default async function handler(req, res) {
       count: outlets.length,
       source: 'live'
     });
-  } catch (err) {
+  } catch {
     res.status(502).json({
       success: false,
-      error: err.message,
+      error: 'Gagal memuat data outlet live',
       outlets: []
     });
   }

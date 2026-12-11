@@ -26,6 +26,13 @@ export const OutletDetailModal: React.FC<OutletDetailModalProps> = ({
   const [detailData, setDetailData] = useState<any>(null);
 
   useEffect(() => {
+    const isLocalDev =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    if (!isLocalDev) {
+      setDetailData(null);
+      return;
+    }
     if (isOpen && outlet) {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 7000);
@@ -36,7 +43,7 @@ export const OutletDetailModal: React.FC<OutletDetailModalProps> = ({
         params.set('lng', userLng.toString());
       }
 
-      fetch(`/api/outlet-detail/${outlet.id}?${params.toString()}`, {
+      fetch(`/api/outlet-detail/${encodeURIComponent(outlet.id)}?${params.toString()}`, {
         signal: controller.signal
       })
         .then((res) => {
@@ -101,10 +108,7 @@ export const OutletDetailModal: React.FC<OutletDetailModalProps> = ({
       />
 
       {/* Liquid Glass Modal Card */}
-      <div
-        className="relative w-full max-w-full sm:max-w-[480px] rounded-t-[28px] sm:rounded-[28px] ios-glass-modal overflow-hidden flex flex-col z-10 max-h-[88vh] animate-orderdong-pop"
-        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
-      >
+      <div className="relative w-full max-w-[440px] rounded-t-[28px] sm:rounded-[28px] ios-glass-modal overflow-hidden flex flex-col z-10 max-h-[88vh] animate-orderdong-pop">
         {/* Mobile Handle */}
         <div className="flex justify-center pt-3 pb-1 sm:hidden">
           <div className="w-10 h-1.5 bg-black/15 rounded-full" />
@@ -208,11 +212,12 @@ export const OutletDetailModal: React.FC<OutletDetailModalProps> = ({
                 className="flex-1 border border-black/10 bg-white text-[12px] font-extrabold text-[#1d1d1f]"
               >
                 <a
-                  href={
-                    currentOutletData.maps_url ||
-                    outlet.maps_url ||
-                    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(outlet.name)}`
-                  }
+                  href={(() => {
+                    const candidate = currentOutletData.maps_url || outlet.maps_url || '';
+                    return typeof candidate === 'string' && candidate.startsWith('https://')
+                      ? candidate
+                      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(outlet.name)}`;
+                  })()}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

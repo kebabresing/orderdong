@@ -13,6 +13,7 @@ import { GlassInput } from '@/components/liquid-glass/glass-input';
 import { GlassTabs } from '@/components/liquid-glass/glass-tabs';
 import { toast } from '@/components/liquid-glass/glass-toast';
 import { Outlet, CartItem } from '../types';
+import { MAX_CART_ITEM_QTY } from '../hooks/useCart';
 import { formatRupiah } from '../utils/formatters';
 import { generateOrderId, saveOrderToHistory } from '../utils/orderHistory';
 import { APP_CONFIG } from '../data/config';
@@ -59,6 +60,7 @@ function generateQuarterHourSlots(nowMs: number, count = 25): TimeSlotOption[] {
 interface KeranjangPageProps {
   items: CartItem[];
   subtotal: number;
+  addonsSubtotal?: number;
   discount: number;
   fee: number;
   grandTotal: number;
@@ -77,6 +79,7 @@ interface KeranjangPageProps {
 export const KeranjangPage: React.FC<KeranjangPageProps> = ({
   items,
   subtotal,
+  addonsSubtotal = 0,
   discount,
   fee,
   grandTotal,
@@ -126,9 +129,12 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
       ? `Jam ${selectedTimeSlot}`
       : '';
 
+  const sanitizeText = (s: string) => s.replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E]/g, '').trim();
+
   const generateWhatsAppOrderUrl = () => {
+    const cleanName = sanitizeText(customerName).slice(0, 50);
     let text = `Halo Admin, saya ingin memesan Kopi Kenangan:\n\n`;
-    text += `👤 *Nama Pemesan:* ${customerName.trim()}\n`;
+    text += `👤 *Nama Pemesan:* ${cleanName}\n`;
     text += `📍 *Outlet:* ${currentOutlet?.name || 'Default Outlet'}\n`;
     text += `⏰ *Waktu Checkout:* ${checkoutTimeText}\n`;
     text += `\n*Daftar Pesanan:*\n`;
@@ -140,16 +146,22 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
         text += `   - Opsi: ${optionsArr.join(', ')}\n`;
       }
       if (item.selectedAddons.length > 0) {
-        text += `   - Addon: ${item.selectedAddons.map((a) => a.name).join(', ')}\n`;
+        text += `   - Addon (harga normal): ${item.selectedAddons.map((a) => a.name).join(', ')}\n`;
       }
       if (item.notes) {
-        text += `   - Catatan: ${item.notes}\n`;
+        text += `   - Catatan: ${sanitizeText(item.notes).slice(0, 160)}\n`;
       }
     });
 
     text += `\n*Ringkasan Biaya:*\n`;
-    text += `• Subtotal: ${formatRupiah(subtotal)}\n`;
-    text += `• Diskon 50%: -${formatRupiah(discount)}\n`;
+    if (addonsSubtotal > 0) {
+      text += `• Subtotal Menu: ${formatRupiah(Math.max(0, subtotal - addonsSubtotal))}\n`;
+      text += `• Diskon 50%: -${formatRupiah(discount)}\n`;
+      text += `• Tambahan Add-on: ${formatRupiah(addonsSubtotal)}\n`;
+    } else {
+      text += `• Subtotal: ${formatRupiah(subtotal)}\n`;
+      text += `• Diskon 50%: -${formatRupiah(discount)}\n`;
+    }
     text += `• Fee Orderdong (${feeLabel}): ${formatRupiah(fee)}\n`;
     text += `• *TOTAL BAYAR: ${formatRupiah(grandTotal)}*\n\n`;
     text += `Mohon diproses pesanannya ya kak. Terima kasih! 🙏`;
@@ -271,10 +283,7 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
         </main>
       ) : (
         <>
-          <main className="flex-1 px-4 sm:px-6 pt-4 pb-32 lg:pb-12">
-            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] gap-5 lg:gap-6 items-start">
-              {/* Left Column: Outlet & Cart Items */}
-              <div className="space-y-5 min-w-0">
+          <main className="flex-1 px-4 pt-4 pb-32 space-y-5">
             {/* Outlet Summary Card */}
             {currentOutlet ? (
               <div className="rounded-[10px] border border-[#ececec] bg-white px-4 py-3.5 shadow-[0_4px_16px_rgba(15,23,42,0.08)] flex items-center justify-between gap-3">
@@ -412,8 +421,9 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                         <button
                           type="button"
                           onClick={() => onUpdateQuantity(item.cartItemId, 1)}
+                          disabled={item.quantity >= MAX_CART_ITEM_QTY}
                           aria-label="Tambah jumlah"
-                          className="w-6 h-6 rounded-full hover:bg-[#eff5fd] text-[#1659b7] flex items-center justify-center transition cursor-pointer"
+                          className="w-6 h-6 rounded-full hover:bg-[#eff5fd] text-[#1659b7] disabled:text-[#c7c7c7] disabled:hover:bg-transparent flex items-center justify-center transition cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                         </button>
@@ -423,11 +433,8 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                 );
               })}
             </div>
-              </div>
 
-              {/* Right Column (Sticky on Desktop): Name, Checkout Time, Price Summary & Desktop CTA */}
-              <div className="space-y-5 lg:sticky lg:top-20 min-w-0">
-                {/* Required Customer Name Card */}
+            {/* Required Customer Name Card */}
             <div
               className={`rounded-[10px] border bg-white p-4 shadow-[0_4px_16px_rgba(15,23,42,0.08)] transition ${
                 nameError ? 'border-[#bf1926] ring-2 ring-[#bf1926]/15' : 'border-[#ececec]'
@@ -451,10 +458,12 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                 size="md"
                 material="tinted"
                 type="text"
+                maxLength={50}
                 value={customerName}
                 onValueChange={(val) => {
-                  setCustomerName(val);
-                  if (val.trim()) setNameError(false);
+                  const clipped = val.slice(0, 50);
+                  setCustomerName(clipped);
+                  if (clipped.trim()) setNameError(false);
                 }}
                 aria-invalid={nameError || undefined}
                 shake
@@ -588,8 +597,10 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
             {/* Rincian Biaya & Fee Card */}
             <div className="rounded-[10px] border border-[#ececec] bg-white p-4 shadow-[0_4px_16px_rgba(15,23,42,0.08)] space-y-2 text-[12.5px]">
               <div className="flex items-center justify-between text-[#555555]">
-                <span>Subtotal</span>
-                <span className="font-bold text-[#1f1f1f]">{formatRupiah(subtotal)}</span>
+                <span>{addonsSubtotal > 0 ? 'Subtotal Menu' : 'Subtotal'}</span>
+                <span className="font-bold text-[#1f1f1f]">
+                  {formatRupiah(Math.max(0, subtotal - addonsSubtotal))}
+                </span>
               </div>
               <div className="flex items-center justify-between text-[#047857]">
                 <span className="font-bold">
@@ -602,6 +613,12 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                 </span>
                 <span className="font-extrabold">−{formatRupiah(discount)}</span>
               </div>
+              {addonsSubtotal > 0 && (
+                <div className="flex items-center justify-between text-[#555555]">
+                  <span>Tambahan Add-on (Harga Normal)</span>
+                  <span className="font-bold text-[#1f1f1f]">{formatRupiah(addonsSubtotal)}</span>
+                </div>
+              )}
               <div className="flex items-center justify-between text-[#555555]">
                 <button
                   type="button"
@@ -615,47 +632,11 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                 </button>
                 <span className="font-bold text-[#1f1f1f]">{formatRupiah(fee)}</span>
               </div>
-
-              {/* Desktop Checkout Summary & CTA inside sticky right column */}
-              <div className="hidden lg:block pt-3 mt-2 border-t border-dashed border-[#e5e5e5] space-y-3">
-                <div className="flex items-baseline justify-between">
-                  <div>
-                    <span className="block text-[12px] font-bold text-[#555555]">Total Bayar</span>
-                    {discount - fee > 0 && (
-                      <span className="block text-[11px] font-extrabold text-[#047857] mt-0.5">
-                        Hemat {formatRupiah(discount - fee)}
-                      </span>
-                    )}
-                  </div>
-                  <div className="text-right">
-                    <span className="block text-[19px] font-extrabold text-[#1659b7] leading-none">
-                      {formatRupiah(grandTotal)}
-                    </span>
-                    <span className="block text-[11.5px] font-bold text-[#9b9b9b] line-through mt-1">
-                      {formatRupiah(subtotal)}
-                    </span>
-                  </div>
-                </div>
-                <GlassButton
-                  size="lg"
-                  material="tinted"
-                  onClick={handleOrder}
-                  icon={<ArrowRight />}
-                  className="w-full bg-[#1659b7] text-white font-extrabold"
-                >
-                  Pesan Sekarang
-                </GlassButton>
-              </div>
-            </div>
-              </div>
             </div>
           </main>
 
-          {/* Sticky Checkout Footer (Mobile & Tablet only; hidden on lg where right sidebar has CTA) */}
-          <div
-            className="lg:hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full sm:max-w-[680px] md:max-w-[920px] bg-white border-t border-[#ececec] px-4 sm:px-6 pt-3 flex items-center justify-between gap-3 z-40 shadow-[0_-4px_14px_rgba(0,0,0,0.05)]"
-            style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}
-          >
+          {/* Sticky Checkout Footer (Exact Flappyyu Style) */}
+          <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white border-t border-[#ececec] px-4 py-3 flex items-center justify-between gap-3 z-40 shadow-[0_-4px_14px_rgba(0,0,0,0.05)]">
             <div className="min-w-0">
               <span className="block text-[11px] font-semibold text-[#867e80] leading-tight">
                 Total
@@ -784,13 +765,21 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                 {/* Final Price Summary */}
                 <div className="rounded-2xl bg-white/75 border border-black/[0.06] p-3 space-y-1.5">
                   <div className="flex justify-between text-[#555555]">
-                    <span>Subtotal</span>
-                    <span className="font-bold text-[#1f1f1f]">{formatRupiah(subtotal)}</span>
+                    <span>{addonsSubtotal > 0 ? 'Subtotal Menu' : 'Subtotal'}</span>
+                    <span className="font-bold text-[#1f1f1f]">
+                      {formatRupiah(Math.max(0, subtotal - addonsSubtotal))}
+                    </span>
                   </div>
                   <div className="flex justify-between text-[#047857]">
                     <span className="font-bold">Diskon 50%</span>
                     <span className="font-extrabold">−{formatRupiah(discount)}</span>
                   </div>
+                  {addonsSubtotal > 0 && (
+                    <div className="flex justify-between text-[#555555]">
+                      <span>Tambahan Add-on</span>
+                      <span className="font-bold text-[#1f1f1f]">{formatRupiah(addonsSubtotal)}</span>
+                    </div>
+                  )}
                   <div className="flex justify-between text-[#555555]">
                     <span>Biaya Jasa ({feeLabel})</span>
                     <span className="font-bold text-[#1f1f1f]">{formatRupiah(fee)}</span>

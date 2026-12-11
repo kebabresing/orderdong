@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
+import { loadOrderHistory } from '../utils/orderHistory';
 
 interface LoyaltyTier {
   name: string;
@@ -69,24 +70,29 @@ const LOYALTY_TIERS: LoyaltyTier[] = [
 
 export const LoyaltyPage: React.FC = () => {
   const [phoneNumber, setPhoneNumber] = useState('');
+  const [phoneError, setPhoneError] = useState<string | null>(null);
   const [searchResult, setSearchResult] = useState<{
     phone: string;
     totalOrders: number;
-    currentTier: LoyaltyTier;
+    currentTier: LoyaltyTier | null;
     nextTier: LoyaltyTier | null;
   } | null>(null);
 
   const handleCheckLoyalty = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!phoneNumber.trim()) return;
-
-    // Deterministic mock generation based on phone digits for realistic testing
     const numDigits = phoneNumber.replace(/\D/g, '');
-    const seed = numDigits.slice(-2) ? parseInt(numDigits.slice(-2), 10) : 7;
-    const totalOrders = Math.max(1, (seed % 25) + 1);
+    if (numDigits.length < 9 || numDigits.length > 15 || !/^(08|628)/.test(numDigits)) {
+      setPhoneError('Masukkan nomor WhatsApp yang valid (contoh: 0812xxxxxxxx).');
+      setSearchResult(null);
+      return;
+    }
+    setPhoneError(null);
 
-    let currentTier = LOYALTY_TIERS[0];
-    let nextTier: LoyaltyTier | null = LOYALTY_TIERS[1];
+    // Count real orders placed on this device (no fake random numbers!)
+    const totalOrders = loadOrderHistory().length;
+
+    let currentTier: LoyaltyTier | null = null;
+    let nextTier: LoyaltyTier | null = LOYALTY_TIERS[0];
 
     if (totalOrders >= 21) {
       currentTier = LOYALTY_TIERS[4];
@@ -100,10 +106,13 @@ export const LoyaltyPage: React.FC = () => {
     } else if (totalOrders >= 3) {
       currentTier = LOYALTY_TIERS[1];
       nextTier = LOYALTY_TIERS[2];
+    } else if (totalOrders >= 1) {
+      currentTier = LOYALTY_TIERS[0];
+      nextTier = LOYALTY_TIERS[1];
     }
 
     setSearchResult({
-      phone: phoneNumber,
+      phone: numDigits,
       totalOrders,
       currentTier,
       nextTier
@@ -111,7 +120,7 @@ export const LoyaltyPage: React.FC = () => {
   };
 
   return (
-    <main className="max-w-2xl mx-auto px-4 sm:px-6 py-5 pb-24">
+    <main className="shop-shell mx-auto px-4 py-5 pb-28">
       {/* Header */}
       <div className="mb-6">
         <h1 className="text-2xl font-extrabold text-[#1A1614] tracking-tight">
@@ -124,12 +133,16 @@ export const LoyaltyPage: React.FC = () => {
 
       {/* Phone search input form */}
       <form onSubmit={handleCheckLoyalty} className="mb-6">
-        <div className="flex items-center gap-2 rounded-full border border-[#EADFC8] bg-white p-1.5 focus-within:border-[#6B4423] shadow-xs">
+        <div className="flex items-center gap-2 rounded-full border border-[#EADFC8] bg-white p-1.5 focus-within:border-[#1659b7] shadow-xs">
           <input
             type="tel"
             inputMode="numeric"
+            maxLength={16}
             value={phoneNumber}
-            onChange={(e) => setPhoneNumber(e.target.value)}
+            onChange={(e) => {
+              setPhoneNumber(e.target.value.slice(0, 16));
+              if (phoneError) setPhoneError(null);
+            }}
             placeholder="08xxxxxxxxxx"
             required
             className="flex-1 min-w-0 border-0 bg-transparent py-2.5 px-4 text-sm sm:text-base font-medium text-[#1A1614] placeholder-[#C4B09A] outline-none"
@@ -143,6 +156,9 @@ export const LoyaltyPage: React.FC = () => {
             Cek Rank
           </GlassButton>
         </div>
+        {phoneError && (
+          <p className="mt-2 px-3 text-[12px] font-bold text-[#bf1926]">{phoneError}</p>
+        )}
       </form>
 
       {/* Search Result Card if verified */}
@@ -153,17 +169,19 @@ export const LoyaltyPage: React.FC = () => {
               <span className="text-[10px] uppercase font-bold text-[#A08972] tracking-wider">
                 STATUS MEMBER
               </span>
-              <h3 className="font-extrabold text-lg text-[#1A1614]">{searchResult.currentTier.name}</h3>
+              <h3 className="font-extrabold text-lg text-[#1A1614]">
+                {searchResult.currentTier ? searchResult.currentTier.name : 'Belum Ada Transaksi'}
+              </h3>
               <p className="text-xs text-[#6B4423] font-medium">{searchResult.phone}</p>
             </div>
-            <div className="w-12 h-12 rounded-2xl bg-[#6B4423] text-white flex items-center justify-center shadow-md">
-              {searchResult.currentTier.icon}
+            <div className="w-12 h-12 rounded-2xl bg-[#1659b7] text-white flex items-center justify-center shadow-md">
+              {searchResult.currentTier ? searchResult.currentTier.icon : LOYALTY_TIERS[0].icon}
             </div>
           </div>
 
           <div className="bg-white rounded-2xl p-3.5 border border-[#EADFC8] space-y-2 mt-4">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-[#5C4A3A]">Total Pesanan Selesai</span>
+              <span className="text-[#5C4A3A]">Pesanan Tercatat di Perangkat Ini</span>
               <span className="font-extrabold text-[#1A1614]">{searchResult.totalOrders} Transaksi</span>
             </div>
 
@@ -175,7 +193,7 @@ export const LoyaltyPage: React.FC = () => {
                 </div>
                 <div className="w-full bg-[#FAF6F0] h-2 rounded-full overflow-hidden border border-[#EADFC8]">
                   <div
-                    className="bg-[#6B4423] h-full rounded-full transition-all duration-500"
+                    className="bg-[#1659b7] h-full rounded-full transition-all duration-500"
                     style={{
                       width: `${Math.min(
                         100,

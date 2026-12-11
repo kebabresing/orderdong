@@ -47,7 +47,7 @@ export const OrderPage: React.FC<OrderPageProps> = ({ onReorder, onGoHome }) => 
   };
 
   return (
-    <main className="px-4 sm:px-6 py-5 pb-24 space-y-4">
+    <main className="px-4 py-5 pb-24 space-y-4">
       <div className="flex items-center justify-between gap-2">
         <div>
           <h2 className="text-[17px] font-extrabold text-[#1f1f1f]">Riwayat Pesanan Kamu</h2>
@@ -88,7 +88,7 @@ export const OrderPage: React.FC<OrderPageProps> = ({ onReorder, onGoHome }) => 
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+        <div className="space-y-3.5">
           {orders.map((order) => {
             const totalQty = order.items.reduce((sum, i) => sum + i.quantity, 0);
             return (
@@ -155,13 +155,16 @@ export const OrderPage: React.FC<OrderPageProps> = ({ onReorder, onGoHome }) => 
                       <span>Pesan Lagi</span>
                     </button>
                   )}
-                  <a
-                    href={order.waUrl}
-                    className="h-10 px-4 rounded-full border border-[#bcd3f0] bg-[#eff5fd] hover:bg-[#e1edfc] text-[#1659b7] text-[12.5px] font-extrabold inline-flex items-center justify-center gap-1.5 active:scale-95 transition"
-                  >
-                    <span>Chat WA</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                  {order.waUrl && (
+                    <a
+                      href={order.waUrl}
+                      rel="noopener noreferrer"
+                      className="h-10 px-4 rounded-full border border-[#bcd3f0] bg-[#eff5fd] hover:bg-[#e1edfc] text-[#1659b7] text-[12.5px] font-extrabold inline-flex items-center justify-center gap-1.5 active:scale-95 transition"
+                    >
+                      <span>Chat WA</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
               </article>
             );
