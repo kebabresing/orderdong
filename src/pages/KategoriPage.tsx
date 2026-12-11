@@ -53,7 +53,9 @@ export const KategoriPage: React.FC<KategoriPageProps> = ({
 
   const activeCategoryData = CATEGORIES_DATA.find((c) => c.id === selectedCategoryDetail);
   const categoryProducts = selectedCategoryDetail
-    ? PRODUCTS_DATA.filter((p) => p.category_id === selectedCategoryDetail)
+    ? selectedCategoryDetail === 'GRP_NEW_PRODUCT'
+      ? PRODUCTS_DATA.filter((p) => Boolean(p.is_promo) || p.category_id === 'GRP_NEW_PRODUCT')
+      : PRODUCTS_DATA.filter((p) => p.category_id === selectedCategoryDetail)
     : [];
 
   return (

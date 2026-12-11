@@ -2,6 +2,11 @@ import { Product } from "../types";
 
 export const CATEGORIES_DATA = [
   {
+    "id": "GRP_NEW_PRODUCT",
+    "name": "Baru!",
+    "count": 7
+  },
+  {
     "id": "Menu0002",
     "name": "Coffee",
     "count": 27

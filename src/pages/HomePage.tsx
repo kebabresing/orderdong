@@ -134,7 +134,9 @@ export const HomePage: React.FC<HomePageProps> = ({
   // Filter products by search or selected category (deduplicate by name when searching)
   const filteredProducts = useMemo(() => {
     let list = products;
-    if (activeCategory !== 'all') {
+    if (activeCategory === 'GRP_NEW_PRODUCT') {
+      list = list.filter((p) => Boolean(p.is_promo) || p.category_id === 'GRP_NEW_PRODUCT');
+    } else if (activeCategory !== 'all') {
       list = list.filter((p) => p.category_id === activeCategory);
     }
     if (searchQuery.trim()) {
@@ -160,10 +162,15 @@ export const HomePage: React.FC<HomePageProps> = ({
     if (searchQuery.trim() || activeCategory !== 'all') {
       return null;
     }
-    return categories.map((cat) => ({
-      ...cat,
-      items: products.filter((p) => p.category_id === cat.id)
-    })).filter((g) => g.items.length > 0);
+    return categories
+      .map((cat) => ({
+        ...cat,
+        items:
+          cat.id === 'GRP_NEW_PRODUCT'
+            ? products.filter((p) => Boolean(p.is_promo) || p.category_id === 'GRP_NEW_PRODUCT')
+            : products.filter((p) => p.category_id === cat.id)
+      }))
+      .filter((g) => g.items.length > 0);
   }, [products, categories, activeCategory, searchQuery]);
 
   const categoryTabOptions = useMemo(
