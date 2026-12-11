@@ -1,7 +1,6 @@
-import React, { useState, useMemo, lazy, Suspense, memo } from 'react';
+import React, { useState, useMemo, useEffect, useRef, lazy, Suspense, memo } from 'react';
 import { ArrowRight, ChevronDown, FileText, Menu, RefreshCw, Search, Wifi } from 'lucide-react';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
-import { GlassTabs } from '@/components/liquid-glass/glass-tabs';
 import { Outlet, Product, CartItem } from '../types';
 import { useProducts } from '../hooks/useProducts';
 import { formatRupiah } from '../utils/formatters';
@@ -179,6 +178,14 @@ export const HomePage: React.FC<HomePageProps> = ({
       .filter((g) => g.items.length > 0);
   }, [outletProducts, categories, activeCategory, searchQuery]);
 
+  const tabsRef = useRef<HTMLDivElement>(null);
+
+  // Keep the active tab visible inside the horizontally scrollable bar
+  useEffect(() => {
+    const el = tabsRef.current?.querySelector<HTMLElement>('[data-active="true"]');
+    el?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }, [activeCategory]);
+
   const categoryTabOptions = useMemo(
     () => [
       { value: 'all', label: 'Semua' },
@@ -267,16 +274,33 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
 
-        {/* Row 2: Hero WebGL2 Liquid Glass Category Tabs */}
-        <div className="px-3.5 py-1 overflow-x-auto no-scrollbar">
-          <GlassTabs
-            aria-label="Kategori Menu"
-            size="sm"
-            value={activeCategory}
-            onValueChange={handleCategoryClick}
-            options={categoryTabOptions}
-            className="w-max"
-          />
+        {/* Row 2: Category Tabs (pure CSS so they never disappear on mobile GPUs) */}
+        <div
+          ref={tabsRef}
+          role="tablist"
+          aria-label="Kategori Menu"
+          className="px-3.5 py-1.5 overflow-x-auto no-scrollbar flex items-center gap-1.5"
+        >
+          {categoryTabOptions.map((tab) => {
+            const isActive = tab.value === activeCategory;
+            return (
+              <button
+                key={tab.value}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                data-active={isActive}
+                onClick={() => handleCategoryClick(tab.value)}
+                className={`h-8 px-3.5 rounded-full text-[12.5px] font-extrabold whitespace-nowrap shrink-0 transition active:scale-95 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1659b7]/40 ${
+                  isActive
+                    ? 'bg-[#1659b7] text-white shadow-sm'
+                    : 'bg-black/[0.05] text-[#555555] hover:bg-black/[0.08]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
         {/* Row 3: Fast Search Capsule + Info Fee & WiFi */}
