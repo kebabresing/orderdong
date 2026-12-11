@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowLeft, Minus, Plus } from 'lucide-react';
-import { GlassActionButton } from '@/components/liquid-glass/glass-action-button';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { Product, ProductChoice, ProductAddonChoice, CartItem } from '../../types';
 import { formatRupiah } from '../../utils/formatters';
 
@@ -26,20 +26,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({
   >([]);
   const [openAddonGroups, setOpenAddonGroups] = useState<Record<string, boolean>>({});
   const [notes, setNotes] = useState('');
-  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    };
-  }, []);
 
   useEffect(() => {
     if (product) {
-      if (closeTimerRef.current) {
-        clearTimeout(closeTimerRef.current);
-        closeTimerRef.current = null;
-      }
       setQuantity(1);
       setNotes('');
       setSelectedAddons([]);
@@ -121,7 +110,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
     });
   };
 
-  const handleAddToCartAction = async () => {
+  const handleAddToCartAction = () => {
     const cartItemId = `${product.id}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     const cartItem: CartItem = {
       cartItemId,
@@ -136,19 +125,16 @@ export const ProductModal: React.FC<ProductModalProps> = ({
       notes: notes.trim(),
       totalItemPrice: totalPrice
     };
-    await new Promise((resolve) => setTimeout(resolve, 420));
     onAddToCart(cartItem);
-    closeTimerRef.current = setTimeout(() => {
-      onClose();
-    }, 680);
+    onClose();
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[2px]">
       <div className="fixed inset-0" onClick={onClose} />
 
-      {/* Responsive Product Detail Sheet / Modal */}
-      <div className="relative z-10 w-full max-w-full sm:max-w-[480px] h-full sm:h-[90vh] sm:rounded-2xl bg-white shadow-2xl overflow-hidden flex flex-col">
+      {/* Centered Mobile-Column Product Detail Sheet (Flappyyu Style) */}
+      <div className="relative z-10 w-full max-w-[440px] h-full sm:h-[92vh] sm:rounded-2xl bg-white shadow-2xl overflow-hidden flex flex-col">
         {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto">
           {/* Top Studio Gradient Hero Image + Lightweight Floating Back Button */}
@@ -222,7 +208,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                           key={choice.value}
                           type="button"
                           onClick={() => handleSelectOption(opt.key, choice)}
-                          className={`relative rounded-[10px] px-3 py-3.5 text-center transition cursor-pointer flex flex-col items-center justify-center min-h-[62px] ${
+                          className={`relative rounded-[10px] px-3 py-3.5 text-center transition cursor-pointer flex flex-col items-center justify-center min-h-[62px] focus:outline-none ${
                             isSelected
                               ? 'border-[1.5px] border-[#c39155] bg-white shadow-xs'
                               : 'border border-[#eaeaea] bg-white hover:border-[#d4d4d4]'
@@ -371,18 +357,15 @@ export const ProductModal: React.FC<ProductModalProps> = ({
           </div>
         </div>
 
-        {/* Sticky Bottom Action Bar: 48px Row — Safe-area aware */}
-        <div
-          className="px-4 pt-3.5 border-t border-[#ececec] bg-white flex items-center justify-between gap-3 shrink-0 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]"
-          style={{ paddingBottom: 'max(14px, env(safe-area-inset-bottom))' }}
-        >
+        {/* Sticky Bottom Action Bar: 48px Row — Stepper + Clean Full-Width Liquid Glass CTA */}
+        <div className="px-4 py-4 border-t border-[#ececec] bg-white flex items-center gap-3 shrink-0 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
           <div className="flex items-center border border-[#e5e5e5] rounded-full h-12 bg-white shrink-0">
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               disabled={quantity <= 1}
               aria-label="Kurangi jumlah"
-              className="w-10 h-full text-[#1f1f1f] disabled:text-[#c7c7c7] flex items-center justify-center hover:bg-[#f6f6f6] rounded-l-full transition cursor-pointer"
+              className="w-10 h-full text-[#1f1f1f] disabled:text-[#c7c7c7] flex items-center justify-center hover:bg-[#f6f6f6] rounded-l-full transition cursor-pointer focus:outline-none"
             >
               <Minus className="w-4 h-4" />
             </button>
@@ -393,24 +376,22 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               type="button"
               onClick={() => setQuantity((q) => q + 1)}
               aria-label="Tambah jumlah"
-              className="w-10 h-full text-[#1f1f1f] flex items-center justify-center hover:bg-[#f6f6f6] rounded-r-full transition cursor-pointer"
+              className="w-10 h-full text-[#1f1f1f] flex items-center justify-center hover:bg-[#f6f6f6] rounded-r-full transition cursor-pointer focus:outline-none"
             >
               <Plus className="w-4 h-4" />
             </button>
           </div>
 
-          <GlassActionButton
-            resetKey={`${product.id}-${isOpen}`}
+          <GlassButton
             size="lg"
             material="tinted"
-            className="bg-[#1659b7] text-white"
             icon={<Plus />}
-            pendingLabel="Menambahkan"
-            successLabel="Ditambahkan"
-            onAction={handleAddToCartAction}
+            iconPosition="start"
+            onClick={handleAddToCartAction}
+            className="flex-1 bg-[#1659b7] text-white font-extrabold"
           >
             {`Keranjang · ${formatRupiah(discountedTotalPrice)}`}
-          </GlassActionButton>
+          </GlassButton>
         </div>
       </div>
     </div>
