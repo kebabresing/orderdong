@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { ArrowLeft, LocateFixed, RotateCcw, Search } from 'lucide-react';
-import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { GlassInput } from '@/components/liquid-glass/glass-input';
 import { GlassTabs } from '@/components/liquid-glass/glass-tabs';
 import { Outlet } from '../types';
@@ -182,17 +181,16 @@ export const PilihOutletPage: React.FC<PilihOutletPageProps> = ({
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
-      {/* Sticky Top Header (40px Liquid Glass Back Button) */}
+      {/* Sticky Top Header */}
       <header className="sticky top-0 z-30 bg-white border-b border-[#ececec] px-4 h-14 flex items-center justify-between">
-        <GlassButton
-          size="md"
-          material="tinted"
+        <button
+          type="button"
           onClick={onBackToHome}
           aria-label="Kembali"
-          className="w-10 !px-0 border border-black/10 bg-white text-[#1f1f1f]"
+          className="w-10 h-10 rounded-full border border-black/10 bg-white hover:bg-[#f6f6f6] text-[#1f1f1f] flex items-center justify-center active:scale-95 transition cursor-pointer"
         >
-          <ArrowLeft />
-        </GlassButton>
+          <ArrowLeft className="w-5 h-5" />
+        </button>
         <h1 className="text-[16px] font-extrabold text-[#1f1f1f]">Pilih Outlet</h1>
         <div className="w-10" />
       </header>
@@ -212,30 +210,28 @@ export const PilihOutletPage: React.FC<PilihOutletPageProps> = ({
           className="w-full border border-black/10 bg-white text-[#1f1f1f]"
         />
 
-        {/* Liquid Glass Pill: Gunakan lokasi saya */}
+        {/* Soft Blue Pill: Gunakan lokasi saya */}
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <GlassButton
-            size="md"
-            material="tinted"
+          <button
+            type="button"
             disabled={location.status === 'requesting'}
             onClick={() => {
               setSelectedCityName(null);
               requestLocation(true);
             }}
-            icon={
-              <LocateFixed
-                className={location.status === 'requesting' ? 'animate-spin' : ''}
-              />
-            }
-            iconPosition="start"
-            className="border border-[#bcd3f0] bg-[#eff5fd] text-[12.5px] font-extrabold text-[#1659b7]"
+            className="h-10 px-4 rounded-full border border-[#bcd3f0] bg-[#eff5fd] hover:bg-[#e1edfc] text-[12.5px] font-extrabold text-[#1659b7] inline-flex items-center gap-2 active:scale-95 transition cursor-pointer disabled:opacity-50"
           >
-            {location.status === 'requesting'
-              ? 'Mendeteksi lokasi...'
-              : location.status === 'granted' && !selectedCityName
-              ? 'Perbarui lokasi saya'
-              : 'Gunakan lokasi saya'}
-          </GlassButton>
+            <LocateFixed
+              className={`w-4 h-4 ${location.status === 'requesting' ? 'animate-spin' : ''}`}
+            />
+            <span>
+              {location.status === 'requesting'
+                ? 'Mendeteksi lokasi...'
+                : location.status === 'granted' && !selectedCityName
+                ? 'Perbarui lokasi saya'
+                : 'Gunakan lokasi saya'}
+            </span>
+          </button>
 
           {location.status === 'granted' && (
             <div className="flex items-center gap-2 text-[11px] font-bold text-[#1659b7]">
@@ -243,19 +239,17 @@ export const PilihOutletPage: React.FC<PilihOutletPageProps> = ({
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 {selectedCityName ? selectedCityName : 'GPS Aktif'}
               </span>
-              <GlassButton
-                size="sm"
-                material="tinted"
+              <button
+                type="button"
                 onClick={() => {
                   setSelectedCityName(null);
                   clearLocation();
                 }}
-                icon={<RotateCcw />}
-                iconPosition="start"
-                className="border border-black/10 bg-white text-[11.5px] text-[#555555]"
+                className="h-8 px-3 rounded-full border border-black/10 bg-white hover:bg-[#f6f6f6] text-[11.5px] font-bold text-[#555555] inline-flex items-center gap-1 cursor-pointer transition"
               >
-                Reset
-              </GlassButton>
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Reset</span>
+              </button>
             </div>
           )}
         </div>

@@ -1,8 +1,19 @@
 import { useState } from 'react';
 import { Outlet } from '../types';
-import { OUTLETS_DATA } from '../data/outlets';
 
 const OUTLET_STORAGE_KEY = 'jasdor_selected_outlet';
+
+const DEFAULT_OUTLET: Outlet = {
+  id: '391',
+  name: 'JB Tower',
+  address: 'Jakarta Box Tower, Basement Floor, Jl. Kebon Sirih No.48-50, RT.11/RW.2, Gambir, Jakarta Pusat, Jakarta, 10110',
+  distance: '200 m',
+  is_open: true,
+  hours: '07:00 - 18:15 WIB',
+  is_drive_thru: false,
+  phone: '08128888400',
+  maps_url: 'https://www.google.com/maps/search/?api=1&query=JB%20Tower'
+};
 
 function isValidOutlet(obj: unknown): obj is Outlet {
   return (
@@ -28,7 +39,7 @@ export function useOutlet() {
     } catch (e) {
       console.warn('[useOutlet] Failed to read outlet from storage, using default:', e);
     }
-    return OUTLETS_DATA[0] || null;
+    return DEFAULT_OUTLET;
   });
 
   const selectOutlet = (outlet: Outlet) => {

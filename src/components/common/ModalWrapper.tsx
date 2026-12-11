@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
-import { GlassButton } from '@/components/liquid-glass/glass-button';
 
 interface ModalWrapperProps {
   isOpen: boolean;
@@ -78,15 +77,14 @@ export const ModalWrapper: React.FC<ModalWrapperProps> = ({
               </div>
             </div>
 
-            <GlassButton
-              size="sm"
-              material="tinted"
+            <button
+              type="button"
               onClick={onClose}
-              className="w-8 !px-0 border border-black/10 bg-white text-[#555555]"
+              className="w-8 h-8 rounded-full border border-black/10 bg-white hover:bg-[#f6f6f6] text-[#555555] flex items-center justify-center active:scale-95 transition cursor-pointer"
               aria-label="Tutup"
             >
-              <X />
-            </GlassButton>
+              <X className="w-4 h-4" />
+            </button>
           </div>
         )}
 

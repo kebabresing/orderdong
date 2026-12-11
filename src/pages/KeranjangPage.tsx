@@ -2,11 +2,6 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { ArrowLeft, ArrowRight, Minus, Plus, Trash2, User } from 'lucide-react';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
 import {
-  GlassButtonGroup,
-  GlassButtonGroupItem,
-  GlassButtonGroupText
-} from '@/components/liquid-glass/glass-button-group';
-import {
   GlassDialog,
   GlassDialogClose,
   GlassDialogContent,
@@ -238,31 +233,29 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
-      {/* Sticky Top Header (40px Liquid Glass Back & Clear Buttons) */}
+      {/* Sticky Top Header (lightweight buttons so scroll stays 60fps) */}
       <header className="sticky top-0 z-30 bg-white border-b border-[#ececec] px-4 h-14 flex items-center justify-between">
-        <GlassButton
-          size="md"
-          material="tinted"
+        <button
+          type="button"
           onClick={onContinueShopping}
-          className="w-10 !px-0 border border-black/10 bg-white text-[#1f1f1f]"
+          className="w-10 h-10 rounded-full border border-black/10 bg-white hover:bg-[#f6f6f6] text-[#1f1f1f] flex items-center justify-center active:scale-95 transition cursor-pointer"
           aria-label="Kembali"
         >
-          <ArrowLeft />
-        </GlassButton>
+          <ArrowLeft className="w-5 h-5" />
+        </button>
 
         <h1 className="text-[16px] font-extrabold text-[#1f1f1f]">Keranjang</h1>
 
         {items.length > 0 ? (
-          <GlassButton
-            size="md"
-            material="tinted"
+          <button
+            type="button"
             onClick={() => setShowClearDialog(true)}
-            className="w-10 !px-0 border border-[#fecaca] bg-[#fef2f2] text-[#bf1926]"
+            className="w-10 h-10 rounded-full border border-[#fecaca] bg-[#fef2f2] hover:bg-[#fee2e2] text-[#bf1926] flex items-center justify-center active:scale-95 transition cursor-pointer"
             title="Kosongkan Keranjang"
             aria-label="Kosongkan Keranjang"
           >
-            <Trash2 />
-          </GlassButton>
+            <Trash2 className="w-4 h-4" />
+          </button>
         ) : (
           <div className="w-10" />
         )}
@@ -307,14 +300,13 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                     {currentOutlet.address}
                   </p>
                 </div>
-                <GlassButton
-                  size="sm"
-                  material="tinted"
+                <button
+                  type="button"
                   onClick={onSwitchOutlet}
-                  className="border border-[#bcd3f0] bg-[#eff5fd] text-[#1659b7] font-extrabold"
+                  className="h-8 px-3.5 rounded-full border border-[#bcd3f0] bg-[#eff5fd] hover:bg-[#e1edfc] text-[12px] font-extrabold text-[#1659b7] shrink-0 active:scale-95 transition cursor-pointer"
                 >
                   Ubah
-                </GlassButton>
+                </button>
               </div>
             ) : (
               <button
@@ -334,18 +326,17 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
               </button>
             )}
 
-            {/* Order Items Section Header: "Pesan" + Liquid Glass "Tambah Pesanan" */}
+            {/* Order Items Section Header */}
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-[16px] font-extrabold text-[#1f1f1f]">Pesan</h2>
-              <GlassButton
-                size="sm"
-                material="tinted"
+              <button
+                type="button"
                 onClick={onContinueShopping}
-                icon={<Plus />}
-                className="border border-[#bcd3f0] bg-[#eff5fd] text-[12px] font-extrabold text-[#1659b7]"
+                className="h-8 px-3.5 rounded-full border border-[#bcd3f0] bg-[#eff5fd] hover:bg-[#e1edfc] text-[12px] font-extrabold text-[#1659b7] inline-flex items-center gap-1 active:scale-95 transition cursor-pointer"
               >
-                Tambah Pesanan
-              </GlassButton>
+                <span>Tambah Pesanan</span>
+                <Plus className="w-3.5 h-3.5" />
+              </button>
             </div>
 
             {/* Cart Items Cards */}
@@ -410,36 +401,37 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                       </div>
                     </div>
 
-                    {/* Bottom Control Row: Liquid Glass Quantity Stepper Group */}
+                    {/* Bottom Control Row: Lightweight Pill Quantity Stepper */}
                     <div className="mt-3 pt-3 border-t border-[#f2f2f2] flex items-center justify-end">
-                      <GlassButtonGroup
-                        size="sm"
-                        material="tinted"
-                        aria-label={`Jumlah ${item.name}`}
-                        className="border border-black/10 bg-white text-[#1f1f1f]"
-                      >
-                        <GlassButtonGroupItem
+                      <div className="inline-flex items-center rounded-full border border-black/10 bg-white h-8 px-1 gap-1 shadow-2xs">
+                        <button
+                          type="button"
                           onClick={() =>
                             item.quantity <= 1
                               ? onRemoveItem(item.cartItemId)
                               : onUpdateQuantity(item.cartItemId, -1)
                           }
                           aria-label={item.quantity <= 1 ? 'Hapus item' : 'Kurangi jumlah'}
-                          className="!px-2 text-[#bf1926]"
+                          className="w-6 h-6 rounded-full hover:bg-[#fef2f2] text-[#bf1926] flex items-center justify-center transition cursor-pointer"
                         >
-                          {item.quantity <= 1 ? <Trash2 /> : <Minus />}
-                        </GlassButtonGroupItem>
-                        <GlassButtonGroupText className="!px-1.5 font-extrabold text-[#1f1f1f] opacity-100">
+                          {item.quantity <= 1 ? (
+                            <Trash2 className="w-3.5 h-3.5" />
+                          ) : (
+                            <Minus className="w-3.5 h-3.5" />
+                          )}
+                        </button>
+                        <span className="min-w-[20px] text-center text-[12.5px] font-extrabold text-[#1f1f1f]">
                           {item.quantity}
-                        </GlassButtonGroupText>
-                        <GlassButtonGroupItem
+                        </span>
+                        <button
+                          type="button"
                           onClick={() => onUpdateQuantity(item.cartItemId, 1)}
                           aria-label="Tambah jumlah"
-                          className="!px-2 text-[#1659b7]"
+                          className="w-6 h-6 rounded-full hover:bg-[#eff5fd] text-[#1659b7] flex items-center justify-center transition cursor-pointer"
                         >
-                          <Plus />
-                        </GlassButtonGroupItem>
-                      </GlassButtonGroup>
+                          <Plus className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 );

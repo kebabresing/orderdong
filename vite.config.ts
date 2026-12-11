@@ -146,6 +146,32 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src')
     }
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/')) {
+            return 'react-vendor';
+          }
+          if (id.includes('node_modules/@ui-sdk/')) {
+            return 'ui-sdk';
+          }
+          if (id.includes('node_modules/lucide-react/')) {
+            return 'icons';
+          }
+          if (id.includes('src/components/liquid-glass/engine') || id.includes('src/components/liquid-glass/dom-snapshot') || id.includes('src/components/liquid-glass/glass-layer')) {
+            return 'liquid-glass-engine';
+          }
+          if (id.includes('src/data/outlets')) {
+            return 'outlets-data';
+          }
+          if (id.includes('src/data/products')) {
+            return 'products-data';
+          }
+        }
+      }
+    }
+  },
   server: {
     port: 5173,
     host: true

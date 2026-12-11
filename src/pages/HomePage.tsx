@@ -1,17 +1,86 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, lazy, Suspense, memo } from 'react';
 import { ArrowRight, ChevronDown, FileText, Menu, RefreshCw, Search, Wifi } from 'lucide-react';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
-import { GlassInput } from '@/components/liquid-glass/glass-input';
-import {
-  GlassButtonGroup,
-  GlassButtonGroupItem,
-  GlassButtonGroupSeparator
-} from '@/components/liquid-glass/glass-button-group';
 import { GlassTabs } from '@/components/liquid-glass/glass-tabs';
 import { Outlet, Product, CartItem } from '../types';
 import { useProducts } from '../hooks/useProducts';
 import { formatRupiah } from '../utils/formatters';
-import { ProductModal } from '../components/modals/ProductModal';
+
+const ProductModal = lazy(() =>
+  import('../components/modals/ProductModal').then((m) => ({ default: m.ProductModal }))
+);
+
+interface ProductCardProps {
+  product: Product;
+  qtyInCart: number;
+  onSelect: (product: Product) => void;
+}
+
+const ProductCard = memo<ProductCardProps>(({ product, qtyInCart, onSelect }) => {
+  const hasCustomOptions = Boolean(
+    (product.options && product.options.length > 0) ||
+    (product.addons && product.addons.length > 0)
+  );
+  const isNewItem = Boolean(product.is_promo) || product.category_id === 'GRP_NEW_PRODUCT';
+  const discountedPrice = Math.floor(product.price * 0.5);
+
+  return (
+    <article
+      onClick={() => onSelect(product)}
+      className="flex flex-col cursor-pointer group select-none"
+    >
+      <div className="relative w-full aspect-square flex items-center justify-center mb-2 overflow-hidden rounded-xl bg-white">
+        <img
+          src={product.image}
+          alt={product.name}
+          className="w-[88%] h-[88%] object-contain group-hover:scale-105 transition-transform duration-200"
+          loading="lazy"
+          decoding="async"
+          onError={(e) => {
+            const target = e.currentTarget;
+            if (!target.dataset.fallbackApplied) {
+              target.dataset.fallbackApplied = '1';
+              target.src = '/products/bluebericano.png';
+            }
+          }}
+        />
+
+        {qtyInCart > 0 && (
+          <div className="absolute top-1.5 left-1.5 flex flex-col items-start gap-1">
+            <span className="bg-[#bf1926] text-white rounded px-2 py-1 text-[11px] font-extrabold leading-none shadow-xs">
+              {qtyInCart} x
+            </span>
+            {hasCustomOptions && (
+              <span className="bg-[#bf1926] text-white rounded px-2 py-1 text-[11px] font-extrabold leading-none shadow-xs">
+                Custom
+              </span>
+            )}
+          </div>
+        )}
+
+        {isNewItem && (
+          <span className="absolute bottom-1 left-1 bg-[#ecfdf5] text-[#059669] rounded px-1.5 py-0.5 text-[10px] font-extrabold leading-none">
+            New
+          </span>
+        )}
+      </div>
+
+      <h3 className="text-[14px] font-extrabold leading-tight text-[#1f1f1f] line-clamp-2 mb-1.5 group-hover:text-[#1659b7] transition-colors">
+        {product.name}
+      </h3>
+
+      <div className="flex items-center flex-wrap gap-1.5 mt-auto">
+        <span className="inline-flex items-center bg-[#1659b7] text-white rounded px-1.5 py-0.5 text-[12px] font-extrabold leading-none">
+          {formatRupiah(discountedPrice)}
+        </span>
+        <span className="text-[11px] font-bold text-[#9b9b9b] line-through leading-none">
+          {formatRupiah(product.price)}
+        </span>
+      </div>
+    </article>
+  );
+});
+ProductCard.displayName = 'ProductCard';
 
 interface HomePageProps {
   currentOutlet: Outlet | null;
@@ -119,140 +188,73 @@ export const HomePage: React.FC<HomePageProps> = ({
     setTimeout(() => setIsRefreshing(false), 450);
   };
 
-  const renderProductCard = (product: Product) => {
-    const qtyInCart = cartQtyByProduct[product.id] || 0;
-    const hasCustomOptions = Boolean(
-      (product.options && product.options.length > 0) ||
-      (product.addons && product.addons.length > 0)
-    );
-    const isNewItem =
-      Boolean(product.is_promo) ||
-      product.category_id === 'GRP_NEW_PRODUCT';
-    const discountedPrice = Math.floor(product.price * 0.5);
-
-    return (
-      <article
-        key={product.id}
-        onClick={() => setSelectedProduct(product)}
-        className="flex flex-col cursor-pointer group select-none"
-      >
-        {/* Clean Borderless Floating Image Area */}
-        <div className="relative w-full aspect-square flex items-center justify-center mb-2 overflow-hidden rounded-xl bg-white">
-          <img
-            src={product.image}
-            alt={product.name}
-            className="w-[88%] h-[88%] object-contain group-hover:scale-105 transition-transform duration-300"
-            loading="lazy"
-            onError={(e) => {
-              const target = e.currentTarget;
-              if (!target.dataset.fallbackApplied) {
-                target.dataset.fallbackApplied = '1';
-                target.src = '/products/bluebericano.png';
-              }
-            }}
-          />
-
-          {/* Top-left Crimson Badges ("1 x" & "Custom") */}
-          {(qtyInCart > 0 || hasCustomOptions) && (
-            <div className="absolute top-1.5 left-1.5 flex flex-col items-start gap-1">
-              {qtyInCart > 0 && (
-                <span className="bg-[#bf1926] text-white rounded px-2 py-1 text-[11px] font-extrabold leading-none shadow-xs">
-                  {qtyInCart} x
-                </span>
-              )}
-              {qtyInCart > 0 && hasCustomOptions && (
-                <span className="bg-[#bf1926] text-white rounded px-2 py-1 text-[11px] font-extrabold leading-none shadow-xs">
-                  Custom
-                </span>
-              )}
-            </div>
-          )}
-
-          {/* Bottom-left Mint "New" Badge (matching Kopi Kenangan app) */}
-          {isNewItem && (
-            <span className="absolute bottom-1 left-1 bg-[#ecfdf5] text-[#059669] rounded px-1.5 py-0.5 text-[10px] font-extrabold leading-none">
-              New
-            </span>
-          )}
-        </div>
-
-        {/* Product Title */}
-        <h3 className="text-[14px] font-extrabold leading-tight text-[#1f1f1f] line-clamp-2 mb-1.5 group-hover:text-[#1659b7] transition-colors">
-          {product.name}
-        </h3>
-
-        {/* Price Row: Royal Blue Discounted Pill + Muted Strikethrough Original Price */}
-        <div className="flex items-center flex-wrap gap-1.5 mt-auto">
-          <span className="inline-flex items-center bg-[#1659b7] text-white rounded px-1.5 py-0.5 text-[12px] font-extrabold leading-none">
-            {formatRupiah(discountedPrice)}
-          </span>
-          <span className="text-[11px] font-bold text-[#9b9b9b] line-through leading-none">
-            {formatRupiah(product.price)}
-          </span>
-        </div>
-      </article>
-    );
-  };
+  const renderProductCard = (product: Product) => (
+    <ProductCard
+      key={product.id}
+      product={product}
+      qtyInCart={cartQtyByProduct[product.id] || 0}
+      onSelect={setSelectedProduct}
+    />
+  );
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
-      {/* Sticky iOS 27 Liquid Glass Top Header */}
+      {/* Sticky Liquid Glass Header (lightweight CSS controls + hero WebGL2 GlassTabs) */}
       <header className="sticky top-0 z-40 ios-glass-header">
-        {/* Row 1: 40px Liquid Glass Top Bar (Menu + Outlet + Action Group) */}
+        {/* Row 1: Compact 40px Top Bar */}
         <div className="px-3.5 pt-2.5 pb-1.5 flex items-center gap-2">
-          {/* Left: Circular Liquid Glass Menu Button */}
-          <GlassButton
-            size="md"
-            material="tinted"
+          <button
+            type="button"
             onClick={onOpenMenu}
             aria-label="Menu Utama"
             title="Menu Utama"
-            className="w-10 !px-0 border border-black/10 bg-white text-[#1d1d1f]"
+            className="w-10 h-10 rounded-full ios-glass-pill text-[#1d1d1f] flex items-center justify-center shrink-0 active:scale-95 transition cursor-pointer"
           >
-            <Menu />
-          </GlassButton>
+            <Menu className="w-[18px] h-[18px]" />
+          </button>
 
-          {/* Center: Liquid Glass Capsule Outlet Selector */}
-          <GlassButton
-            size="md"
-            material="tinted"
+          <button
+            type="button"
             onClick={onSwitchOutlet}
-            icon={<ChevronDown />}
-            className="flex-1 min-w-0 !justify-between border border-black/10 bg-white !px-3.5 text-[#1d1d1f]"
+            className="flex-1 min-w-0 h-10 rounded-full ios-glass-pill pl-3.5 pr-2.5 flex items-center justify-between gap-2 text-left active:scale-[0.98] transition cursor-pointer"
           >
-            <span className="block max-w-[175px] truncate text-left text-[12.5px] font-extrabold tracking-[-0.01em]">
-              {currentOutlet ? currentOutlet.name : 'Pilih Outlet'}
-            </span>
-          </GlassButton>
+            <div className="min-w-0 flex-1">
+              <p className="text-[12.5px] font-extrabold text-[#1d1d1f] truncate leading-tight tracking-[-0.01em]">
+                {currentOutlet ? currentOutlet.name : 'Pilih Outlet'}
+              </p>
+              <p className="text-[10px] font-medium text-[#6e6e73] truncate leading-tight mt-0.5">
+                {currentOutlet ? currentOutlet.address : 'Ketuk untuk memilih outlet'}
+              </p>
+            </div>
+            <ChevronDown className="w-4 h-4 text-[#1659b7] shrink-0" />
+          </button>
 
-          {/* Right: Grouped Liquid Glass Action Capsule (Refresh + Riwayat) */}
-          <GlassButtonGroup
-            size="md"
-            material="tinted"
-            aria-label="Aksi Cepat"
-            className="border border-black/10 bg-white text-[#1d1d1f]"
-          >
-            <GlassButtonGroupItem
+          <div className="h-10 rounded-full ios-glass-pill px-1 flex items-center gap-0.5 shrink-0">
+            <button
+              type="button"
               onClick={handleRefresh}
               aria-label="Refresh Menu"
               title="Refresh Menu"
+              className="w-8 h-8 rounded-full text-[#1d1d1f] hover:bg-black/[0.05] flex items-center justify-center active:scale-90 transition cursor-pointer"
             >
               <RefreshCw
-                className={isRefreshing || isSyncing ? 'animate-spin text-[#1659b7]' : ''}
+                className={`w-4 h-4 ${isRefreshing || isSyncing ? 'animate-spin text-[#1659b7]' : ''}`}
               />
-            </GlassButtonGroupItem>
-            <GlassButtonGroupSeparator />
-            <GlassButtonGroupItem
+            </button>
+            <span className="w-px h-4 bg-black/[0.08]" />
+            <button
+              type="button"
               onClick={onOpenOrder}
               aria-label="Riwayat Pesanan"
               title="Riwayat & Lacak Pesanan"
+              className="w-8 h-8 rounded-full text-[#1d1d1f] hover:bg-black/[0.05] flex items-center justify-center active:scale-90 transition cursor-pointer"
             >
-              <FileText />
-            </GlassButtonGroupItem>
-          </GlassButtonGroup>
+              <FileText className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
-        {/* Row 2: Liquid Glass Category Tabs with Sliding Clear Lens */}
+        {/* Row 2: Hero WebGL2 Liquid Glass Category Tabs */}
         <div className="px-3.5 py-1 overflow-x-auto no-scrollbar">
           <GlassTabs
             aria-label="Kategori Menu"
@@ -264,39 +266,46 @@ export const HomePage: React.FC<HomePageProps> = ({
           />
         </div>
 
-        {/* Row 3: 40px Liquid Glass Search + Info Fee & WiFi */}
+        {/* Row 3: Fast Search Capsule + Info Fee & WiFi */}
         <div className="px-3.5 pt-1 pb-2.5 flex items-center gap-2">
-          <GlassInput
-            size="md"
-            material="tinted"
-            type="search"
-            value={searchQuery}
-            onValueChange={setSearchQuery}
-            placeholder="Cari menu..."
-            clearLabel="Hapus pencarian"
-            start={<Search />}
-            className="flex-1 min-w-0 border border-black/10 bg-white text-[#1d1d1f]"
-          />
+          <div className="relative flex-1 flex items-center rounded-full ios-glass-search transition">
+            <Search className="w-3.5 h-3.5 text-[#8e8e93] absolute left-3.5 pointer-events-none" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Cari menu..."
+              className="w-full h-10 pl-9 pr-8 bg-transparent rounded-full text-[13px] font-medium text-[#1d1d1f] placeholder-[#8e8e93] focus:outline-none"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Hapus pencarian"
+                className="absolute right-2.5 w-5 h-5 rounded-full bg-black/10 hover:bg-black/20 text-[#1d1d1f] text-[10px] font-bold flex items-center justify-center cursor-pointer transition"
+              >
+                ✕
+              </button>
+            )}
+          </div>
 
-          <GlassButton
-            size="md"
-            material="tinted"
+          <button
+            type="button"
             onClick={onOpenFee}
-            className="border border-[#bcd3f0] bg-[#eff5fd] !px-3.5 text-[12px] font-extrabold text-[#1659b7]"
+            className="h-10 px-3.5 rounded-full border border-[#bcd3f0] bg-[#eff5fd] hover:bg-[#e1edfc] text-[12px] font-extrabold text-[#1659b7] whitespace-nowrap shrink-0 active:scale-95 transition cursor-pointer"
           >
             Info Fee
-          </GlassButton>
+          </button>
 
-          <GlassButton
-            size="md"
-            material="tinted"
+          <button
+            type="button"
             onClick={onOpenWifi}
             aria-label="Password WiFi"
             title="Password WiFi"
-            className="w-10 !px-0 border border-black/10 bg-white text-[#1d1d1f]"
+            className="w-10 h-10 rounded-full ios-glass-pill text-[#1d1d1f] flex items-center justify-center shrink-0 active:scale-95 transition cursor-pointer"
           >
-            <Wifi />
-          </GlassButton>
+            <Wifi className="w-4 h-4" />
+          </button>
         </div>
       </header>
 
@@ -329,7 +338,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         {groupedProducts ? (
           <div className="space-y-8">
             {groupedProducts.map((group) => (
-              <section key={group.id} id={`cat-${group.id}`}>
+              <section key={group.id} id={`cat-${group.id}`} className="catalog-section">
                 <h2 className="text-[21px] font-extrabold leading-tight text-[#1f1f1f] mb-4">
                   {group.name}
                 </h2>
@@ -395,13 +404,17 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       )}
 
-      {/* Product Detail Sheet / Modal */}
-      <ProductModal
-        product={selectedProduct}
-        isOpen={!!selectedProduct}
-        onClose={() => setSelectedProduct(null)}
-        onAddToCart={onAddToCart}
-      />
+      {/* Product Detail Sheet / Modal (lazy-loaded on click) */}
+      {selectedProduct && (
+        <Suspense fallback={null}>
+          <ProductModal
+            product={selectedProduct}
+            isOpen={!!selectedProduct}
+            onClose={() => setSelectedProduct(null)}
+            onAddToCart={onAddToCart}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

@@ -1,27 +1,59 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { ArrowLeft } from 'lucide-react';
-import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { toast } from '@/components/liquid-glass/glass-toast';
 import { NavTab } from '../components/common/BottomNav';
+import { HomePage } from '../pages/HomePage';
 import { CartItem, Outlet } from '../types';
 import { formatRupiah } from '../utils/formatters';
-import { HomePage } from '../pages/HomePage';
-import { PilihOutletPage } from '../pages/PilihOutletPage';
-import { KategoriPage } from '../pages/KategoriPage';
-import { KeranjangPage } from '../pages/KeranjangPage';
-import { LoyaltyPage } from '../pages/LoyaltyPage';
-import { OrderPage } from '../pages/OrderPage';
-
-import { MenuModal } from '../components/modals/MenuModal';
-import { ContactModal } from '../components/modals/ContactModal';
-import { BestSellerModal } from '../components/modals/BestSellerModal';
-import { FaqModal } from '../components/modals/FaqModal';
-import { AboutModal } from '../components/modals/AboutModal';
-import { WifiModal } from '../components/modals/WifiModal';
-import { FeeModal } from '../components/modals/FeeModal';
-
 import { useOutlet } from '../hooks/useOutlet';
 import { useCart } from '../hooks/useCart';
+
+// Lazy-loaded pages (keeps 727-outlet dataset & secondary screens out of initial bundle)
+const PilihOutletPage = lazy(() =>
+  import('../pages/PilihOutletPage').then((m) => ({ default: m.PilihOutletPage }))
+);
+const KategoriPage = lazy(() =>
+  import('../pages/KategoriPage').then((m) => ({ default: m.KategoriPage }))
+);
+const KeranjangPage = lazy(() =>
+  import('../pages/KeranjangPage').then((m) => ({ default: m.KeranjangPage }))
+);
+const LoyaltyPage = lazy(() =>
+  import('../pages/LoyaltyPage').then((m) => ({ default: m.LoyaltyPage }))
+);
+const OrderPage = lazy(() =>
+  import('../pages/OrderPage').then((m) => ({ default: m.OrderPage }))
+);
+
+// Lazy-loaded modals (only downloaded when opened)
+const MenuModal = lazy(() =>
+  import('../components/modals/MenuModal').then((m) => ({ default: m.MenuModal }))
+);
+const ContactModal = lazy(() =>
+  import('../components/modals/ContactModal').then((m) => ({ default: m.ContactModal }))
+);
+const BestSellerModal = lazy(() =>
+  import('../components/modals/BestSellerModal').then((m) => ({ default: m.BestSellerModal }))
+);
+const FaqModal = lazy(() =>
+  import('../components/modals/FaqModal').then((m) => ({ default: m.FaqModal }))
+);
+const AboutModal = lazy(() =>
+  import('../components/modals/AboutModal').then((m) => ({ default: m.AboutModal }))
+);
+const WifiModal = lazy(() =>
+  import('../components/modals/WifiModal').then((m) => ({ default: m.WifiModal }))
+);
+const FeeModal = lazy(() =>
+  import('../components/modals/FeeModal').then((m) => ({ default: m.FeeModal }))
+);
+
+const PageLoader = () => (
+  <div className="min-h-[60vh] flex flex-col items-center justify-center gap-2.5 text-[#867e80]">
+    <span className="w-6 h-6 border-2 border-[#1659b7] border-t-transparent rounded-full animate-spin" />
+    <span className="text-[12px] font-bold">Memuat halaman...</span>
+  </div>
+);
 
 export const MainLayout: React.FC = () => {
   const { selectedOutlet, selectOutlet } = useOutlet();
@@ -97,7 +129,7 @@ export const MainLayout: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#f6f6f6] text-[#1f1f1f] font-sans selection:bg-[#1659b7]/15 selection:text-[#1659b7]">
-      {/* Centered Mobile-First App Column (Flappyyu Kopi Kenangan Shell) */}
+      {/* Centered Mobile-First App Column */}
       <div className="app-column flex flex-col">
         {activeTab === 'home' && (
           <HomePage
@@ -120,125 +152,141 @@ export const MainLayout: React.FC = () => {
           />
         )}
 
-        {activeTab === 'lokasi' && (
-          <PilihOutletPage
-            currentOutlet={selectedOutlet}
-            onSelectOutlet={handleSelectOutletWithToast}
-            onBackToHome={() => handleSelectTab('home')}
-          />
-        )}
+        <Suspense fallback={<PageLoader />}>
+          {activeTab === 'lokasi' && (
+            <PilihOutletPage
+              currentOutlet={selectedOutlet}
+              onSelectOutlet={handleSelectOutletWithToast}
+              onBackToHome={() => handleSelectTab('home')}
+            />
+          )}
 
-        {activeTab === 'kategori' && (
-          <KategoriPage
-            onSelectCategory={() => handleSelectTab('home')}
-            onAddToCart={handleAddToCartWithToast}
-          />
-        )}
+          {activeTab === 'kategori' && (
+            <KategoriPage
+              onSelectCategory={() => handleSelectTab('home')}
+              onAddToCart={handleAddToCartWithToast}
+            />
+          )}
 
-        {activeTab === 'keranjang' && (
-          <KeranjangPage
-            items={items}
-            subtotal={subtotal}
-            discount={discount}
-            fee={fee}
-            grandTotal={grandTotal}
-            activeTierLabel={activeTierLabel}
-            maxDiscount={maxDiscount}
-            isDiscountCapped={isDiscountCapped}
-            currentOutlet={selectedOutlet}
-            onUpdateQuantity={updateQuantity}
-            onRemoveItem={removeFromCart}
-            onClearCart={clearCart}
-            onContinueShopping={() => handleSelectTab('home')}
-            onSwitchOutlet={() => handleSelectTab('lokasi')}
-            onOpenFeeInfo={() => setIsFeeOpen(true)}
-          />
-        )}
+          {activeTab === 'keranjang' && (
+            <KeranjangPage
+              items={items}
+              subtotal={subtotal}
+              discount={discount}
+              fee={fee}
+              grandTotal={grandTotal}
+              activeTierLabel={activeTierLabel}
+              maxDiscount={maxDiscount}
+              isDiscountCapped={isDiscountCapped}
+              currentOutlet={selectedOutlet}
+              onUpdateQuantity={updateQuantity}
+              onRemoveItem={removeFromCart}
+              onClearCart={clearCart}
+              onContinueShopping={() => handleSelectTab('home')}
+              onSwitchOutlet={() => handleSelectTab('lokasi')}
+              onOpenFeeInfo={() => setIsFeeOpen(true)}
+            />
+          )}
 
-        {activeTab === 'loyalty' && (
-          <div>
-            <header className="sticky top-0 z-30 bg-white border-b border-[#ececec] px-4 h-14 flex items-center justify-between">
-              <GlassButton
-                size="md"
-                material="tinted"
-                onClick={() => handleSelectTab('home')}
-                aria-label="Kembali"
-                className="w-10 !px-0 border border-black/10 bg-white text-[#1f1f1f]"
-              >
-                <ArrowLeft />
-              </GlassButton>
-              <h1 className="text-[16px] font-extrabold text-[#1f1f1f]">Loyalty Card</h1>
-              <div className="w-10" />
-            </header>
-            <LoyaltyPage />
-          </div>
-        )}
+          {activeTab === 'loyalty' && (
+            <div>
+              <header className="sticky top-0 z-30 bg-white border-b border-[#ececec] px-4 h-14 flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => handleSelectTab('home')}
+                  aria-label="Kembali"
+                  className="w-10 h-10 rounded-full border border-black/10 bg-white hover:bg-[#f6f6f6] text-[#1f1f1f] flex items-center justify-center active:scale-95 transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-5 h-5" />
+                </button>
+                <h1 className="text-[16px] font-extrabold text-[#1f1f1f]">Loyalty Card</h1>
+                <div className="w-10" />
+              </header>
+              <LoyaltyPage />
+            </div>
+          )}
 
-        {activeTab === 'order' && (
-          <div>
-            <header className="sticky top-0 z-30 bg-white border-b border-[#ececec] px-4 h-14 flex items-center justify-between">
-              <GlassButton
-                size="md"
-                material="tinted"
-                onClick={() => handleSelectTab('home')}
-                aria-label="Kembali"
-                className="w-10 !px-0 border border-black/10 bg-white text-[#1f1f1f]"
-              >
-                <ArrowLeft />
-              </GlassButton>
-              <h1 className="text-[16px] font-extrabold text-[#1f1f1f]">Riwayat & Lacak Pesanan</h1>
-              <div className="w-10" />
-            </header>
-            <OrderPage />
-          </div>
-        )}
+          {activeTab === 'order' && (
+            <div>
+              <header className="sticky top-0 z-30 bg-white border-b border-[#ececec] px-4 h-14 flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => handleSelectTab('home')}
+                  aria-label="Kembali"
+                  className="w-10 h-10 rounded-full border border-black/10 bg-white hover:bg-[#f6f6f6] text-[#1f1f1f] flex items-center justify-center active:scale-95 transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-5 h-5" />
+                </button>
+                <h1 className="text-[16px] font-extrabold text-[#1f1f1f]">Riwayat & Lacak Pesanan</h1>
+                <div className="w-10" />
+              </header>
+              <OrderPage />
+            </div>
+          )}
+        </Suspense>
       </div>
 
-      {/* Global Modals */}
-      <MenuModal
-        isOpen={isMenuOpen}
-        onClose={() => setIsMenuOpen(false)}
-        onOpenLoyalty={() => handleSelectTab('loyalty')}
-        onOpenBestSellers={() => setIsBestSellersOpen(true)}
-        onOpenFaq={() => setIsFaqOpen(true)}
-        onOpenAbout={() => setIsAboutOpen(true)}
-        onOpenFee={() => setIsFeeOpen(true)}
-        onOpenWifi={() => setIsWifiOpen(true)}
-        onOpenContact={() => setIsContactOpen(true)}
-        onSwitchOutlet={() => handleSelectTab('lokasi')}
-        currentOutlet={selectedOutlet}
-      />
+      {/* Global Modals (mounted & downloaded only when opened) */}
+      <Suspense fallback={null}>
+        {isMenuOpen && (
+          <MenuModal
+            isOpen={isMenuOpen}
+            onClose={() => setIsMenuOpen(false)}
+            onOpenLoyalty={() => handleSelectTab('loyalty')}
+            onOpenBestSellers={() => setIsBestSellersOpen(true)}
+            onOpenFaq={() => setIsFaqOpen(true)}
+            onOpenAbout={() => setIsAboutOpen(true)}
+            onOpenFee={() => setIsFeeOpen(true)}
+            onOpenWifi={() => setIsWifiOpen(true)}
+            onOpenContact={() => setIsContactOpen(true)}
+            onSwitchOutlet={() => handleSelectTab('lokasi')}
+            currentOutlet={selectedOutlet}
+          />
+        )}
 
-      <ContactModal
-        isOpen={isContactOpen}
-        onClose={() => setIsContactOpen(false)}
-      />
+        {isContactOpen && (
+          <ContactModal
+            isOpen={isContactOpen}
+            onClose={() => setIsContactOpen(false)}
+          />
+        )}
 
-      <BestSellerModal
-        isOpen={isBestSellersOpen}
-        onClose={() => setIsBestSellersOpen(false)}
-        onSelectProduct={() => handleSelectTab('home')}
-      />
+        {isBestSellersOpen && (
+          <BestSellerModal
+            isOpen={isBestSellersOpen}
+            onClose={() => setIsBestSellersOpen(false)}
+            onSelectProduct={() => handleSelectTab('home')}
+          />
+        )}
 
-      <FaqModal
-        isOpen={isFaqOpen}
-        onClose={() => setIsFaqOpen(false)}
-      />
+        {isFaqOpen && (
+          <FaqModal
+            isOpen={isFaqOpen}
+            onClose={() => setIsFaqOpen(false)}
+          />
+        )}
 
-      <AboutModal
-        isOpen={isAboutOpen}
-        onClose={() => setIsAboutOpen(false)}
-      />
+        {isAboutOpen && (
+          <AboutModal
+            isOpen={isAboutOpen}
+            onClose={() => setIsAboutOpen(false)}
+          />
+        )}
 
-      <WifiModal
-        isOpen={isWifiOpen}
-        onClose={() => setIsWifiOpen(false)}
-      />
+        {isWifiOpen && (
+          <WifiModal
+            isOpen={isWifiOpen}
+            onClose={() => setIsWifiOpen(false)}
+          />
+        )}
 
-      <FeeModal
-        isOpen={isFeeOpen}
-        onClose={() => setIsFeeOpen(false)}
-      />
+        {isFeeOpen && (
+          <FeeModal
+            isOpen={isFeeOpen}
+            onClose={() => setIsFeeOpen(false)}
+          />
+        )}
+      </Suspense>
     </div>
   );
 };

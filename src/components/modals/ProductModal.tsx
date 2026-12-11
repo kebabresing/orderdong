@@ -1,12 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowLeft, Minus, Plus } from 'lucide-react';
 import { GlassActionButton } from '@/components/liquid-glass/glass-action-button';
-import { GlassButton } from '@/components/liquid-glass/glass-button';
-import {
-  GlassButtonGroup,
-  GlassButtonGroupItem,
-  GlassButtonGroupText
-} from '@/components/liquid-glass/glass-button-group';
 import { Product, ProductChoice, ProductAddonChoice, CartItem } from '../../types';
 import { formatRupiah } from '../../utils/formatters';
 
@@ -157,17 +151,16 @@ export const ProductModal: React.FC<ProductModalProps> = ({
       <div className="relative z-10 w-full max-w-[440px] h-full sm:h-[92vh] sm:rounded-2xl bg-white shadow-2xl overflow-hidden flex flex-col">
         {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto">
-          {/* Top Studio Gradient Hero Image + Floating Clear Liquid Glass Back Button */}
+          {/* Top Studio Gradient Hero Image + Lightweight Floating Back Button */}
           <div className="relative w-full h-56 bg-gradient-to-b from-[#ebebeb] via-[#f7f7f7] to-white flex items-center justify-center p-4">
-            <GlassButton
-              size="md"
-              tint={0.65}
+            <button
+              type="button"
               onClick={onClose}
               aria-label="Kembali"
-              className="!absolute top-3.5 left-3.5 z-10 w-10 !px-0"
+              className="absolute top-3.5 left-3.5 z-10 w-10 h-10 rounded-full bg-white/90 border border-black/10 text-[#1f1f1f] shadow-sm flex items-center justify-center hover:bg-white active:scale-95 transition cursor-pointer"
             >
-              <ArrowLeft />
-            </GlassButton>
+              <ArrowLeft className="w-5 h-5" />
+            </button>
 
             <img
               src={product.image}
@@ -378,33 +371,30 @@ export const ProductModal: React.FC<ProductModalProps> = ({
           </div>
         </div>
 
-        {/* Sticky Bottom Action Bar: 48px Row — Liquid Glass Stepper + "+ Keranjang" Action Button */}
+        {/* Sticky Bottom Action Bar: 48px Row — Lightweight Stepper + Hero Liquid Glass "+ Keranjang" Action Button */}
         <div className="px-4 py-3.5 border-t border-[#ececec] bg-white flex items-center justify-between gap-3 shrink-0 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
-          <GlassButtonGroup
-            size="lg"
-            material="tinted"
-            aria-label="Jumlah pesanan"
-            className="border border-black/10 bg-white text-[#1f1f1f]"
-          >
-            <GlassButtonGroupItem
+          <div className="flex items-center border border-[#e5e5e5] rounded-full h-12 bg-white shrink-0">
+            <button
+              type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               disabled={quantity <= 1}
               aria-label="Kurangi jumlah"
-              className="!px-2.5"
+              className="w-10 h-full text-[#1f1f1f] disabled:text-[#c7c7c7] flex items-center justify-center hover:bg-[#f6f6f6] rounded-l-full transition cursor-pointer"
             >
-              <Minus />
-            </GlassButtonGroupItem>
-            <GlassButtonGroupText className="!px-1.5 font-extrabold text-[#1f1f1f] opacity-100">
+              <Minus className="w-4 h-4" />
+            </button>
+            <span className="w-7 text-center font-extrabold text-[14px] text-[#1f1f1f]">
               {quantity}
-            </GlassButtonGroupText>
-            <GlassButtonGroupItem
+            </span>
+            <button
+              type="button"
               onClick={() => setQuantity((q) => q + 1)}
               aria-label="Tambah jumlah"
-              className="!px-2.5"
+              className="w-10 h-full text-[#1f1f1f] flex items-center justify-center hover:bg-[#f6f6f6] rounded-r-full transition cursor-pointer"
             >
-              <Plus />
-            </GlassButtonGroupItem>
-          </GlassButtonGroup>
+              <Plus className="w-4 h-4" />
+            </button>
+          </div>
 
           <GlassActionButton
             resetKey={`${product.id}-${isOpen}`}
