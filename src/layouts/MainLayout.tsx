@@ -71,8 +71,14 @@ export const MainLayout: React.FC = () => {
     addToCart,
     removeFromCart,
     updateQuantity,
-    clearCart
+    clearCart,
+    syncCartForOutlet
   } = useCart();
+
+  // Keep cart item prices in sync when switching between Regular & Rest Area outlets
+  useEffect(() => {
+    syncCartForOutlet(selectedOutlet);
+  }, [selectedOutlet, syncCartForOutlet]);
 
   const [activeTab, setActiveTab] = useState<NavTab | 'loyalty'>('home');
 
@@ -164,6 +170,7 @@ export const MainLayout: React.FC = () => {
 
           {activeTab === 'kategori' && (
             <KategoriPage
+              currentOutlet={selectedOutlet}
               onSelectCategory={() => handleSelectTab('home')}
               onAddToCart={handleAddToCartWithToast}
             />

@@ -3,10 +3,12 @@ import { ChevronLeft } from 'lucide-react';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { CATEGORIES_DATA, PRODUCTS_DATA } from '../data/products';
 import { formatRupiah } from '../utils/formatters';
-import { Product, CartItem } from '../types';
+import { Product, CartItem, Outlet } from '../types';
 import { ProductModal } from '../components/modals/ProductModal';
+import { applyOutletPricingToProducts } from '../utils/outletPricing';
 
 interface KategoriPageProps {
+  currentOutlet?: Outlet | null;
   onSelectCategory: (categoryId: string) => void;
   onAddToCart: (item: CartItem) => void;
 }
@@ -45,17 +47,19 @@ const CATEGORY_META: Record<string, { desc: string; gradient: string; iconBg: st
 };
 
 export const KategoriPage: React.FC<KategoriPageProps> = ({
+  currentOutlet,
   onSelectCategory,
   onAddToCart
 }) => {
   const [selectedCategoryDetail, setSelectedCategoryDetail] = useState<string | null>(null);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
+  const outletProducts = applyOutletPricingToProducts(PRODUCTS_DATA, currentOutlet);
   const activeCategoryData = CATEGORIES_DATA.find((c) => c.id === selectedCategoryDetail);
   const categoryProducts = selectedCategoryDetail
     ? selectedCategoryDetail === 'GRP_NEW_PRODUCT'
-      ? PRODUCTS_DATA.filter((p) => Boolean(p.is_promo) || p.category_id === 'GRP_NEW_PRODUCT')
-      : PRODUCTS_DATA.filter((p) => p.category_id === selectedCategoryDetail)
+      ? outletProducts.filter((p) => Boolean(p.is_promo) || p.category_id === 'GRP_NEW_PRODUCT')
+      : outletProducts.filter((p) => p.category_id === selectedCategoryDetail)
     : [];
 
   return (

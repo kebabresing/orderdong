@@ -5,6 +5,7 @@ import { GlassTabs } from '@/components/liquid-glass/glass-tabs';
 import { Outlet, Product, CartItem } from '../types';
 import { useProducts } from '../hooks/useProducts';
 import { formatRupiah } from '../utils/formatters';
+import { applyOutletPricingToProducts, isRestAreaOutlet } from '../utils/outletPricing';
 
 const ProductModal = lazy(() =>
   import('../components/modals/ProductModal').then((m) => ({ default: m.ProductModal }))
@@ -116,6 +117,11 @@ export const HomePage: React.FC<HomePageProps> = ({
   onOpenWifi
 }) => {
   const { products, categories, isSyncing, syncError, refreshProducts } = useProducts();
+  const isRestArea = useMemo(() => isRestAreaOutlet(currentOutlet), [currentOutlet]);
+  const outletProducts = useMemo(
+    () => applyOutletPricingToProducts(products, currentOutlet),
+    [products, currentOutlet]
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -133,7 +139,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   // Filter products by search or selected category (deduplicate by name when searching)
   const filteredProducts = useMemo(() => {
-    let list = products;
+    let list = outletProducts;
     if (activeCategory === 'GRP_NEW_PRODUCT') {
       list = list.filter((p) => Boolean(p.is_promo) || p.category_id === 'GRP_NEW_PRODUCT');
     } else if (activeCategory !== 'all') {
@@ -155,7 +161,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       });
     }
     return list;
-  }, [products, activeCategory, searchQuery]);
+  }, [outletProducts, activeCategory, searchQuery]);
 
   // Group products by category for default scrollable view
   const groupedProducts = useMemo(() => {
@@ -167,11 +173,11 @@ export const HomePage: React.FC<HomePageProps> = ({
         ...cat,
         items:
           cat.id === 'GRP_NEW_PRODUCT'
-            ? products.filter((p) => Boolean(p.is_promo) || p.category_id === 'GRP_NEW_PRODUCT')
-            : products.filter((p) => p.category_id === cat.id)
+            ? outletProducts.filter((p) => Boolean(p.is_promo) || p.category_id === 'GRP_NEW_PRODUCT')
+            : outletProducts.filter((p) => p.category_id === cat.id)
       }))
       .filter((g) => g.items.length > 0);
-  }, [products, categories, activeCategory, searchQuery]);
+  }, [outletProducts, categories, activeCategory, searchQuery]);
 
   const categoryTabOptions = useMemo(
     () => [
@@ -315,6 +321,15 @@ export const HomePage: React.FC<HomePageProps> = ({
           </button>
         </div>
       </header>
+
+      {/* Subtle Rest Area Pricing Notice */}
+      {isRestArea && (
+        <div className="mx-3.5 mt-2 rounded-2xl bg-[#eff5fd] border border-[#bcd3f0] px-3.5 py-2 flex items-center justify-between gap-2 text-[11px] text-[#1659b7]">
+          <span className="font-bold leading-snug">
+            Outlet Rest Area aktif · Harga menyesuaikan tarif Rest Area (+Rp3.000) &amp; tersedia menu spesial Cheesecake!
+          </span>
+        </div>
+      )}
 
       {/* Subtle Sync Fallback Notice if Google Sheets fails */}
       {syncError && !dismissSyncError && (

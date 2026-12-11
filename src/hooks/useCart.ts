@@ -1,5 +1,7 @@
-import { useState, useEffect } from 'react';
-import { CartItem } from '../types';
+import { useState, useEffect, useCallback } from 'react';
+import { CartItem, Outlet } from '../types';
+import { PRODUCTS_DATA } from '../data/products';
+import { isRestAreaOutlet, REST_AREA_SURCHARGE } from '../utils/outletPricing';
 
 const CART_STORAGE_KEY = 'jasdor_cart';
 export const MAX_CART_ITEM_QTY = 50;
@@ -221,6 +223,45 @@ export function useCart() {
     setItems([]);
   };
 
+  const syncCartForOutlet = useCallback((outlet: Outlet | null) => {
+    const isRestArea = isRestAreaOutlet(outlet);
+    setItems((prev) => {
+      if (prev.length === 0) return prev;
+      let changed = false;
+      const next: CartItem[] = [];
+      for (const item of prev) {
+        const catalogProduct = PRODUCTS_DATA.find((p) => p.id === item.productId);
+        if (!catalogProduct) {
+          next.push(item);
+          continue;
+        }
+        if (!isRestArea && catalogProduct.rest_area_only) {
+          changed = true;
+          continue;
+        }
+        const expectedBase = catalogProduct.price + (isRestArea ? REST_AREA_SURCHARGE : 0);
+        if (item.basePrice !== expectedBase) {
+          const optionsDelta = Object.values(item.selectedOptions || {}).reduce(
+            (s, o) => s + (Number(o?.price) || 0),
+            0
+          );
+          const addonsDelta = getItemAddonsUnitPrice(item);
+          const newUnitPrice = expectedBase + optionsDelta + addonsDelta;
+          changed = true;
+          next.push({
+            ...item,
+            basePrice: expectedBase,
+            unitPrice: newUnitPrice,
+            totalItemPrice: newUnitPrice * item.quantity
+          });
+        } else {
+          next.push(item);
+        }
+      }
+      return changed ? next : prev;
+    });
+  }, []);
+
   const totalItems = items.reduce((sum, i) => sum + i.quantity, 0);
   const subtotal = items.reduce((sum, i) => sum + i.totalItemPrice, 0);
   const addonsSubtotal = items.reduce(
@@ -252,6 +293,7 @@ export function useCart() {
     addToCart,
     removeFromCart,
     updateQuantity,
-    clearCart
+    clearCart,
+    syncCartForOutlet
   };
 }

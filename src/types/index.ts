@@ -67,6 +67,7 @@ export interface Product {
   category_id: string;
   category_name: string;
   is_promo?: boolean;
+  rest_area_only?: boolean;
   original_price?: number | null;
   modal_url?: string;
   options?: ProductOption[];
