@@ -208,21 +208,32 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
     setShowConfirmModal(true);
   };
 
-  const handleSlideConfirmWhatsApp = async () => {
+  const handleSlideConfirmWhatsApp = () => {
     if (!validateBeforeCheckout()) {
       setShowConfirmModal(false);
       throw new Error('Validasi checkout gagal');
     }
     const waUrl = generateWhatsAppOrderUrl();
-    await new Promise((resolve) => setTimeout(resolve, 420));
-    const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
-    if (!popup) {
-      window.location.href = waUrl;
-    }
-    toast.success('Pesanan diarahkan ke WhatsApp', {
+    const isMobile =
+      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    toast.success('Membuka WhatsApp...', {
       description: `${currentOutlet?.name || 'Outlet'} · ${formatRupiah(grandTotal)}`
     });
-    setTimeout(() => setShowConfirmModal(false), 950);
+
+    if (isMobile) {
+      // Navigasi langsung ke Universal Link wa.me agar tidak pernah kena blokir pop-up di HP (iOS Safari / Chrome)
+      window.location.assign(waUrl);
+      return;
+    }
+
+    // Desktop: buka tab baru secara sinkron di dalam user gesture, fallback ke navigasi langsung
+    const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
+    if (!popup) {
+      window.location.assign(waUrl);
+    }
+    setTimeout(() => setShowConfirmModal(false), 900);
   };
 
   const handleConfirmClearCart = () => {
