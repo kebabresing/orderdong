@@ -1,6 +1,21 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Mulish", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #1659b7;
+  --color-brand-hover: #124a9a;
+  --color-brand-soft: #eff5fd;
+  --color-brand-border: #bcd3f0;
+  --color-brand-ring: #cfe3ff;
+  --color-caramel: #c39155;
+  --color-caramel-soft: #fdf8f2;
+  --color-crimson: #bf1926;
+  --color-ink: #1f1f1f;
+  --color-ink-soft: #555555;
+  --color-ink-mute: #867e80;
+  --color-ink-light: #9b9b9b;
+  --color-surface: #f6f6f6;
+}
 
 :root {
   --radius: 0.625rem;

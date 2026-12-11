@@ -1,4 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Plus } from 'lucide-react';
+import { GlassActionButton } from '@/components/liquid-glass/glass-action-button';
 import { Product, ProductChoice, ProductAddonChoice, CartItem } from '../../types';
 import { formatRupiah } from '../../utils/formatters';
 
@@ -24,9 +26,20 @@ export const ProductModal: React.FC<ProductModalProps> = ({
   >([]);
   const [openAddonGroups, setOpenAddonGroups] = useState<Record<string, boolean>>({});
   const [notes, setNotes] = useState('');
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (product) {
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
       setQuantity(1);
       setNotes('');
       setSelectedAddons([]);
@@ -108,8 +121,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
     });
   };
 
-  const handleSubmit = () => {
-    const cartItemId = `${product.id}-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`;
+  const handleAddToCartAction = async () => {
+    const cartItemId = `${product.id}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     const cartItem: CartItem = {
       cartItemId,
       productId: product.id,
@@ -123,8 +136,11 @@ export const ProductModal: React.FC<ProductModalProps> = ({
       notes: notes.trim(),
       totalItemPrice: totalPrice
     };
+    await new Promise((resolve) => setTimeout(resolve, 420));
     onAddToCart(cartItem);
-    onClose();
+    closeTimerRef.current = setTimeout(() => {
+      onClose();
+    }, 680);
   };
 
   return (
@@ -357,36 +373,41 @@ export const ProductModal: React.FC<ProductModalProps> = ({
           </div>
         </div>
 
-        {/* Sticky Bottom Action Bar: Stepper + Royal Blue "+ Keranjang" CTA */}
-        <div className="px-4 py-3 border-t border-[#ececec] bg-white flex items-center gap-3 shrink-0 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
-          <div className="flex items-center border border-[#e5e5e5] rounded-[8px] h-[48px] bg-white shrink-0">
+        {/* Sticky Bottom Action Bar: 48px Row — Stepper + Liquid Glass "+ Keranjang" Action Button */}
+        <div className="px-4 py-3.5 border-t border-[#ececec] bg-white flex items-center justify-between gap-3 shrink-0 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+          <div className="flex items-center border border-[#e5e5e5] rounded-full h-12 bg-white shrink-0">
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               disabled={quantity <= 1}
-              className="w-10 h-full text-[#1f1f1f] disabled:text-[#c7c7c7] font-extrabold text-base flex items-center justify-center hover:bg-[#f6f6f6] rounded-l-[8px] transition cursor-pointer"
+              className="w-9 h-full text-[#1f1f1f] disabled:text-[#c7c7c7] font-extrabold text-base flex items-center justify-center hover:bg-[#f6f6f6] rounded-l-full transition cursor-pointer"
             >
               −
             </button>
-            <span className="w-8 text-center font-extrabold text-[14px] text-[#1f1f1f]">
+            <span className="w-7 text-center font-extrabold text-[14px] text-[#1f1f1f]">
               {quantity}
             </span>
             <button
               type="button"
               onClick={() => setQuantity((q) => q + 1)}
-              className="w-10 h-full text-[#1f1f1f] font-extrabold text-base flex items-center justify-center hover:bg-[#f6f6f6] rounded-r-[8px] transition cursor-pointer"
+              className="w-9 h-full text-[#1f1f1f] font-extrabold text-base flex items-center justify-center hover:bg-[#f6f6f6] rounded-r-full transition cursor-pointer"
             >
               +
             </button>
           </div>
 
-          <button
-            type="button"
-            onClick={handleSubmit}
-            className="flex-1 h-[48px] rounded-[8px] bg-[#1659b7] hover:bg-[#124a9a] text-white font-extrabold text-[14.5px] shadow-[0_3px_12px_rgba(22,89,183,0.22)] active:scale-[0.98] transition cursor-pointer"
+          <GlassActionButton
+            resetKey={`${product.id}-${isOpen}`}
+            size="lg"
+            material="tinted"
+            className="bg-[#1659b7] text-white"
+            icon={<Plus />}
+            pendingLabel="Menambahkan"
+            successLabel="Ditambahkan"
+            onAction={handleAddToCartAction}
           >
-            + Keranjang {formatRupiah(discountedTotalPrice)}
-          </button>
+            {`Keranjang · ${formatRupiah(discountedTotalPrice)}`}
+          </GlassActionButton>
         </div>
       </div>
     </div>

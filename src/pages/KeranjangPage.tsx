@@ -1,9 +1,11 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { GlassActionButton } from '@/components/liquid-glass/glass-action-button';
 import { Outlet, CartItem } from '../types';
 import { formatRupiah } from '../utils/formatters';
 import { APP_CONFIG } from '../data/config';
 
 const MIN_LEAD_MS = 15 * 60 * 1000; // Minimal 15 menit dari waktu sekarang
+const ORDERDONG_BLUE_SWEEP = ['#0d3d85', '#1659b7', '#3b82f6', '#dbeafe'] as const;
 
 interface TimeSlotOption {
   value: string;
@@ -193,18 +195,23 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
     setShowConfirmModal(true);
   };
 
-  const handleConfirmSendWhatsApp = () => {
+  const handleConfirmSendWhatsApp = async () => {
     if (!validateBeforeCheckout()) {
       setShowConfirmModal(false);
-      return;
+      throw new Error('Validasi checkout gagal');
     }
-    setShowConfirmModal(false);
+    await new Promise((resolve) => setTimeout(resolve, 350));
+  };
+
+  const launchWhatsAppAfterSweep = () => {
     const waUrl = generateWhatsAppOrderUrl();
-    const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
-    // Fallback for iOS Safari / Instagram / TikTok in-app browsers that block window.open
-    if (!popup) {
-      window.location.href = waUrl;
-    }
+    setTimeout(() => {
+      const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (!popup) {
+        window.location.href = waUrl;
+      }
+      setShowConfirmModal(false);
+    }, 450);
   };
 
   return (
@@ -804,22 +811,32 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                   </p>
                 </div>
 
-                {/* Modal Footer Actions */}
-                <div className="px-5 py-3.5 border-t border-[#ececec] bg-white grid grid-cols-2 gap-2.5">
+                {/* Modal Footer Actions (48px Row: Cancel + Liquid Glass WA Action Button) */}
+                <div className="px-5 py-3.5 border-t border-[#ececec] bg-white flex items-center justify-between gap-3">
                   <button
                     type="button"
                     onClick={() => setShowConfirmModal(false)}
-                    className="h-11 rounded-xl border border-[#dcdcdc] bg-white hover:bg-[#f6f6f6] text-[#1f1f1f] text-[13px] font-extrabold transition cursor-pointer focus:outline-none"
+                    className="h-12 px-5 rounded-full border border-[#dcdcdc] bg-white hover:bg-[#f6f6f6] text-[#1f1f1f] text-[13.5px] font-extrabold transition cursor-pointer focus:outline-none shrink-0"
                   >
                     Cek Lagi
                   </button>
-                  <button
-                    type="button"
-                    onClick={handleConfirmSendWhatsApp}
-                    className="h-11 rounded-xl bg-[#1659b7] hover:bg-[#124a9a] text-white text-[13px] font-extrabold shadow-[0_3px_12px_rgba(22,89,183,0.25)] active:scale-[0.98] transition cursor-pointer focus:outline-none"
+                  <GlassActionButton
+                    size="lg"
+                    material="tinted"
+                    className="bg-[#1659b7] text-white"
+                    pendingLabel="Mengirim"
+                    successLabel="Terkirim"
+                    errorLabel="Coba Lagi"
+                    resetAfter={3200}
+                    onAction={handleConfirmSendWhatsApp}
+                    sweep={{
+                      from: 'center',
+                      colors: ORDERDONG_BLUE_SWEEP,
+                      change: launchWhatsAppAfterSweep
+                    }}
                   >
                     Lanjut ke WA
-                  </button>
+                  </GlassActionButton>
                 </div>
               </div>
             </div>

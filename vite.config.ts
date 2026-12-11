@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import https from 'https';
 import fs from 'fs';
 import path from 'path';
@@ -139,7 +140,12 @@ function outletsApiPlugin() {
 }
 
 export default defineConfig({
-  plugins: [react(), outletsApiPlugin()],
+  plugins: [react(), tailwindcss(), outletsApiPlugin()],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src')
+    }
+  },
   server: {
     port: 5173,
     host: true
