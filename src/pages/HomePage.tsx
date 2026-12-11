@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useRef, lazy, Suspense, memo } from 'react';
+import React, { useState, useMemo, useEffect, useLayoutEffect, useRef, lazy, Suspense, memo } from 'react';
 import { ArrowRight, ChevronDown, FileText, Menu, RefreshCw, Search, Wifi } from 'lucide-react';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { Outlet, Product, CartItem } from '../types';
@@ -179,12 +179,16 @@ export const HomePage: React.FC<HomePageProps> = ({
   }, [outletProducts, categories, activeCategory, searchQuery]);
 
   const tabsRef = useRef<HTMLDivElement>(null);
+  const [thumb, setThumb] = useState<{ left: number; width: number } | null>(null);
 
-  // Keep the active tab visible inside the horizontally scrollable bar
-  useEffect(() => {
-    const el = tabsRef.current?.querySelector<HTMLElement>('[data-active="true"]');
-    el?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-  }, [activeCategory]);
+  // Slide the glass thumb under the active tab (iOS-style spring), and keep it in view
+  useLayoutEffect(() => {
+    const track = tabsRef.current;
+    const el = track?.querySelector<HTMLElement>('[data-active="true"]');
+    if (!track || !el) return;
+    setThumb({ left: el.offsetLeft, width: el.offsetWidth });
+    el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }, [activeCategory, categories]);
 
   const categoryTabOptions = useMemo(
     () => [
@@ -280,8 +284,15 @@ export const HomePage: React.FC<HomePageProps> = ({
             ref={tabsRef}
             role="tablist"
             aria-label="Kategori Menu"
-            className="glass-tab-track h-10 overflow-x-auto no-scrollbar flex items-center gap-0.5 p-[3px]"
+            className="glass-tab-track relative h-10 overflow-x-auto no-scrollbar flex items-center gap-0.5 p-[3px]"
           >
+            {thumb && (
+              <span
+                aria-hidden
+                className="glass-tab-thumb"
+                style={{ width: thumb.width, transform: `translateX(${thumb.left}px)` }}
+              />
+            )}
             {categoryTabOptions.map((tab) => {
               const isActive = tab.value === activeCategory;
               return (
