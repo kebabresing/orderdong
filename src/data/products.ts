@@ -9,7 +9,7 @@ export const CATEGORIES_DATA = [
   {
     "id": "Menu0002",
     "name": "Coffee",
-    "count": 27
+    "count": 24
   },
   {
     "id": "Menu0003",
@@ -1310,338 +1310,16 @@ export const PRODUCTS_DATA: Product[] = [
     "original_price": null
   },
   {
-    "id": "coffee-creamy-cheesecake-latte",
-    "slug_id": "coffee-creamy-cheesecake-latte",
-    "name": "Creamy Cheesecake Latte",
-    "description": "Kopi susu creamy dengan paduan rasa cheesecake lembut dan kaya rasa",
-    "image": "/products/creamy-cheesecake-latte.png",
-    "price_display": "Rp22.000",
-    "price": 22000,
+    "id": "coffee-og-aren-speculoos-latte",
+    "slug_id": "coffee-og-aren-speculoos-latte",
+    "name": "OG Aren Speculoos Latte",
+    "description": "Kopi susu gula aren khas Kopi Kenangan dengan topping remahan biskuit speculoos renyah",
+    "image": "https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/7c81b141-162c-4d41-8285-674283926e56?",
+    "price_display": "Rp21.000",
+    "price": 21000,
     "category_id": "Menu0002",
     "category_name": "Coffee",
-    "modal_url": "",
-    "options": [
-      {
-        "key": "temperature",
-        "label": "TEMPERATURE",
-        "choices": [
-          {
-            "value": "ice",
-            "label": "Ice",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "size",
-        "label": "SIZE",
-        "choices": [
-          {
-            "value": "regular",
-            "label": "Regular",
-            "price": 0
-          },
-          {
-            "value": "large",
-            "label": "Large",
-            "price": 8000
-          }
-        ]
-      },
-      {
-        "key": "milk_option",
-        "label": "PILIHAN SUSU",
-        "choices": [
-          {
-            "value": "milk",
-            "label": "Milk",
-            "price": 0
-          },
-          {
-            "value": "oatside",
-            "label": "Oatside",
-            "price": 3000
-          }
-        ]
-      },
-      {
-        "key": "beans",
-        "label": "PILIHAN BIJI KOPI",
-        "choices": [
-          {
-            "value": "kenangan_blend",
-            "label": "Kenangan Blend",
-            "price": 0
-          },
-          {
-            "value": "juwara_beans",
-            "label": "Juwara Beans",
-            "price": 3000
-          }
-        ]
-      },
-      {
-        "key": "sugar_level",
-        "label": "SUGAR LEVEL",
-        "choices": [
-          {
-            "value": "normal",
-            "label": "Normal Sugar",
-            "price": 0
-          },
-          {
-            "value": "less",
-            "label": "Less Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "ice_level",
-        "label": "ICE LEVEL",
-        "choices": [
-          {
-            "value": "normal",
-            "label": "Normal Ice",
-            "price": 0
-          },
-          {
-            "value": "less",
-            "label": "Less Ice",
-            "price": 0
-          },
-          {
-            "value": "no",
-            "label": "No Ice",
-            "price": 0
-          }
-        ]
-      }
-    ],
-    "addons": [
-      {
-        "key": "2904",
-        "code": "2904",
-        "label": "Syrup",
-        "name": "Syrup",
-        "group": "Syrup",
-        "type": "multi",
-        "only_one": false,
-        "mandatory": false,
-        "required": false,
-        "single": false,
-        "choices": [
-          {
-            "value": "4079",
-            "name": "Vanilla Syrup",
-            "label": "Vanilla Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741000",
-            "icon": "https://cdn.kopikenangan.com/public/9cd1e244-71b6-cda9-7b55-ad29237aaef3",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4080",
-            "name": "Hazelnut Syrup",
-            "label": "Hazelnut Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741001",
-            "icon": "https://cdn.kopikenangan.com/public/e1e67078-e333-f6a1-5c16-f04e52594d7f",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4081",
-            "name": "Caramel Syrup",
-            "label": "Caramel Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741002",
-            "icon": "https://cdn.kopikenangan.com/public/e1901c8d-edd6-ba82-10ef-a7f35a3f5d54",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4082",
-            "name": "Salted Caramel Sauce",
-            "label": "Salted Caramel Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741003",
-            "icon": "https://cdn.kopikenangan.com/public/7d0e8125-a3b1-b6c3-988c-5660a1513e53",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4083",
-            "name": "Choco Sauce",
-            "label": "Choco Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741004",
-            "icon": "https://cdn.kopikenangan.com/public/5387f50b-b088-9798-c686-90fbfc99865a",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4084",
-            "name": "Butterscotch Sauce",
-            "label": "Butterscotch Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741005",
-            "icon": "https://cdn.kopikenangan.com/public/ff8c3dc9-7fd5-0478-fdcc-69cdc9605766",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          }
-        ]
-      },
-      {
-        "key": "2905",
-        "code": "2905",
-        "label": "Topping",
-        "name": "Topping",
-        "group": "Topping",
-        "type": "multi",
-        "only_one": false,
-        "mandatory": false,
-        "required": false,
-        "single": false,
-        "choices": [
-          {
-            "value": "4099",
-            "name": "Espresso Shot Kenangan Blend",
-            "label": "Espresso Shot Kenangan Blend",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930000",
-            "icon": "https://cdn.kopikenangan.com/public/2dc93124-65e4-8981-dac3-f5eece9aa493",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4100",
-            "name": "Espresso Shot Juwara Beans",
-            "label": "Espresso Shot Juwara Beans",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930001",
-            "icon": "https://cdn.kopikenangan.com/public/cdccaaf5-d451-29a2-c2ea-e32278f1e94c",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4101",
-            "name": "Golden Boba",
-            "label": "Golden Boba",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930002",
-            "icon": "https://cdn.kopikenangan.com/public/e8e22b76-6836-8e77-3e19-1114521d1fff",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4102",
-            "name": "Grass Jelly",
-            "label": "Grass Jelly",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930003",
-            "icon": "https://cdn.kopikenangan.com/public/b9f6fe17-c85d-31f9-83b0-3055df1dd154",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4103",
-            "name": "Oreo",
-            "label": "Oreo",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930004",
-            "icon": "https://cdn.kopikenangan.com/public/0970165f-80dc-fa27-9e7a-5505b473e5f4",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4104",
-            "name": "Whipped Cream Chocolate",
-            "label": "Whipped Cream Chocolate",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930005",
-            "icon": "https://cdn.kopikenangan.com/public/47df3da7-bc88-6dbe-80af-6fff1e0667b0",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4105",
-            "name": "Whipped Cream Vanilla",
-            "label": "Whipped Cream Vanilla",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930006",
-            "icon": "https://cdn.kopikenangan.com/public/ecc6be1e-28bb-6149-d899-468176f6a044",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4106",
-            "name": "Caramel Crumble",
-            "label": "Caramel Crumble",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930007",
-            "icon": "https://cdn.kopikenangan.com/public/5b92ca12-3d21-c2fd-bbf5-b1f584f14da3",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4107",
-            "name": "Gula Aren",
-            "label": "Gula Aren",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930008",
-            "icon": "https://cdn.kopikenangan.com/public/f72288eb-ea81-fdf4-e268-e45cb0aa9110",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          }
-        ]
-      }
-    ],
-    "is_promo": false,
-    "original_price": null
-  },
-  {
-    "id": "29",
-    "slug_id": "4021465000",
-    "name": "Americano",
-    "description": "Kopi hitam dari espresso dan air mineral",
-    "image": "https://cdn.kopikenangan.com/public/36155ddd-784d-a7d9-4d02-13d596417078",
-    "price_display": "Rp17.000",
-    "price": 17000,
-    "category_id": "Menu0002",
-    "category_name": "Coffee",
-    "modal_url": "https://jasdorkopi.id/produk/4021465000/modal",
+    "modal_url": "https://jasdorkopi.id/produk/8954182000/modal",
     "options": [
       {
         "key": "temperature",
@@ -1655,317 +1333,6 @@ export const PRODUCTS_DATA: Product[] = [
           {
             "value": "hot",
             "label": "Hot",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "size",
-        "label": "SIZE",
-        "choices": [
-          {
-            "value": "regular",
-            "label": "Regular",
-            "price": 0
-          },
-          {
-            "value": "large",
-            "label": "Large",
-            "price": 3000
-          }
-        ]
-      },
-      {
-        "key": "beans",
-        "label": "PILIHAN BIJI KOPI",
-        "choices": [
-          {
-            "value": "kenangan_blend",
-            "label": "Kenangan Blend",
-            "price": 0
-          },
-          {
-            "value": "juwara_beans",
-            "label": "Juwara Beans",
-            "price": 3000
-          }
-        ]
-      },
-      {
-        "key": "sugar_level",
-        "label": "SUGAR LEVEL",
-        "choices": [
-          {
-            "value": "normal",
-            "label": "Normal Sugar",
-            "price": 0
-          },
-          {
-            "value": "less",
-            "label": "Less Sugar",
-            "price": 0
-          },
-          {
-            "value": "no",
-            "label": "No Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "ice_level",
-        "label": "ICE LEVEL",
-        "choices": [
-          {
-            "value": "normal",
-            "label": "Normal Ice",
-            "price": 0
-          },
-          {
-            "value": "less",
-            "label": "Less Ice",
-            "price": 0
-          },
-          {
-            "value": "no",
-            "label": "No Ice",
-            "price": 0
-          }
-        ]
-      }
-    ],
-    "addons": [
-      {
-        "key": "2904",
-        "code": "2904",
-        "label": "Syrup",
-        "name": "Syrup",
-        "group": "Syrup",
-        "type": "multi",
-        "only_one": false,
-        "mandatory": false,
-        "required": false,
-        "single": false,
-        "choices": [
-          {
-            "value": "4079",
-            "name": "Vanilla Syrup",
-            "label": "Vanilla Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741000",
-            "icon": "https://cdn.kopikenangan.com/public/9cd1e244-71b6-cda9-7b55-ad29237aaef3",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4080",
-            "name": "Hazelnut Syrup",
-            "label": "Hazelnut Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741001",
-            "icon": "https://cdn.kopikenangan.com/public/e1e67078-e333-f6a1-5c16-f04e52594d7f",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4081",
-            "name": "Caramel Syrup",
-            "label": "Caramel Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741002",
-            "icon": "https://cdn.kopikenangan.com/public/e1901c8d-edd6-ba82-10ef-a7f35a3f5d54",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4082",
-            "name": "Salted Caramel Sauce",
-            "label": "Salted Caramel Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741003",
-            "icon": "https://cdn.kopikenangan.com/public/7d0e8125-a3b1-b6c3-988c-5660a1513e53",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4083",
-            "name": "Choco Sauce",
-            "label": "Choco Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741004",
-            "icon": "https://cdn.kopikenangan.com/public/5387f50b-b088-9798-c686-90fbfc99865a",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4084",
-            "name": "Butterscotch Sauce",
-            "label": "Butterscotch Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741005",
-            "icon": "https://cdn.kopikenangan.com/public/ff8c3dc9-7fd5-0478-fdcc-69cdc9605766",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          }
-        ]
-      },
-      {
-        "key": "2905",
-        "code": "2905",
-        "label": "Topping",
-        "name": "Topping",
-        "group": "Topping",
-        "type": "multi",
-        "only_one": false,
-        "mandatory": false,
-        "required": false,
-        "single": false,
-        "choices": [
-          {
-            "value": "4099",
-            "name": "Espresso Shot Kenangan Blend",
-            "label": "Espresso Shot Kenangan Blend",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930000",
-            "icon": "https://cdn.kopikenangan.com/public/2dc93124-65e4-8981-dac3-f5eece9aa493",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4100",
-            "name": "Espresso Shot Juwara Beans",
-            "label": "Espresso Shot Juwara Beans",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930001",
-            "icon": "https://cdn.kopikenangan.com/public/cdccaaf5-d451-29a2-c2ea-e32278f1e94c",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4101",
-            "name": "Golden Boba",
-            "label": "Golden Boba",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930002",
-            "icon": "https://cdn.kopikenangan.com/public/e8e22b76-6836-8e77-3e19-1114521d1fff",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4102",
-            "name": "Grass Jelly",
-            "label": "Grass Jelly",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930003",
-            "icon": "https://cdn.kopikenangan.com/public/b9f6fe17-c85d-31f9-83b0-3055df1dd154",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4103",
-            "name": "Oreo",
-            "label": "Oreo",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930004",
-            "icon": "https://cdn.kopikenangan.com/public/0970165f-80dc-fa27-9e7a-5505b473e5f4",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4104",
-            "name": "Whipped Cream Chocolate",
-            "label": "Whipped Cream Chocolate",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930005",
-            "icon": "https://cdn.kopikenangan.com/public/47df3da7-bc88-6dbe-80af-6fff1e0667b0",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4105",
-            "name": "Whipped Cream Vanilla",
-            "label": "Whipped Cream Vanilla",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930006",
-            "icon": "https://cdn.kopikenangan.com/public/ecc6be1e-28bb-6149-d899-468176f6a044",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4106",
-            "name": "Caramel Crumble",
-            "label": "Caramel Crumble",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930007",
-            "icon": "https://cdn.kopikenangan.com/public/5b92ca12-3d21-c2fd-bbf5-b1f584f14da3",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4107",
-            "name": "Gula Aren",
-            "label": "Gula Aren",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930008",
-            "icon": "https://cdn.kopikenangan.com/public/f72288eb-ea81-fdf4-e268-e45cb0aa9110",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          }
-        ]
-      }
-    ],
-    "is_promo": false,
-    "original_price": null
-  },
-  {
-    "id": "24",
-    "slug_id": "2895061000",
-    "name": "Avocado Coffee",
-    "description": "Perpaduan alpukat, espresso dan susu",
-    "image": "https://cdn.kopikenangan.com/public/24081765-c705-34a8-eccb-ebccf7f7ae5a",
-    "price_display": "Rp29.000",
-    "price": 29000,
-    "category_id": "Menu0002",
-    "category_name": "Coffee",
-    "modal_url": "https://jasdorkopi.id/produk/2895061000/modal",
-    "options": [
-      {
-        "key": "temperature",
-        "label": "TEMPERATURE",
-        "choices": [
-          {
-            "value": "ice",
-            "label": "Ice",
             "price": 0
           }
         ]
@@ -2031,11 +1398,6 @@ export const PRODUCTS_DATA: Product[] = [
             "value": "less",
             "label": "Less Sugar",
             "price": 0
-          },
-          {
-            "value": "no",
-            "label": "No Sugar",
-            "price": 0
           }
         ]
       },
@@ -2275,16 +1637,16 @@ export const PRODUCTS_DATA: Product[] = [
     "original_price": null
   },
   {
-    "id": "27",
-    "slug_id": "6100292000",
-    "name": "Butterscotch Aren Latte",
-    "description": "Perpaduan Susu, Espresso, Sea Salt, Gula Aren Asli dan Sirup Butterscotch",
-    "image": "https://cdn.kopikenangan.com/public/a1cb7272-f6e2-bb69-950d-59bc87515fd2",
-    "price_display": "Rp21.000",
-    "price": 21000,
+    "id": "9",
+    "slug_id": "8954182000",
+    "name": "Dua Shot OG Aren",
+    "description": "Perpaduan dua shot espresso, susu, gula aren asli Indonesia dan topping speculoos cookie crumble",
+    "image": "https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/7c81b141-162c-4d41-8285-674283926e56?",
+    "price_display": "Rp25.000",
+    "price": 25000,
     "category_id": "Menu0002",
     "category_name": "Coffee",
-    "modal_url": "https://jasdorkopi.id/produk/6100292000/modal",
+    "modal_url": "https://jasdorkopi.id/produk/8954182000/modal",
     "options": [
       {
         "key": "temperature",
@@ -2314,7 +1676,7 @@ export const PRODUCTS_DATA: Product[] = [
           {
             "value": "large",
             "label": "Large",
-            "price": 8000
+            "price": 10000
           }
         ]
       },
@@ -2602,16 +1964,16 @@ export const PRODUCTS_DATA: Product[] = [
     "original_price": null
   },
   {
-    "id": "28",
-    "slug_id": "6960127000",
-    "name": "Butterscotch Sea Salt Latte",
-    "description": "Perpaduan susu, espresso, sea salt dan sirup butterscotch dengan topping sea salt macchiato cream",
-    "image": "https://cdn.kopikenangan.com/public/e72f731f-d24e-7fed-372b-86eb398a0d22",
-    "price_display": "Rp26.000",
-    "price": 26000,
+    "id": "13",
+    "slug_id": "1913244000",
+    "name": "Pistachio Aren Latte",
+    "description": "Perpaduan espresso, saus pistachio, gula aren asli Indonesia dan susu",
+    "image": "https://cdn.kopikenangan.com/public/392219eb-08e1-daf9-69d6-a12a8242e5be",
+    "price_display": "Rp20.000",
+    "price": 20000,
     "category_id": "Menu0002",
     "category_name": "Coffee",
-    "modal_url": "https://jasdorkopi.id/produk/6960127000/modal",
+    "modal_url": "https://jasdorkopi.id/produk/1913244000/modal",
     "options": [
       {
         "key": "temperature",
@@ -3229,16 +2591,16 @@ export const PRODUCTS_DATA: Product[] = [
     "original_price": null
   },
   {
-    "id": "30",
-    "slug_id": "8188474000",
-    "name": "Cappuccino",
-    "description": "Espresso, susu steamed, buih susu",
-    "image": "https://cdn.kopikenangan.com/public/8a0d42d0-4801-ca84-48e9-7b434b22aee4",
-    "price_display": "Rp23.000",
-    "price": 23000,
+    "id": "15",
+    "slug_id": "7833007000",
+    "name": "Kopi Kenangan Mantan",
+    "description": "Kopi susu dengan gula aren asli Indonesia",
+    "image": "https://cdn.kopikenangan.com/public/da484154-47b1-a756-54a4-8b3490fb0eae",
+    "price_display": "Rp19.000",
+    "price": 19000,
     "category_id": "Menu0002",
     "category_name": "Coffee",
-    "modal_url": "https://jasdorkopi.id/produk/8188474000/modal",
+    "modal_url": "https://jasdorkopi.id/produk/7833007000/modal",
     "options": [
       {
         "key": "temperature",
@@ -3268,7 +2630,7 @@ export const PRODUCTS_DATA: Product[] = [
           {
             "value": "large",
             "label": "Large",
-            "price": 8000
+            "price": 7000
           }
         ]
       },
@@ -3893,649 +3255,6 @@ export const PRODUCTS_DATA: Product[] = [
     "original_price": null
   },
   {
-    "id": "18",
-    "slug_id": "7958284000",
-    "name": "Caramel Macchiato",
-    "description": "Espresso, susu, saus salted caramel dan macchiato cream",
-    "image": "https://cdn.kopikenangan.com/public/821509a2-815f-3349-896c-9d15f787ab37",
-    "price_display": "Rp29.000",
-    "price": 29000,
-    "category_id": "Menu0002",
-    "category_name": "Coffee",
-    "modal_url": "https://jasdorkopi.id/produk/7958284000/modal",
-    "options": [
-      {
-        "key": "temperature",
-        "label": "TEMPERATURE",
-        "choices": [
-          {
-            "value": "ice",
-            "label": "Ice",
-            "price": 0
-          },
-          {
-            "value": "hot",
-            "label": "Hot",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "size",
-        "label": "SIZE",
-        "choices": [
-          {
-            "value": "regular",
-            "label": "Regular",
-            "price": 0
-          },
-          {
-            "value": "large",
-            "label": "Large",
-            "price": 10000
-          }
-        ]
-      },
-      {
-        "key": "milk_option",
-        "label": "PILIHAN SUSU",
-        "choices": [
-          {
-            "value": "milk",
-            "label": "Milk",
-            "price": 0
-          },
-          {
-            "value": "oatside",
-            "label": "Oatside",
-            "price": 3000
-          }
-        ]
-      },
-      {
-        "key": "beans",
-        "label": "PILIHAN BIJI KOPI",
-        "choices": [
-          {
-            "value": "kenangan_blend",
-            "label": "Kenangan Blend",
-            "price": 0
-          },
-          {
-            "value": "juwara_beans",
-            "label": "Juwara Beans",
-            "price": 3000
-          }
-        ]
-      },
-      {
-        "key": "sugar_level",
-        "label": "SUGAR LEVEL",
-        "choices": [
-          {
-            "value": "normal",
-            "label": "Normal Sugar",
-            "price": 0
-          },
-          {
-            "value": "less",
-            "label": "Less Sugar",
-            "price": 0
-          },
-          {
-            "value": "no",
-            "label": "No Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "ice_level",
-        "label": "ICE LEVEL",
-        "choices": [
-          {
-            "value": "normal",
-            "label": "Normal Ice",
-            "price": 0
-          },
-          {
-            "value": "less",
-            "label": "Less Ice",
-            "price": 0
-          },
-          {
-            "value": "no",
-            "label": "No Ice",
-            "price": 0
-          }
-        ]
-      }
-    ],
-    "addons": [
-      {
-        "key": "2904",
-        "code": "2904",
-        "label": "Syrup",
-        "name": "Syrup",
-        "group": "Syrup",
-        "type": "multi",
-        "only_one": false,
-        "mandatory": false,
-        "required": false,
-        "single": false,
-        "choices": [
-          {
-            "value": "4079",
-            "name": "Vanilla Syrup",
-            "label": "Vanilla Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741000",
-            "icon": "https://cdn.kopikenangan.com/public/9cd1e244-71b6-cda9-7b55-ad29237aaef3",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4080",
-            "name": "Hazelnut Syrup",
-            "label": "Hazelnut Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741001",
-            "icon": "https://cdn.kopikenangan.com/public/e1e67078-e333-f6a1-5c16-f04e52594d7f",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4081",
-            "name": "Caramel Syrup",
-            "label": "Caramel Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741002",
-            "icon": "https://cdn.kopikenangan.com/public/e1901c8d-edd6-ba82-10ef-a7f35a3f5d54",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4082",
-            "name": "Salted Caramel Sauce",
-            "label": "Salted Caramel Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741003",
-            "icon": "https://cdn.kopikenangan.com/public/7d0e8125-a3b1-b6c3-988c-5660a1513e53",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4083",
-            "name": "Choco Sauce",
-            "label": "Choco Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741004",
-            "icon": "https://cdn.kopikenangan.com/public/5387f50b-b088-9798-c686-90fbfc99865a",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4084",
-            "name": "Butterscotch Sauce",
-            "label": "Butterscotch Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741005",
-            "icon": "https://cdn.kopikenangan.com/public/ff8c3dc9-7fd5-0478-fdcc-69cdc9605766",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          }
-        ]
-      },
-      {
-        "key": "2905",
-        "code": "2905",
-        "label": "Topping",
-        "name": "Topping",
-        "group": "Topping",
-        "type": "multi",
-        "only_one": false,
-        "mandatory": false,
-        "required": false,
-        "single": false,
-        "choices": [
-          {
-            "value": "4099",
-            "name": "Espresso Shot Kenangan Blend",
-            "label": "Espresso Shot Kenangan Blend",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930000",
-            "icon": "https://cdn.kopikenangan.com/public/2dc93124-65e4-8981-dac3-f5eece9aa493",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4100",
-            "name": "Espresso Shot Juwara Beans",
-            "label": "Espresso Shot Juwara Beans",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930001",
-            "icon": "https://cdn.kopikenangan.com/public/cdccaaf5-d451-29a2-c2ea-e32278f1e94c",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4101",
-            "name": "Golden Boba",
-            "label": "Golden Boba",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930002",
-            "icon": "https://cdn.kopikenangan.com/public/e8e22b76-6836-8e77-3e19-1114521d1fff",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4102",
-            "name": "Grass Jelly",
-            "label": "Grass Jelly",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930003",
-            "icon": "https://cdn.kopikenangan.com/public/b9f6fe17-c85d-31f9-83b0-3055df1dd154",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4103",
-            "name": "Oreo",
-            "label": "Oreo",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930004",
-            "icon": "https://cdn.kopikenangan.com/public/0970165f-80dc-fa27-9e7a-5505b473e5f4",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4104",
-            "name": "Whipped Cream Chocolate",
-            "label": "Whipped Cream Chocolate",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930005",
-            "icon": "https://cdn.kopikenangan.com/public/47df3da7-bc88-6dbe-80af-6fff1e0667b0",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4105",
-            "name": "Whipped Cream Vanilla",
-            "label": "Whipped Cream Vanilla",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930006",
-            "icon": "https://cdn.kopikenangan.com/public/ecc6be1e-28bb-6149-d899-468176f6a044",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4106",
-            "name": "Caramel Crumble",
-            "label": "Caramel Crumble",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930007",
-            "icon": "https://cdn.kopikenangan.com/public/5b92ca12-3d21-c2fd-bbf5-b1f584f14da3",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4107",
-            "name": "Gula Aren",
-            "label": "Gula Aren",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930008",
-            "icon": "https://cdn.kopikenangan.com/public/f72288eb-ea81-fdf4-e268-e45cb0aa9110",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          }
-        ]
-      }
-    ],
-    "is_promo": false,
-    "original_price": null
-  },
-  {
-    "id": "26",
-    "slug_id": "9840203000",
-    "name": "Creamy Aren Latte",
-    "description": "Perpaduan espresso, susu creamy dan gula aren asli Indonesia",
-    "image": "https://cdn.kopikenangan.com/public/34ac251c-14e6-44b7-d2b9-b4c63f6e2136",
-    "price_display": "Rp23.000",
-    "price": 23000,
-    "category_id": "Menu0002",
-    "category_name": "Coffee",
-    "modal_url": "https://jasdorkopi.id/produk/9840203000/modal",
-    "options": [
-      {
-        "key": "temperature",
-        "label": "TEMPERATURE",
-        "choices": [
-          {
-            "value": "ice",
-            "label": "Ice",
-            "price": 0
-          },
-          {
-            "value": "hot",
-            "label": "Hot",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "size",
-        "label": "SIZE",
-        "choices": [
-          {
-            "value": "regular",
-            "label": "Regular",
-            "price": 0
-          },
-          {
-            "value": "large",
-            "label": "Large",
-            "price": 9000
-          }
-        ]
-      },
-      {
-        "key": "beans",
-        "label": "PILIHAN BIJI KOPI",
-        "choices": [
-          {
-            "value": "kenangan_blend",
-            "label": "Kenangan Blend",
-            "price": 0
-          },
-          {
-            "value": "juwara_beans",
-            "label": "Juwara Beans",
-            "price": 3000
-          }
-        ]
-      },
-      {
-        "key": "sugar_level",
-        "label": "SUGAR LEVEL",
-        "choices": [
-          {
-            "value": "normal",
-            "label": "Normal Sugar",
-            "price": 0
-          },
-          {
-            "value": "less",
-            "label": "Less Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "ice_level",
-        "label": "ICE LEVEL",
-        "choices": [
-          {
-            "value": "normal",
-            "label": "Normal Ice",
-            "price": 0
-          },
-          {
-            "value": "less",
-            "label": "Less Ice",
-            "price": 0
-          },
-          {
-            "value": "no",
-            "label": "No Ice",
-            "price": 0
-          }
-        ]
-      }
-    ],
-    "addons": [
-      {
-        "key": "2904",
-        "code": "2904",
-        "label": "Syrup",
-        "name": "Syrup",
-        "group": "Syrup",
-        "type": "multi",
-        "only_one": false,
-        "mandatory": false,
-        "required": false,
-        "single": false,
-        "choices": [
-          {
-            "value": "4079",
-            "name": "Vanilla Syrup",
-            "label": "Vanilla Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741000",
-            "icon": "https://cdn.kopikenangan.com/public/9cd1e244-71b6-cda9-7b55-ad29237aaef3",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4080",
-            "name": "Hazelnut Syrup",
-            "label": "Hazelnut Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741001",
-            "icon": "https://cdn.kopikenangan.com/public/e1e67078-e333-f6a1-5c16-f04e52594d7f",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4081",
-            "name": "Caramel Syrup",
-            "label": "Caramel Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741002",
-            "icon": "https://cdn.kopikenangan.com/public/e1901c8d-edd6-ba82-10ef-a7f35a3f5d54",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4082",
-            "name": "Salted Caramel Sauce",
-            "label": "Salted Caramel Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741003",
-            "icon": "https://cdn.kopikenangan.com/public/7d0e8125-a3b1-b6c3-988c-5660a1513e53",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4083",
-            "name": "Choco Sauce",
-            "label": "Choco Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741004",
-            "icon": "https://cdn.kopikenangan.com/public/5387f50b-b088-9798-c686-90fbfc99865a",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4084",
-            "name": "Butterscotch Sauce",
-            "label": "Butterscotch Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741005",
-            "icon": "https://cdn.kopikenangan.com/public/ff8c3dc9-7fd5-0478-fdcc-69cdc9605766",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          }
-        ]
-      },
-      {
-        "key": "2905",
-        "code": "2905",
-        "label": "Topping",
-        "name": "Topping",
-        "group": "Topping",
-        "type": "multi",
-        "only_one": false,
-        "mandatory": false,
-        "required": false,
-        "single": false,
-        "choices": [
-          {
-            "value": "4099",
-            "name": "Espresso Shot Kenangan Blend",
-            "label": "Espresso Shot Kenangan Blend",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930000",
-            "icon": "https://cdn.kopikenangan.com/public/2dc93124-65e4-8981-dac3-f5eece9aa493",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4100",
-            "name": "Espresso Shot Juwara Beans",
-            "label": "Espresso Shot Juwara Beans",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930001",
-            "icon": "https://cdn.kopikenangan.com/public/cdccaaf5-d451-29a2-c2ea-e32278f1e94c",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4101",
-            "name": "Golden Boba",
-            "label": "Golden Boba",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930002",
-            "icon": "https://cdn.kopikenangan.com/public/e8e22b76-6836-8e77-3e19-1114521d1fff",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4102",
-            "name": "Grass Jelly",
-            "label": "Grass Jelly",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930003",
-            "icon": "https://cdn.kopikenangan.com/public/b9f6fe17-c85d-31f9-83b0-3055df1dd154",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4103",
-            "name": "Oreo",
-            "label": "Oreo",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930004",
-            "icon": "https://cdn.kopikenangan.com/public/0970165f-80dc-fa27-9e7a-5505b473e5f4",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4104",
-            "name": "Whipped Cream Chocolate",
-            "label": "Whipped Cream Chocolate",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930005",
-            "icon": "https://cdn.kopikenangan.com/public/47df3da7-bc88-6dbe-80af-6fff1e0667b0",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4105",
-            "name": "Whipped Cream Vanilla",
-            "label": "Whipped Cream Vanilla",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930006",
-            "icon": "https://cdn.kopikenangan.com/public/ecc6be1e-28bb-6149-d899-468176f6a044",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4106",
-            "name": "Caramel Crumble",
-            "label": "Caramel Crumble",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930007",
-            "icon": "https://cdn.kopikenangan.com/public/5b92ca12-3d21-c2fd-bbf5-b1f584f14da3",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4107",
-            "name": "Gula Aren",
-            "label": "Gula Aren",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930008",
-            "icon": "https://cdn.kopikenangan.com/public/f72288eb-ea81-fdf4-e268-e45cb0aa9110",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          }
-        ]
-      }
-    ],
-    "is_promo": false,
-    "original_price": null
-  },
-  {
     "id": "17",
     "slug_id": "5700547000",
     "name": "Dua Shot Iced Shaken",
@@ -4863,16 +3582,16 @@ export const PRODUCTS_DATA: Product[] = [
     "original_price": null
   },
   {
-    "id": "9",
-    "slug_id": "8954182000",
-    "name": "Dua Shot OG Aren",
-    "description": "Perpaduan dua shot espresso, susu, gula aren asli Indonesia dan topping speculoos cookie crumble",
-    "image": "https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/7c81b141-162c-4d41-8285-674283926e56?",
-    "price_display": "Rp25.000",
-    "price": 25000,
+    "id": "18",
+    "slug_id": "7958284000",
+    "name": "Caramel Macchiato",
+    "description": "Espresso, susu, saus salted caramel dan macchiato cream",
+    "image": "https://cdn.kopikenangan.com/public/821509a2-815f-3349-896c-9d15f787ab37",
+    "price_display": "Rp29.000",
+    "price": 29000,
     "category_id": "Menu0002",
     "category_name": "Coffee",
-    "modal_url": "https://jasdorkopi.id/produk/8954182000/modal",
+    "modal_url": "https://jasdorkopi.id/produk/7958284000/modal",
     "options": [
       {
         "key": "temperature",
@@ -4950,6 +3669,11 @@ export const PRODUCTS_DATA: Product[] = [
           {
             "value": "less",
             "label": "Less Sugar",
+            "price": 0
+          },
+          {
+            "value": "no",
+            "label": "No Sugar",
             "price": 0
           }
         ]
@@ -5522,338 +4246,6 @@ export const PRODUCTS_DATA: Product[] = [
     "original_price": null
   },
   {
-    "id": "15",
-    "slug_id": "7833007000",
-    "name": "Kopi Kenangan Mantan",
-    "description": "Kopi susu dengan gula aren asli Indonesia",
-    "image": "https://cdn.kopikenangan.com/public/da484154-47b1-a756-54a4-8b3490fb0eae",
-    "price_display": "Rp19.000",
-    "price": 19000,
-    "category_id": "Menu0002",
-    "category_name": "Coffee",
-    "modal_url": "https://jasdorkopi.id/produk/7833007000/modal",
-    "options": [
-      {
-        "key": "temperature",
-        "label": "TEMPERATURE",
-        "choices": [
-          {
-            "value": "ice",
-            "label": "Ice",
-            "price": 0
-          },
-          {
-            "value": "hot",
-            "label": "Hot",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "size",
-        "label": "SIZE",
-        "choices": [
-          {
-            "value": "regular",
-            "label": "Regular",
-            "price": 0
-          },
-          {
-            "value": "large",
-            "label": "Large",
-            "price": 7000
-          }
-        ]
-      },
-      {
-        "key": "milk_option",
-        "label": "PILIHAN SUSU",
-        "choices": [
-          {
-            "value": "milk",
-            "label": "Milk",
-            "price": 0
-          },
-          {
-            "value": "oatside",
-            "label": "Oatside",
-            "price": 3000
-          }
-        ]
-      },
-      {
-        "key": "beans",
-        "label": "PILIHAN BIJI KOPI",
-        "choices": [
-          {
-            "value": "kenangan_blend",
-            "label": "Kenangan Blend",
-            "price": 0
-          },
-          {
-            "value": "juwara_beans",
-            "label": "Juwara Beans",
-            "price": 3000
-          }
-        ]
-      },
-      {
-        "key": "sugar_level",
-        "label": "SUGAR LEVEL",
-        "choices": [
-          {
-            "value": "normal",
-            "label": "Normal Sugar",
-            "price": 0
-          },
-          {
-            "value": "less",
-            "label": "Less Sugar",
-            "price": 0
-          },
-          {
-            "value": "no",
-            "label": "No Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "ice_level",
-        "label": "ICE LEVEL",
-        "choices": [
-          {
-            "value": "normal",
-            "label": "Normal Ice",
-            "price": 0
-          },
-          {
-            "value": "less",
-            "label": "Less Ice",
-            "price": 0
-          },
-          {
-            "value": "no",
-            "label": "No Ice",
-            "price": 0
-          }
-        ]
-      }
-    ],
-    "addons": [
-      {
-        "key": "2904",
-        "code": "2904",
-        "label": "Syrup",
-        "name": "Syrup",
-        "group": "Syrup",
-        "type": "multi",
-        "only_one": false,
-        "mandatory": false,
-        "required": false,
-        "single": false,
-        "choices": [
-          {
-            "value": "4079",
-            "name": "Vanilla Syrup",
-            "label": "Vanilla Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741000",
-            "icon": "https://cdn.kopikenangan.com/public/9cd1e244-71b6-cda9-7b55-ad29237aaef3",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4080",
-            "name": "Hazelnut Syrup",
-            "label": "Hazelnut Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741001",
-            "icon": "https://cdn.kopikenangan.com/public/e1e67078-e333-f6a1-5c16-f04e52594d7f",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4081",
-            "name": "Caramel Syrup",
-            "label": "Caramel Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741002",
-            "icon": "https://cdn.kopikenangan.com/public/e1901c8d-edd6-ba82-10ef-a7f35a3f5d54",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4082",
-            "name": "Salted Caramel Sauce",
-            "label": "Salted Caramel Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741003",
-            "icon": "https://cdn.kopikenangan.com/public/7d0e8125-a3b1-b6c3-988c-5660a1513e53",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4083",
-            "name": "Choco Sauce",
-            "label": "Choco Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741004",
-            "icon": "https://cdn.kopikenangan.com/public/5387f50b-b088-9798-c686-90fbfc99865a",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4084",
-            "name": "Butterscotch Sauce",
-            "label": "Butterscotch Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741005",
-            "icon": "https://cdn.kopikenangan.com/public/ff8c3dc9-7fd5-0478-fdcc-69cdc9605766",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          }
-        ]
-      },
-      {
-        "key": "2905",
-        "code": "2905",
-        "label": "Topping",
-        "name": "Topping",
-        "group": "Topping",
-        "type": "multi",
-        "only_one": false,
-        "mandatory": false,
-        "required": false,
-        "single": false,
-        "choices": [
-          {
-            "value": "4099",
-            "name": "Espresso Shot Kenangan Blend",
-            "label": "Espresso Shot Kenangan Blend",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930000",
-            "icon": "https://cdn.kopikenangan.com/public/2dc93124-65e4-8981-dac3-f5eece9aa493",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4100",
-            "name": "Espresso Shot Juwara Beans",
-            "label": "Espresso Shot Juwara Beans",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930001",
-            "icon": "https://cdn.kopikenangan.com/public/cdccaaf5-d451-29a2-c2ea-e32278f1e94c",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4101",
-            "name": "Golden Boba",
-            "label": "Golden Boba",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930002",
-            "icon": "https://cdn.kopikenangan.com/public/e8e22b76-6836-8e77-3e19-1114521d1fff",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4102",
-            "name": "Grass Jelly",
-            "label": "Grass Jelly",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930003",
-            "icon": "https://cdn.kopikenangan.com/public/b9f6fe17-c85d-31f9-83b0-3055df1dd154",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4103",
-            "name": "Oreo",
-            "label": "Oreo",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930004",
-            "icon": "https://cdn.kopikenangan.com/public/0970165f-80dc-fa27-9e7a-5505b473e5f4",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4104",
-            "name": "Whipped Cream Chocolate",
-            "label": "Whipped Cream Chocolate",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930005",
-            "icon": "https://cdn.kopikenangan.com/public/47df3da7-bc88-6dbe-80af-6fff1e0667b0",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4105",
-            "name": "Whipped Cream Vanilla",
-            "label": "Whipped Cream Vanilla",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930006",
-            "icon": "https://cdn.kopikenangan.com/public/ecc6be1e-28bb-6149-d899-468176f6a044",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4106",
-            "name": "Caramel Crumble",
-            "label": "Caramel Crumble",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930007",
-            "icon": "https://cdn.kopikenangan.com/public/5b92ca12-3d21-c2fd-bbf5-b1f584f14da3",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4107",
-            "name": "Gula Aren",
-            "label": "Gula Aren",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930008",
-            "icon": "https://cdn.kopikenangan.com/public/f72288eb-ea81-fdf4-e268-e45cb0aa9110",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          }
-        ]
-      }
-    ],
-    "is_promo": false,
-    "original_price": null
-  },
-  {
     "id": "20",
     "slug_id": "3394640000",
     "name": "Kopi Susu Black Aren",
@@ -5894,338 +4286,6 @@ export const PRODUCTS_DATA: Product[] = [
             "value": "large",
             "label": "Large",
             "price": 9000
-          }
-        ]
-      },
-      {
-        "key": "milk_option",
-        "label": "PILIHAN SUSU",
-        "choices": [
-          {
-            "value": "milk",
-            "label": "Milk",
-            "price": 0
-          },
-          {
-            "value": "oatside",
-            "label": "Oatside",
-            "price": 3000
-          }
-        ]
-      },
-      {
-        "key": "beans",
-        "label": "PILIHAN BIJI KOPI",
-        "choices": [
-          {
-            "value": "kenangan_blend",
-            "label": "Kenangan Blend",
-            "price": 0
-          },
-          {
-            "value": "juwara_beans",
-            "label": "Juwara Beans",
-            "price": 3000
-          }
-        ]
-      },
-      {
-        "key": "sugar_level",
-        "label": "SUGAR LEVEL",
-        "choices": [
-          {
-            "value": "normal",
-            "label": "Normal Sugar",
-            "price": 0
-          },
-          {
-            "value": "less",
-            "label": "Less Sugar",
-            "price": 0
-          },
-          {
-            "value": "no",
-            "label": "No Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "ice_level",
-        "label": "ICE LEVEL",
-        "choices": [
-          {
-            "value": "normal",
-            "label": "Normal Ice",
-            "price": 0
-          },
-          {
-            "value": "less",
-            "label": "Less Ice",
-            "price": 0
-          },
-          {
-            "value": "no",
-            "label": "No Ice",
-            "price": 0
-          }
-        ]
-      }
-    ],
-    "addons": [
-      {
-        "key": "2904",
-        "code": "2904",
-        "label": "Syrup",
-        "name": "Syrup",
-        "group": "Syrup",
-        "type": "multi",
-        "only_one": false,
-        "mandatory": false,
-        "required": false,
-        "single": false,
-        "choices": [
-          {
-            "value": "4079",
-            "name": "Vanilla Syrup",
-            "label": "Vanilla Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741000",
-            "icon": "https://cdn.kopikenangan.com/public/9cd1e244-71b6-cda9-7b55-ad29237aaef3",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4080",
-            "name": "Hazelnut Syrup",
-            "label": "Hazelnut Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741001",
-            "icon": "https://cdn.kopikenangan.com/public/e1e67078-e333-f6a1-5c16-f04e52594d7f",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4081",
-            "name": "Caramel Syrup",
-            "label": "Caramel Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741002",
-            "icon": "https://cdn.kopikenangan.com/public/e1901c8d-edd6-ba82-10ef-a7f35a3f5d54",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4082",
-            "name": "Salted Caramel Sauce",
-            "label": "Salted Caramel Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741003",
-            "icon": "https://cdn.kopikenangan.com/public/7d0e8125-a3b1-b6c3-988c-5660a1513e53",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4083",
-            "name": "Choco Sauce",
-            "label": "Choco Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741004",
-            "icon": "https://cdn.kopikenangan.com/public/5387f50b-b088-9798-c686-90fbfc99865a",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4084",
-            "name": "Butterscotch Sauce",
-            "label": "Butterscotch Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741005",
-            "icon": "https://cdn.kopikenangan.com/public/ff8c3dc9-7fd5-0478-fdcc-69cdc9605766",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          }
-        ]
-      },
-      {
-        "key": "2905",
-        "code": "2905",
-        "label": "Topping",
-        "name": "Topping",
-        "group": "Topping",
-        "type": "multi",
-        "only_one": false,
-        "mandatory": false,
-        "required": false,
-        "single": false,
-        "choices": [
-          {
-            "value": "4099",
-            "name": "Espresso Shot Kenangan Blend",
-            "label": "Espresso Shot Kenangan Blend",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930000",
-            "icon": "https://cdn.kopikenangan.com/public/2dc93124-65e4-8981-dac3-f5eece9aa493",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4100",
-            "name": "Espresso Shot Juwara Beans",
-            "label": "Espresso Shot Juwara Beans",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930001",
-            "icon": "https://cdn.kopikenangan.com/public/cdccaaf5-d451-29a2-c2ea-e32278f1e94c",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4101",
-            "name": "Golden Boba",
-            "label": "Golden Boba",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930002",
-            "icon": "https://cdn.kopikenangan.com/public/e8e22b76-6836-8e77-3e19-1114521d1fff",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4102",
-            "name": "Grass Jelly",
-            "label": "Grass Jelly",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930003",
-            "icon": "https://cdn.kopikenangan.com/public/b9f6fe17-c85d-31f9-83b0-3055df1dd154",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4103",
-            "name": "Oreo",
-            "label": "Oreo",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930004",
-            "icon": "https://cdn.kopikenangan.com/public/0970165f-80dc-fa27-9e7a-5505b473e5f4",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4104",
-            "name": "Whipped Cream Chocolate",
-            "label": "Whipped Cream Chocolate",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930005",
-            "icon": "https://cdn.kopikenangan.com/public/47df3da7-bc88-6dbe-80af-6fff1e0667b0",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4105",
-            "name": "Whipped Cream Vanilla",
-            "label": "Whipped Cream Vanilla",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930006",
-            "icon": "https://cdn.kopikenangan.com/public/ecc6be1e-28bb-6149-d899-468176f6a044",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4106",
-            "name": "Caramel Crumble",
-            "label": "Caramel Crumble",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930007",
-            "icon": "https://cdn.kopikenangan.com/public/5b92ca12-3d21-c2fd-bbf5-b1f584f14da3",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4107",
-            "name": "Gula Aren",
-            "label": "Gula Aren",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930008",
-            "icon": "https://cdn.kopikenangan.com/public/f72288eb-ea81-fdf4-e268-e45cb0aa9110",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          }
-        ]
-      }
-    ],
-    "is_promo": false,
-    "original_price": null
-  },
-  {
-    "id": "31",
-    "slug_id": "2653593000",
-    "name": "Latte",
-    "description": "Espresso dengan susu steamed",
-    "image": "https://cdn.kopikenangan.com/public/7b33aac1-3e8a-f15d-bb58-158692adf173",
-    "price_display": "Rp23.000",
-    "price": 23000,
-    "category_id": "Menu0002",
-    "category_name": "Coffee",
-    "modal_url": "https://jasdorkopi.id/produk/2653593000/modal",
-    "options": [
-      {
-        "key": "temperature",
-        "label": "TEMPERATURE",
-        "choices": [
-          {
-            "value": "ice",
-            "label": "Ice",
-            "price": 0
-          },
-          {
-            "value": "hot",
-            "label": "Hot",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "size",
-        "label": "SIZE",
-        "choices": [
-          {
-            "value": "regular",
-            "label": "Regular",
-            "price": 0
-          },
-          {
-            "value": "large",
-            "label": "Large",
-            "price": 8000
           }
         ]
       },
@@ -7182,16 +5242,16 @@ export const PRODUCTS_DATA: Product[] = [
     "original_price": null
   },
   {
-    "id": "62",
-    "slug_id": "1458627000",
-    "name": "Oatside Kopi Kenangan Mantan",
-    "description": "Perpaduan espresso, Oatside dan gula aren asli Indonesia",
-    "image": "https://cdn.kopikenangan.com/public/c651acb8-3df7-7b75-45e2-f207926d863a",
-    "price_display": "Rp23.000",
-    "price": 23000,
+    "id": "23",
+    "slug_id": "9903149000",
+    "name": "Vanilla Latte",
+    "description": "Perpaduan espresso, susu dan sirup vanilla",
+    "image": "https://cdn.kopikenangan.com/public/6831574a-3d7f-d543-9a0c-bd68e7dcb54a",
+    "price_display": "Rp27.000",
+    "price": 27000,
     "category_id": "Menu0002",
     "category_name": "Coffee",
-    "modal_url": "https://jasdorkopi.id/produk/1458627000/modal",
+    "modal_url": "https://jasdorkopi.id/produk/9903149000/modal",
     "options": [
       {
         "key": "temperature",
@@ -7221,7 +5281,2290 @@ export const PRODUCTS_DATA: Product[] = [
           {
             "value": "large",
             "label": "Large",
-            "price": 6000
+            "price": 8000
+          }
+        ]
+      },
+      {
+        "key": "milk_option",
+        "label": "PILIHAN SUSU",
+        "choices": [
+          {
+            "value": "milk",
+            "label": "Milk",
+            "price": 0
+          },
+          {
+            "value": "oatside",
+            "label": "Oatside",
+            "price": 3000
+          }
+        ]
+      },
+      {
+        "key": "beans",
+        "label": "PILIHAN BIJI KOPI",
+        "choices": [
+          {
+            "value": "kenangan_blend",
+            "label": "Kenangan Blend",
+            "price": 0
+          },
+          {
+            "value": "juwara_beans",
+            "label": "Juwara Beans",
+            "price": 3000
+          }
+        ]
+      },
+      {
+        "key": "sugar_level",
+        "label": "SUGAR LEVEL",
+        "choices": [
+          {
+            "value": "normal",
+            "label": "Normal Sugar",
+            "price": 0
+          },
+          {
+            "value": "less",
+            "label": "Less Sugar",
+            "price": 0
+          },
+          {
+            "value": "no",
+            "label": "No Sugar",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "key": "ice_level",
+        "label": "ICE LEVEL",
+        "choices": [
+          {
+            "value": "normal",
+            "label": "Normal Ice",
+            "price": 0
+          },
+          {
+            "value": "less",
+            "label": "Less Ice",
+            "price": 0
+          },
+          {
+            "value": "no",
+            "label": "No Ice",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "addons": [
+      {
+        "key": "2904",
+        "code": "2904",
+        "label": "Syrup",
+        "name": "Syrup",
+        "group": "Syrup",
+        "type": "multi",
+        "only_one": false,
+        "mandatory": false,
+        "required": false,
+        "single": false,
+        "choices": [
+          {
+            "value": "4079",
+            "name": "Vanilla Syrup",
+            "label": "Vanilla Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741000",
+            "icon": "https://cdn.kopikenangan.com/public/9cd1e244-71b6-cda9-7b55-ad29237aaef3",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4080",
+            "name": "Hazelnut Syrup",
+            "label": "Hazelnut Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741001",
+            "icon": "https://cdn.kopikenangan.com/public/e1e67078-e333-f6a1-5c16-f04e52594d7f",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4081",
+            "name": "Caramel Syrup",
+            "label": "Caramel Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741002",
+            "icon": "https://cdn.kopikenangan.com/public/e1901c8d-edd6-ba82-10ef-a7f35a3f5d54",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4082",
+            "name": "Salted Caramel Sauce",
+            "label": "Salted Caramel Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741003",
+            "icon": "https://cdn.kopikenangan.com/public/7d0e8125-a3b1-b6c3-988c-5660a1513e53",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4083",
+            "name": "Choco Sauce",
+            "label": "Choco Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741004",
+            "icon": "https://cdn.kopikenangan.com/public/5387f50b-b088-9798-c686-90fbfc99865a",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4084",
+            "name": "Butterscotch Sauce",
+            "label": "Butterscotch Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741005",
+            "icon": "https://cdn.kopikenangan.com/public/ff8c3dc9-7fd5-0478-fdcc-69cdc9605766",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          }
+        ]
+      },
+      {
+        "key": "2905",
+        "code": "2905",
+        "label": "Topping",
+        "name": "Topping",
+        "group": "Topping",
+        "type": "multi",
+        "only_one": false,
+        "mandatory": false,
+        "required": false,
+        "single": false,
+        "choices": [
+          {
+            "value": "4099",
+            "name": "Espresso Shot Kenangan Blend",
+            "label": "Espresso Shot Kenangan Blend",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930000",
+            "icon": "https://cdn.kopikenangan.com/public/2dc93124-65e4-8981-dac3-f5eece9aa493",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4100",
+            "name": "Espresso Shot Juwara Beans",
+            "label": "Espresso Shot Juwara Beans",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930001",
+            "icon": "https://cdn.kopikenangan.com/public/cdccaaf5-d451-29a2-c2ea-e32278f1e94c",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4101",
+            "name": "Golden Boba",
+            "label": "Golden Boba",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930002",
+            "icon": "https://cdn.kopikenangan.com/public/e8e22b76-6836-8e77-3e19-1114521d1fff",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4102",
+            "name": "Grass Jelly",
+            "label": "Grass Jelly",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930003",
+            "icon": "https://cdn.kopikenangan.com/public/b9f6fe17-c85d-31f9-83b0-3055df1dd154",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4103",
+            "name": "Oreo",
+            "label": "Oreo",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930004",
+            "icon": "https://cdn.kopikenangan.com/public/0970165f-80dc-fa27-9e7a-5505b473e5f4",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4104",
+            "name": "Whipped Cream Chocolate",
+            "label": "Whipped Cream Chocolate",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930005",
+            "icon": "https://cdn.kopikenangan.com/public/47df3da7-bc88-6dbe-80af-6fff1e0667b0",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4105",
+            "name": "Whipped Cream Vanilla",
+            "label": "Whipped Cream Vanilla",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930006",
+            "icon": "https://cdn.kopikenangan.com/public/ecc6be1e-28bb-6149-d899-468176f6a044",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4106",
+            "name": "Caramel Crumble",
+            "label": "Caramel Crumble",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930007",
+            "icon": "https://cdn.kopikenangan.com/public/5b92ca12-3d21-c2fd-bbf5-b1f584f14da3",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4107",
+            "name": "Gula Aren",
+            "label": "Gula Aren",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930008",
+            "icon": "https://cdn.kopikenangan.com/public/f72288eb-ea81-fdf4-e268-e45cb0aa9110",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          }
+        ]
+      }
+    ],
+    "is_promo": false,
+    "original_price": null
+  },
+  {
+    "id": "25",
+    "slug_id": "9602810000",
+    "name": "Spanish Latte",
+    "description": "Perpaduan espresso, susu dan susu kental manis",
+    "image": "https://cdn.kopikenangan.com/public/e3aa23b8-278d-54a0-0769-0de6e82b4d60",
+    "price_display": "Rp20.000",
+    "price": 20000,
+    "category_id": "Menu0002",
+    "category_name": "Coffee",
+    "modal_url": "https://jasdorkopi.id/produk/9602810000/modal",
+    "options": [
+      {
+        "key": "temperature",
+        "label": "TEMPERATURE",
+        "choices": [
+          {
+            "value": "ice",
+            "label": "Ice",
+            "price": 0
+          },
+          {
+            "value": "hot",
+            "label": "Hot",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "key": "size",
+        "label": "SIZE",
+        "choices": [
+          {
+            "value": "regular",
+            "label": "Regular",
+            "price": 0
+          },
+          {
+            "value": "large",
+            "label": "Large",
+            "price": 8000
+          }
+        ]
+      },
+      {
+        "key": "milk_option",
+        "label": "PILIHAN SUSU",
+        "choices": [
+          {
+            "value": "milk",
+            "label": "Milk",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "key": "beans",
+        "label": "PILIHAN BIJI KOPI",
+        "choices": [
+          {
+            "value": "kenangan_blend",
+            "label": "Kenangan Blend",
+            "price": 0
+          },
+          {
+            "value": "juwara_beans",
+            "label": "Juwara Beans",
+            "price": 3000
+          }
+        ]
+      },
+      {
+        "key": "sugar_level",
+        "label": "SUGAR LEVEL",
+        "choices": [
+          {
+            "value": "normal",
+            "label": "Normal Sugar",
+            "price": 0
+          },
+          {
+            "value": "less",
+            "label": "Less Sugar",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "key": "ice_level",
+        "label": "ICE LEVEL",
+        "choices": [
+          {
+            "value": "normal",
+            "label": "Normal Ice",
+            "price": 0
+          },
+          {
+            "value": "less",
+            "label": "Less Ice",
+            "price": 0
+          },
+          {
+            "value": "no",
+            "label": "No Ice",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "addons": [
+      {
+        "key": "2904",
+        "code": "2904",
+        "label": "Syrup",
+        "name": "Syrup",
+        "group": "Syrup",
+        "type": "multi",
+        "only_one": false,
+        "mandatory": false,
+        "required": false,
+        "single": false,
+        "choices": [
+          {
+            "value": "4079",
+            "name": "Vanilla Syrup",
+            "label": "Vanilla Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741000",
+            "icon": "https://cdn.kopikenangan.com/public/9cd1e244-71b6-cda9-7b55-ad29237aaef3",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4080",
+            "name": "Hazelnut Syrup",
+            "label": "Hazelnut Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741001",
+            "icon": "https://cdn.kopikenangan.com/public/e1e67078-e333-f6a1-5c16-f04e52594d7f",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4081",
+            "name": "Caramel Syrup",
+            "label": "Caramel Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741002",
+            "icon": "https://cdn.kopikenangan.com/public/e1901c8d-edd6-ba82-10ef-a7f35a3f5d54",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4082",
+            "name": "Salted Caramel Sauce",
+            "label": "Salted Caramel Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741003",
+            "icon": "https://cdn.kopikenangan.com/public/7d0e8125-a3b1-b6c3-988c-5660a1513e53",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4083",
+            "name": "Choco Sauce",
+            "label": "Choco Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741004",
+            "icon": "https://cdn.kopikenangan.com/public/5387f50b-b088-9798-c686-90fbfc99865a",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4084",
+            "name": "Butterscotch Sauce",
+            "label": "Butterscotch Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741005",
+            "icon": "https://cdn.kopikenangan.com/public/ff8c3dc9-7fd5-0478-fdcc-69cdc9605766",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          }
+        ]
+      },
+      {
+        "key": "2905",
+        "code": "2905",
+        "label": "Topping",
+        "name": "Topping",
+        "group": "Topping",
+        "type": "multi",
+        "only_one": false,
+        "mandatory": false,
+        "required": false,
+        "single": false,
+        "choices": [
+          {
+            "value": "4099",
+            "name": "Espresso Shot Kenangan Blend",
+            "label": "Espresso Shot Kenangan Blend",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930000",
+            "icon": "https://cdn.kopikenangan.com/public/2dc93124-65e4-8981-dac3-f5eece9aa493",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4100",
+            "name": "Espresso Shot Juwara Beans",
+            "label": "Espresso Shot Juwara Beans",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930001",
+            "icon": "https://cdn.kopikenangan.com/public/cdccaaf5-d451-29a2-c2ea-e32278f1e94c",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4101",
+            "name": "Golden Boba",
+            "label": "Golden Boba",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930002",
+            "icon": "https://cdn.kopikenangan.com/public/e8e22b76-6836-8e77-3e19-1114521d1fff",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4102",
+            "name": "Grass Jelly",
+            "label": "Grass Jelly",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930003",
+            "icon": "https://cdn.kopikenangan.com/public/b9f6fe17-c85d-31f9-83b0-3055df1dd154",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4103",
+            "name": "Oreo",
+            "label": "Oreo",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930004",
+            "icon": "https://cdn.kopikenangan.com/public/0970165f-80dc-fa27-9e7a-5505b473e5f4",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4104",
+            "name": "Whipped Cream Chocolate",
+            "label": "Whipped Cream Chocolate",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930005",
+            "icon": "https://cdn.kopikenangan.com/public/47df3da7-bc88-6dbe-80af-6fff1e0667b0",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4105",
+            "name": "Whipped Cream Vanilla",
+            "label": "Whipped Cream Vanilla",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930006",
+            "icon": "https://cdn.kopikenangan.com/public/ecc6be1e-28bb-6149-d899-468176f6a044",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4106",
+            "name": "Caramel Crumble",
+            "label": "Caramel Crumble",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930007",
+            "icon": "https://cdn.kopikenangan.com/public/5b92ca12-3d21-c2fd-bbf5-b1f584f14da3",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4107",
+            "name": "Gula Aren",
+            "label": "Gula Aren",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930008",
+            "icon": "https://cdn.kopikenangan.com/public/f72288eb-ea81-fdf4-e268-e45cb0aa9110",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          }
+        ]
+      }
+    ],
+    "is_promo": false,
+    "original_price": null
+  },
+  {
+    "id": "26",
+    "slug_id": "9840203000",
+    "name": "Creamy Aren Latte",
+    "description": "Perpaduan espresso, susu creamy dan gula aren asli Indonesia",
+    "image": "https://cdn.kopikenangan.com/public/34ac251c-14e6-44b7-d2b9-b4c63f6e2136",
+    "price_display": "Rp23.000",
+    "price": 23000,
+    "category_id": "Menu0002",
+    "category_name": "Coffee",
+    "modal_url": "https://jasdorkopi.id/produk/9840203000/modal",
+    "options": [
+      {
+        "key": "temperature",
+        "label": "TEMPERATURE",
+        "choices": [
+          {
+            "value": "ice",
+            "label": "Ice",
+            "price": 0
+          },
+          {
+            "value": "hot",
+            "label": "Hot",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "key": "size",
+        "label": "SIZE",
+        "choices": [
+          {
+            "value": "regular",
+            "label": "Regular",
+            "price": 0
+          },
+          {
+            "value": "large",
+            "label": "Large",
+            "price": 9000
+          }
+        ]
+      },
+      {
+        "key": "beans",
+        "label": "PILIHAN BIJI KOPI",
+        "choices": [
+          {
+            "value": "kenangan_blend",
+            "label": "Kenangan Blend",
+            "price": 0
+          },
+          {
+            "value": "juwara_beans",
+            "label": "Juwara Beans",
+            "price": 3000
+          }
+        ]
+      },
+      {
+        "key": "sugar_level",
+        "label": "SUGAR LEVEL",
+        "choices": [
+          {
+            "value": "normal",
+            "label": "Normal Sugar",
+            "price": 0
+          },
+          {
+            "value": "less",
+            "label": "Less Sugar",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "key": "ice_level",
+        "label": "ICE LEVEL",
+        "choices": [
+          {
+            "value": "normal",
+            "label": "Normal Ice",
+            "price": 0
+          },
+          {
+            "value": "less",
+            "label": "Less Ice",
+            "price": 0
+          },
+          {
+            "value": "no",
+            "label": "No Ice",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "addons": [
+      {
+        "key": "2904",
+        "code": "2904",
+        "label": "Syrup",
+        "name": "Syrup",
+        "group": "Syrup",
+        "type": "multi",
+        "only_one": false,
+        "mandatory": false,
+        "required": false,
+        "single": false,
+        "choices": [
+          {
+            "value": "4079",
+            "name": "Vanilla Syrup",
+            "label": "Vanilla Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741000",
+            "icon": "https://cdn.kopikenangan.com/public/9cd1e244-71b6-cda9-7b55-ad29237aaef3",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4080",
+            "name": "Hazelnut Syrup",
+            "label": "Hazelnut Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741001",
+            "icon": "https://cdn.kopikenangan.com/public/e1e67078-e333-f6a1-5c16-f04e52594d7f",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4081",
+            "name": "Caramel Syrup",
+            "label": "Caramel Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741002",
+            "icon": "https://cdn.kopikenangan.com/public/e1901c8d-edd6-ba82-10ef-a7f35a3f5d54",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4082",
+            "name": "Salted Caramel Sauce",
+            "label": "Salted Caramel Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741003",
+            "icon": "https://cdn.kopikenangan.com/public/7d0e8125-a3b1-b6c3-988c-5660a1513e53",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4083",
+            "name": "Choco Sauce",
+            "label": "Choco Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741004",
+            "icon": "https://cdn.kopikenangan.com/public/5387f50b-b088-9798-c686-90fbfc99865a",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4084",
+            "name": "Butterscotch Sauce",
+            "label": "Butterscotch Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741005",
+            "icon": "https://cdn.kopikenangan.com/public/ff8c3dc9-7fd5-0478-fdcc-69cdc9605766",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          }
+        ]
+      },
+      {
+        "key": "2905",
+        "code": "2905",
+        "label": "Topping",
+        "name": "Topping",
+        "group": "Topping",
+        "type": "multi",
+        "only_one": false,
+        "mandatory": false,
+        "required": false,
+        "single": false,
+        "choices": [
+          {
+            "value": "4099",
+            "name": "Espresso Shot Kenangan Blend",
+            "label": "Espresso Shot Kenangan Blend",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930000",
+            "icon": "https://cdn.kopikenangan.com/public/2dc93124-65e4-8981-dac3-f5eece9aa493",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4100",
+            "name": "Espresso Shot Juwara Beans",
+            "label": "Espresso Shot Juwara Beans",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930001",
+            "icon": "https://cdn.kopikenangan.com/public/cdccaaf5-d451-29a2-c2ea-e32278f1e94c",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4101",
+            "name": "Golden Boba",
+            "label": "Golden Boba",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930002",
+            "icon": "https://cdn.kopikenangan.com/public/e8e22b76-6836-8e77-3e19-1114521d1fff",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4102",
+            "name": "Grass Jelly",
+            "label": "Grass Jelly",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930003",
+            "icon": "https://cdn.kopikenangan.com/public/b9f6fe17-c85d-31f9-83b0-3055df1dd154",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4103",
+            "name": "Oreo",
+            "label": "Oreo",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930004",
+            "icon": "https://cdn.kopikenangan.com/public/0970165f-80dc-fa27-9e7a-5505b473e5f4",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4104",
+            "name": "Whipped Cream Chocolate",
+            "label": "Whipped Cream Chocolate",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930005",
+            "icon": "https://cdn.kopikenangan.com/public/47df3da7-bc88-6dbe-80af-6fff1e0667b0",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4105",
+            "name": "Whipped Cream Vanilla",
+            "label": "Whipped Cream Vanilla",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930006",
+            "icon": "https://cdn.kopikenangan.com/public/ecc6be1e-28bb-6149-d899-468176f6a044",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4106",
+            "name": "Caramel Crumble",
+            "label": "Caramel Crumble",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930007",
+            "icon": "https://cdn.kopikenangan.com/public/5b92ca12-3d21-c2fd-bbf5-b1f584f14da3",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4107",
+            "name": "Gula Aren",
+            "label": "Gula Aren",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930008",
+            "icon": "https://cdn.kopikenangan.com/public/f72288eb-ea81-fdf4-e268-e45cb0aa9110",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          }
+        ]
+      }
+    ],
+    "is_promo": false,
+    "original_price": null
+  },
+  {
+    "id": "27",
+    "slug_id": "6100292000",
+    "name": "Butterscotch Aren Latte",
+    "description": "Perpaduan Susu, Espresso, Sea Salt, Gula Aren Asli dan Sirup Butterscotch",
+    "image": "https://cdn.kopikenangan.com/public/a1cb7272-f6e2-bb69-950d-59bc87515fd2",
+    "price_display": "Rp21.000",
+    "price": 21000,
+    "category_id": "Menu0002",
+    "category_name": "Coffee",
+    "modal_url": "https://jasdorkopi.id/produk/6100292000/modal",
+    "options": [
+      {
+        "key": "temperature",
+        "label": "TEMPERATURE",
+        "choices": [
+          {
+            "value": "ice",
+            "label": "Ice",
+            "price": 0
+          },
+          {
+            "value": "hot",
+            "label": "Hot",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "key": "size",
+        "label": "SIZE",
+        "choices": [
+          {
+            "value": "regular",
+            "label": "Regular",
+            "price": 0
+          },
+          {
+            "value": "large",
+            "label": "Large",
+            "price": 8000
+          }
+        ]
+      },
+      {
+        "key": "milk_option",
+        "label": "PILIHAN SUSU",
+        "choices": [
+          {
+            "value": "milk",
+            "label": "Milk",
+            "price": 0
+          },
+          {
+            "value": "oatside",
+            "label": "Oatside",
+            "price": 3000
+          }
+        ]
+      },
+      {
+        "key": "beans",
+        "label": "PILIHAN BIJI KOPI",
+        "choices": [
+          {
+            "value": "kenangan_blend",
+            "label": "Kenangan Blend",
+            "price": 0
+          },
+          {
+            "value": "juwara_beans",
+            "label": "Juwara Beans",
+            "price": 3000
+          }
+        ]
+      },
+      {
+        "key": "sugar_level",
+        "label": "SUGAR LEVEL",
+        "choices": [
+          {
+            "value": "normal",
+            "label": "Normal Sugar",
+            "price": 0
+          },
+          {
+            "value": "less",
+            "label": "Less Sugar",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "key": "ice_level",
+        "label": "ICE LEVEL",
+        "choices": [
+          {
+            "value": "normal",
+            "label": "Normal Ice",
+            "price": 0
+          },
+          {
+            "value": "less",
+            "label": "Less Ice",
+            "price": 0
+          },
+          {
+            "value": "no",
+            "label": "No Ice",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "addons": [
+      {
+        "key": "2904",
+        "code": "2904",
+        "label": "Syrup",
+        "name": "Syrup",
+        "group": "Syrup",
+        "type": "multi",
+        "only_one": false,
+        "mandatory": false,
+        "required": false,
+        "single": false,
+        "choices": [
+          {
+            "value": "4079",
+            "name": "Vanilla Syrup",
+            "label": "Vanilla Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741000",
+            "icon": "https://cdn.kopikenangan.com/public/9cd1e244-71b6-cda9-7b55-ad29237aaef3",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4080",
+            "name": "Hazelnut Syrup",
+            "label": "Hazelnut Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741001",
+            "icon": "https://cdn.kopikenangan.com/public/e1e67078-e333-f6a1-5c16-f04e52594d7f",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4081",
+            "name": "Caramel Syrup",
+            "label": "Caramel Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741002",
+            "icon": "https://cdn.kopikenangan.com/public/e1901c8d-edd6-ba82-10ef-a7f35a3f5d54",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4082",
+            "name": "Salted Caramel Sauce",
+            "label": "Salted Caramel Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741003",
+            "icon": "https://cdn.kopikenangan.com/public/7d0e8125-a3b1-b6c3-988c-5660a1513e53",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4083",
+            "name": "Choco Sauce",
+            "label": "Choco Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741004",
+            "icon": "https://cdn.kopikenangan.com/public/5387f50b-b088-9798-c686-90fbfc99865a",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4084",
+            "name": "Butterscotch Sauce",
+            "label": "Butterscotch Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741005",
+            "icon": "https://cdn.kopikenangan.com/public/ff8c3dc9-7fd5-0478-fdcc-69cdc9605766",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          }
+        ]
+      },
+      {
+        "key": "2905",
+        "code": "2905",
+        "label": "Topping",
+        "name": "Topping",
+        "group": "Topping",
+        "type": "multi",
+        "only_one": false,
+        "mandatory": false,
+        "required": false,
+        "single": false,
+        "choices": [
+          {
+            "value": "4099",
+            "name": "Espresso Shot Kenangan Blend",
+            "label": "Espresso Shot Kenangan Blend",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930000",
+            "icon": "https://cdn.kopikenangan.com/public/2dc93124-65e4-8981-dac3-f5eece9aa493",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4100",
+            "name": "Espresso Shot Juwara Beans",
+            "label": "Espresso Shot Juwara Beans",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930001",
+            "icon": "https://cdn.kopikenangan.com/public/cdccaaf5-d451-29a2-c2ea-e32278f1e94c",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4101",
+            "name": "Golden Boba",
+            "label": "Golden Boba",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930002",
+            "icon": "https://cdn.kopikenangan.com/public/e8e22b76-6836-8e77-3e19-1114521d1fff",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4102",
+            "name": "Grass Jelly",
+            "label": "Grass Jelly",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930003",
+            "icon": "https://cdn.kopikenangan.com/public/b9f6fe17-c85d-31f9-83b0-3055df1dd154",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4103",
+            "name": "Oreo",
+            "label": "Oreo",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930004",
+            "icon": "https://cdn.kopikenangan.com/public/0970165f-80dc-fa27-9e7a-5505b473e5f4",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4104",
+            "name": "Whipped Cream Chocolate",
+            "label": "Whipped Cream Chocolate",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930005",
+            "icon": "https://cdn.kopikenangan.com/public/47df3da7-bc88-6dbe-80af-6fff1e0667b0",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4105",
+            "name": "Whipped Cream Vanilla",
+            "label": "Whipped Cream Vanilla",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930006",
+            "icon": "https://cdn.kopikenangan.com/public/ecc6be1e-28bb-6149-d899-468176f6a044",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4106",
+            "name": "Caramel Crumble",
+            "label": "Caramel Crumble",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930007",
+            "icon": "https://cdn.kopikenangan.com/public/5b92ca12-3d21-c2fd-bbf5-b1f584f14da3",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4107",
+            "name": "Gula Aren",
+            "label": "Gula Aren",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930008",
+            "icon": "https://cdn.kopikenangan.com/public/f72288eb-ea81-fdf4-e268-e45cb0aa9110",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          }
+        ]
+      }
+    ],
+    "is_promo": false,
+    "original_price": null
+  },
+  {
+    "id": "28",
+    "slug_id": "6960127000",
+    "name": "Butterscotch Sea Salt Latte",
+    "description": "Perpaduan susu, espresso, sea salt dan sirup butterscotch dengan topping sea salt macchiato cream",
+    "image": "https://cdn.kopikenangan.com/public/e72f731f-d24e-7fed-372b-86eb398a0d22",
+    "price_display": "Rp26.000",
+    "price": 26000,
+    "category_id": "Menu0002",
+    "category_name": "Coffee",
+    "modal_url": "https://jasdorkopi.id/produk/6960127000/modal",
+    "options": [
+      {
+        "key": "temperature",
+        "label": "TEMPERATURE",
+        "choices": [
+          {
+            "value": "ice",
+            "label": "Ice",
+            "price": 0
+          },
+          {
+            "value": "hot",
+            "label": "Hot",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "key": "size",
+        "label": "SIZE",
+        "choices": [
+          {
+            "value": "regular",
+            "label": "Regular",
+            "price": 0
+          },
+          {
+            "value": "large",
+            "label": "Large",
+            "price": 8000
+          }
+        ]
+      },
+      {
+        "key": "milk_option",
+        "label": "PILIHAN SUSU",
+        "choices": [
+          {
+            "value": "milk",
+            "label": "Milk",
+            "price": 0
+          },
+          {
+            "value": "oatside",
+            "label": "Oatside",
+            "price": 3000
+          }
+        ]
+      },
+      {
+        "key": "beans",
+        "label": "PILIHAN BIJI KOPI",
+        "choices": [
+          {
+            "value": "kenangan_blend",
+            "label": "Kenangan Blend",
+            "price": 0
+          },
+          {
+            "value": "juwara_beans",
+            "label": "Juwara Beans",
+            "price": 3000
+          }
+        ]
+      },
+      {
+        "key": "sugar_level",
+        "label": "SUGAR LEVEL",
+        "choices": [
+          {
+            "value": "normal",
+            "label": "Normal Sugar",
+            "price": 0
+          },
+          {
+            "value": "less",
+            "label": "Less Sugar",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "key": "ice_level",
+        "label": "ICE LEVEL",
+        "choices": [
+          {
+            "value": "normal",
+            "label": "Normal Ice",
+            "price": 0
+          },
+          {
+            "value": "less",
+            "label": "Less Ice",
+            "price": 0
+          },
+          {
+            "value": "no",
+            "label": "No Ice",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "addons": [
+      {
+        "key": "2904",
+        "code": "2904",
+        "label": "Syrup",
+        "name": "Syrup",
+        "group": "Syrup",
+        "type": "multi",
+        "only_one": false,
+        "mandatory": false,
+        "required": false,
+        "single": false,
+        "choices": [
+          {
+            "value": "4079",
+            "name": "Vanilla Syrup",
+            "label": "Vanilla Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741000",
+            "icon": "https://cdn.kopikenangan.com/public/9cd1e244-71b6-cda9-7b55-ad29237aaef3",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4080",
+            "name": "Hazelnut Syrup",
+            "label": "Hazelnut Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741001",
+            "icon": "https://cdn.kopikenangan.com/public/e1e67078-e333-f6a1-5c16-f04e52594d7f",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4081",
+            "name": "Caramel Syrup",
+            "label": "Caramel Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741002",
+            "icon": "https://cdn.kopikenangan.com/public/e1901c8d-edd6-ba82-10ef-a7f35a3f5d54",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4082",
+            "name": "Salted Caramel Sauce",
+            "label": "Salted Caramel Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741003",
+            "icon": "https://cdn.kopikenangan.com/public/7d0e8125-a3b1-b6c3-988c-5660a1513e53",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4083",
+            "name": "Choco Sauce",
+            "label": "Choco Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741004",
+            "icon": "https://cdn.kopikenangan.com/public/5387f50b-b088-9798-c686-90fbfc99865a",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4084",
+            "name": "Butterscotch Sauce",
+            "label": "Butterscotch Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741005",
+            "icon": "https://cdn.kopikenangan.com/public/ff8c3dc9-7fd5-0478-fdcc-69cdc9605766",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          }
+        ]
+      },
+      {
+        "key": "2905",
+        "code": "2905",
+        "label": "Topping",
+        "name": "Topping",
+        "group": "Topping",
+        "type": "multi",
+        "only_one": false,
+        "mandatory": false,
+        "required": false,
+        "single": false,
+        "choices": [
+          {
+            "value": "4099",
+            "name": "Espresso Shot Kenangan Blend",
+            "label": "Espresso Shot Kenangan Blend",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930000",
+            "icon": "https://cdn.kopikenangan.com/public/2dc93124-65e4-8981-dac3-f5eece9aa493",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4100",
+            "name": "Espresso Shot Juwara Beans",
+            "label": "Espresso Shot Juwara Beans",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930001",
+            "icon": "https://cdn.kopikenangan.com/public/cdccaaf5-d451-29a2-c2ea-e32278f1e94c",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4101",
+            "name": "Golden Boba",
+            "label": "Golden Boba",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930002",
+            "icon": "https://cdn.kopikenangan.com/public/e8e22b76-6836-8e77-3e19-1114521d1fff",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4102",
+            "name": "Grass Jelly",
+            "label": "Grass Jelly",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930003",
+            "icon": "https://cdn.kopikenangan.com/public/b9f6fe17-c85d-31f9-83b0-3055df1dd154",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4103",
+            "name": "Oreo",
+            "label": "Oreo",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930004",
+            "icon": "https://cdn.kopikenangan.com/public/0970165f-80dc-fa27-9e7a-5505b473e5f4",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4104",
+            "name": "Whipped Cream Chocolate",
+            "label": "Whipped Cream Chocolate",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930005",
+            "icon": "https://cdn.kopikenangan.com/public/47df3da7-bc88-6dbe-80af-6fff1e0667b0",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4105",
+            "name": "Whipped Cream Vanilla",
+            "label": "Whipped Cream Vanilla",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930006",
+            "icon": "https://cdn.kopikenangan.com/public/ecc6be1e-28bb-6149-d899-468176f6a044",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4106",
+            "name": "Caramel Crumble",
+            "label": "Caramel Crumble",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930007",
+            "icon": "https://cdn.kopikenangan.com/public/5b92ca12-3d21-c2fd-bbf5-b1f584f14da3",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4107",
+            "name": "Gula Aren",
+            "label": "Gula Aren",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930008",
+            "icon": "https://cdn.kopikenangan.com/public/f72288eb-ea81-fdf4-e268-e45cb0aa9110",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          }
+        ]
+      }
+    ],
+    "is_promo": false,
+    "original_price": null
+  },
+  {
+    "id": "29",
+    "slug_id": "4021465000",
+    "name": "Americano",
+    "description": "Kopi hitam dari espresso dan air mineral",
+    "image": "https://cdn.kopikenangan.com/public/36155ddd-784d-a7d9-4d02-13d596417078",
+    "price_display": "Rp17.000",
+    "price": 17000,
+    "category_id": "Menu0002",
+    "category_name": "Coffee",
+    "modal_url": "https://jasdorkopi.id/produk/4021465000/modal",
+    "options": [
+      {
+        "key": "temperature",
+        "label": "TEMPERATURE",
+        "choices": [
+          {
+            "value": "ice",
+            "label": "Ice",
+            "price": 0
+          },
+          {
+            "value": "hot",
+            "label": "Hot",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "key": "size",
+        "label": "SIZE",
+        "choices": [
+          {
+            "value": "regular",
+            "label": "Regular",
+            "price": 0
+          },
+          {
+            "value": "large",
+            "label": "Large",
+            "price": 3000
+          }
+        ]
+      },
+      {
+        "key": "beans",
+        "label": "PILIHAN BIJI KOPI",
+        "choices": [
+          {
+            "value": "kenangan_blend",
+            "label": "Kenangan Blend",
+            "price": 0
+          },
+          {
+            "value": "juwara_beans",
+            "label": "Juwara Beans",
+            "price": 3000
+          }
+        ]
+      },
+      {
+        "key": "sugar_level",
+        "label": "SUGAR LEVEL",
+        "choices": [
+          {
+            "value": "normal",
+            "label": "Normal Sugar",
+            "price": 0
+          },
+          {
+            "value": "less",
+            "label": "Less Sugar",
+            "price": 0
+          },
+          {
+            "value": "no",
+            "label": "No Sugar",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "key": "ice_level",
+        "label": "ICE LEVEL",
+        "choices": [
+          {
+            "value": "normal",
+            "label": "Normal Ice",
+            "price": 0
+          },
+          {
+            "value": "less",
+            "label": "Less Ice",
+            "price": 0
+          },
+          {
+            "value": "no",
+            "label": "No Ice",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "addons": [
+      {
+        "key": "2904",
+        "code": "2904",
+        "label": "Syrup",
+        "name": "Syrup",
+        "group": "Syrup",
+        "type": "multi",
+        "only_one": false,
+        "mandatory": false,
+        "required": false,
+        "single": false,
+        "choices": [
+          {
+            "value": "4079",
+            "name": "Vanilla Syrup",
+            "label": "Vanilla Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741000",
+            "icon": "https://cdn.kopikenangan.com/public/9cd1e244-71b6-cda9-7b55-ad29237aaef3",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4080",
+            "name": "Hazelnut Syrup",
+            "label": "Hazelnut Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741001",
+            "icon": "https://cdn.kopikenangan.com/public/e1e67078-e333-f6a1-5c16-f04e52594d7f",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4081",
+            "name": "Caramel Syrup",
+            "label": "Caramel Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741002",
+            "icon": "https://cdn.kopikenangan.com/public/e1901c8d-edd6-ba82-10ef-a7f35a3f5d54",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4082",
+            "name": "Salted Caramel Sauce",
+            "label": "Salted Caramel Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741003",
+            "icon": "https://cdn.kopikenangan.com/public/7d0e8125-a3b1-b6c3-988c-5660a1513e53",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4083",
+            "name": "Choco Sauce",
+            "label": "Choco Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741004",
+            "icon": "https://cdn.kopikenangan.com/public/5387f50b-b088-9798-c686-90fbfc99865a",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4084",
+            "name": "Butterscotch Sauce",
+            "label": "Butterscotch Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741005",
+            "icon": "https://cdn.kopikenangan.com/public/ff8c3dc9-7fd5-0478-fdcc-69cdc9605766",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          }
+        ]
+      },
+      {
+        "key": "2905",
+        "code": "2905",
+        "label": "Topping",
+        "name": "Topping",
+        "group": "Topping",
+        "type": "multi",
+        "only_one": false,
+        "mandatory": false,
+        "required": false,
+        "single": false,
+        "choices": [
+          {
+            "value": "4099",
+            "name": "Espresso Shot Kenangan Blend",
+            "label": "Espresso Shot Kenangan Blend",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930000",
+            "icon": "https://cdn.kopikenangan.com/public/2dc93124-65e4-8981-dac3-f5eece9aa493",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4100",
+            "name": "Espresso Shot Juwara Beans",
+            "label": "Espresso Shot Juwara Beans",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930001",
+            "icon": "https://cdn.kopikenangan.com/public/cdccaaf5-d451-29a2-c2ea-e32278f1e94c",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4101",
+            "name": "Golden Boba",
+            "label": "Golden Boba",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930002",
+            "icon": "https://cdn.kopikenangan.com/public/e8e22b76-6836-8e77-3e19-1114521d1fff",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4102",
+            "name": "Grass Jelly",
+            "label": "Grass Jelly",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930003",
+            "icon": "https://cdn.kopikenangan.com/public/b9f6fe17-c85d-31f9-83b0-3055df1dd154",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4103",
+            "name": "Oreo",
+            "label": "Oreo",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930004",
+            "icon": "https://cdn.kopikenangan.com/public/0970165f-80dc-fa27-9e7a-5505b473e5f4",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4104",
+            "name": "Whipped Cream Chocolate",
+            "label": "Whipped Cream Chocolate",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930005",
+            "icon": "https://cdn.kopikenangan.com/public/47df3da7-bc88-6dbe-80af-6fff1e0667b0",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4105",
+            "name": "Whipped Cream Vanilla",
+            "label": "Whipped Cream Vanilla",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930006",
+            "icon": "https://cdn.kopikenangan.com/public/ecc6be1e-28bb-6149-d899-468176f6a044",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4106",
+            "name": "Caramel Crumble",
+            "label": "Caramel Crumble",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930007",
+            "icon": "https://cdn.kopikenangan.com/public/5b92ca12-3d21-c2fd-bbf5-b1f584f14da3",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4107",
+            "name": "Gula Aren",
+            "label": "Gula Aren",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930008",
+            "icon": "https://cdn.kopikenangan.com/public/f72288eb-ea81-fdf4-e268-e45cb0aa9110",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          }
+        ]
+      }
+    ],
+    "is_promo": false,
+    "original_price": null
+  },
+  {
+    "id": "30",
+    "slug_id": "8188474000",
+    "name": "Cappuccino",
+    "description": "Espresso, susu steamed, buih susu",
+    "image": "https://cdn.kopikenangan.com/public/8a0d42d0-4801-ca84-48e9-7b434b22aee4",
+    "price_display": "Rp23.000",
+    "price": 23000,
+    "category_id": "Menu0002",
+    "category_name": "Coffee",
+    "modal_url": "https://jasdorkopi.id/produk/8188474000/modal",
+    "options": [
+      {
+        "key": "temperature",
+        "label": "TEMPERATURE",
+        "choices": [
+          {
+            "value": "ice",
+            "label": "Ice",
+            "price": 0
+          },
+          {
+            "value": "hot",
+            "label": "Hot",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "key": "size",
+        "label": "SIZE",
+        "choices": [
+          {
+            "value": "regular",
+            "label": "Regular",
+            "price": 0
+          },
+          {
+            "value": "large",
+            "label": "Large",
+            "price": 8000
+          }
+        ]
+      },
+      {
+        "key": "milk_option",
+        "label": "PILIHAN SUSU",
+        "choices": [
+          {
+            "value": "milk",
+            "label": "Milk",
+            "price": 0
+          },
+          {
+            "value": "oatside",
+            "label": "Oatside",
+            "price": 3000
+          }
+        ]
+      },
+      {
+        "key": "beans",
+        "label": "PILIHAN BIJI KOPI",
+        "choices": [
+          {
+            "value": "kenangan_blend",
+            "label": "Kenangan Blend",
+            "price": 0
+          },
+          {
+            "value": "juwara_beans",
+            "label": "Juwara Beans",
+            "price": 3000
+          }
+        ]
+      },
+      {
+        "key": "sugar_level",
+        "label": "SUGAR LEVEL",
+        "choices": [
+          {
+            "value": "normal",
+            "label": "Normal Sugar",
+            "price": 0
+          },
+          {
+            "value": "less",
+            "label": "Less Sugar",
+            "price": 0
+          },
+          {
+            "value": "no",
+            "label": "No Sugar",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "key": "ice_level",
+        "label": "ICE LEVEL",
+        "choices": [
+          {
+            "value": "normal",
+            "label": "Normal Ice",
+            "price": 0
+          },
+          {
+            "value": "less",
+            "label": "Less Ice",
+            "price": 0
+          },
+          {
+            "value": "no",
+            "label": "No Ice",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "addons": [
+      {
+        "key": "2904",
+        "code": "2904",
+        "label": "Syrup",
+        "name": "Syrup",
+        "group": "Syrup",
+        "type": "multi",
+        "only_one": false,
+        "mandatory": false,
+        "required": false,
+        "single": false,
+        "choices": [
+          {
+            "value": "4079",
+            "name": "Vanilla Syrup",
+            "label": "Vanilla Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741000",
+            "icon": "https://cdn.kopikenangan.com/public/9cd1e244-71b6-cda9-7b55-ad29237aaef3",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4080",
+            "name": "Hazelnut Syrup",
+            "label": "Hazelnut Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741001",
+            "icon": "https://cdn.kopikenangan.com/public/e1e67078-e333-f6a1-5c16-f04e52594d7f",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4081",
+            "name": "Caramel Syrup",
+            "label": "Caramel Syrup",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741002",
+            "icon": "https://cdn.kopikenangan.com/public/e1901c8d-edd6-ba82-10ef-a7f35a3f5d54",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4082",
+            "name": "Salted Caramel Sauce",
+            "label": "Salted Caramel Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741003",
+            "icon": "https://cdn.kopikenangan.com/public/7d0e8125-a3b1-b6c3-988c-5660a1513e53",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4083",
+            "name": "Choco Sauce",
+            "label": "Choco Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741004",
+            "icon": "https://cdn.kopikenangan.com/public/5387f50b-b088-9798-c686-90fbfc99865a",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4084",
+            "name": "Butterscotch Sauce",
+            "label": "Butterscotch Sauce",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "579741005",
+            "icon": "https://cdn.kopikenangan.com/public/ff8c3dc9-7fd5-0478-fdcc-69cdc9605766",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          }
+        ]
+      },
+      {
+        "key": "2905",
+        "code": "2905",
+        "label": "Topping",
+        "name": "Topping",
+        "group": "Topping",
+        "type": "multi",
+        "only_one": false,
+        "mandatory": false,
+        "required": false,
+        "single": false,
+        "choices": [
+          {
+            "value": "4099",
+            "name": "Espresso Shot Kenangan Blend",
+            "label": "Espresso Shot Kenangan Blend",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930000",
+            "icon": "https://cdn.kopikenangan.com/public/2dc93124-65e4-8981-dac3-f5eece9aa493",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4100",
+            "name": "Espresso Shot Juwara Beans",
+            "label": "Espresso Shot Juwara Beans",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930001",
+            "icon": "https://cdn.kopikenangan.com/public/cdccaaf5-d451-29a2-c2ea-e32278f1e94c",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4101",
+            "name": "Golden Boba",
+            "label": "Golden Boba",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930002",
+            "icon": "https://cdn.kopikenangan.com/public/e8e22b76-6836-8e77-3e19-1114521d1fff",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4102",
+            "name": "Grass Jelly",
+            "label": "Grass Jelly",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930003",
+            "icon": "https://cdn.kopikenangan.com/public/b9f6fe17-c85d-31f9-83b0-3055df1dd154",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4103",
+            "name": "Oreo",
+            "label": "Oreo",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930004",
+            "icon": "https://cdn.kopikenangan.com/public/0970165f-80dc-fa27-9e7a-5505b473e5f4",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4104",
+            "name": "Whipped Cream Chocolate",
+            "label": "Whipped Cream Chocolate",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930005",
+            "icon": "https://cdn.kopikenangan.com/public/47df3da7-bc88-6dbe-80af-6fff1e0667b0",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4105",
+            "name": "Whipped Cream Vanilla",
+            "label": "Whipped Cream Vanilla",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930006",
+            "icon": "https://cdn.kopikenangan.com/public/ecc6be1e-28bb-6149-d899-468176f6a044",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4106",
+            "name": "Caramel Crumble",
+            "label": "Caramel Crumble",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930007",
+            "icon": "https://cdn.kopikenangan.com/public/5b92ca12-3d21-c2fd-bbf5-b1f584f14da3",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          },
+          {
+            "value": "4107",
+            "name": "Gula Aren",
+            "label": "Gula Aren",
+            "price": 6000,
+            "delta": 6000,
+            "sku": "223930008",
+            "icon": "https://cdn.kopikenangan.com/public/f72288eb-ea81-fdf4-e268-e45cb0aa9110",
+            "default": false,
+            "available": true,
+            "api_sold_out": false
+          }
+        ]
+      }
+    ],
+    "is_promo": false,
+    "original_price": null
+  },
+  {
+    "id": "31",
+    "slug_id": "2653593000",
+    "name": "Latte",
+    "description": "Espresso dengan susu steamed",
+    "image": "https://cdn.kopikenangan.com/public/7b33aac1-3e8a-f15d-bb58-158692adf173",
+    "price_display": "Rp23.000",
+    "price": 23000,
+    "category_id": "Menu0002",
+    "category_name": "Coffee",
+    "modal_url": "https://jasdorkopi.id/produk/2653593000/modal",
+    "options": [
+      {
+        "key": "temperature",
+        "label": "TEMPERATURE",
+        "choices": [
+          {
+            "value": "ice",
+            "label": "Ice",
+            "price": 0
+          },
+          {
+            "value": "hot",
+            "label": "Hot",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "key": "size",
+        "label": "SIZE",
+        "choices": [
+          {
+            "value": "regular",
+            "label": "Regular",
+            "price": 0
+          },
+          {
+            "value": "large",
+            "label": "Large",
+            "price": 8000
+          }
+        ]
+      },
+      {
+        "key": "milk_option",
+        "label": "PILIHAN SUSU",
+        "choices": [
+          {
+            "value": "milk",
+            "label": "Milk",
+            "price": 0
+          },
+          {
+            "value": "oatside",
+            "label": "Oatside",
+            "price": 3000
           }
         ]
       },
@@ -7814,16 +8157,16 @@ export const PRODUCTS_DATA: Product[] = [
     "original_price": null
   },
   {
-    "id": "64",
-    "slug_id": "2763964000",
-    "name": "Oatside Matcha Latte",
-    "description": "Perpaduan high quality matcha powder dan Oatside",
-    "image": "https://cdn.kopikenangan.com/public/d048cf0f-ed3f-8b76-26b0-75f651fe5dc7",
-    "price_display": "Rp26.000",
-    "price": 26000,
+    "id": "62",
+    "slug_id": "1458627000",
+    "name": "Oatside Kopi Kenangan Mantan",
+    "description": "Perpaduan espresso, Oatside dan gula aren asli Indonesia",
+    "image": "https://cdn.kopikenangan.com/public/c651acb8-3df7-7b75-45e2-f207926d863a",
+    "price_display": "Rp23.000",
+    "price": 23000,
     "category_id": "Menu0002",
     "category_name": "Coffee",
-    "modal_url": "https://jasdorkopi.id/produk/2763964000/modal",
+    "modal_url": "https://jasdorkopi.id/produk/1458627000/modal",
     "options": [
       {
         "key": "temperature",
@@ -7853,1294 +8196,7 @@ export const PRODUCTS_DATA: Product[] = [
           {
             "value": "large",
             "label": "Large",
-            "price": 7000
-          }
-        ]
-      },
-      {
-        "key": "sugar_level",
-        "label": "SUGAR LEVEL",
-        "choices": [
-          {
-            "value": "normal",
-            "label": "Normal Sugar",
-            "price": 0
-          },
-          {
-            "value": "less",
-            "label": "Less Sugar",
-            "price": 0
-          },
-          {
-            "value": "no",
-            "label": "No Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "ice_level",
-        "label": "ICE LEVEL",
-        "choices": [
-          {
-            "value": "normal",
-            "label": "Normal Ice",
-            "price": 0
-          },
-          {
-            "value": "less",
-            "label": "Less Ice",
-            "price": 0
-          },
-          {
-            "value": "no",
-            "label": "No Ice",
-            "price": 0
-          }
-        ]
-      }
-    ],
-    "addons": [
-      {
-        "key": "2936",
-        "code": "2936",
-        "label": "Syrup",
-        "name": "Syrup",
-        "group": "Syrup",
-        "type": "multi",
-        "only_one": false,
-        "mandatory": false,
-        "required": false,
-        "single": false,
-        "choices": [
-          {
-            "value": "4369",
-            "name": "Vanilla Syrup",
-            "label": "Vanilla Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "364799000",
-            "icon": "https://cdn.kopikenangan.com/public/1b00ca44-048c-6b85-e552-0dcad839514e",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4370",
-            "name": "Hazelnut Syrup",
-            "label": "Hazelnut Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "364799001",
-            "icon": "https://cdn.kopikenangan.com/public/fd25f71a-9bf8-4c1b-fab1-8d34143fed9d",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4371",
-            "name": "Caramel Syrup",
-            "label": "Caramel Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "364799002",
-            "icon": "https://cdn.kopikenangan.com/public/ad999618-a354-01a7-77f0-538b9b9eaa3a",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4372",
-            "name": "Salted Caramel Sauce",
-            "label": "Salted Caramel Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "364799003",
-            "icon": "https://cdn.kopikenangan.com/public/96643268-f56b-3774-8a88-bb1a51a8111d",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4373",
-            "name": "Choco Sauce",
-            "label": "Choco Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "364799004",
-            "icon": "https://cdn.kopikenangan.com/public/5dcdaa6e-8063-9e00-76d9-59214a38b50a",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4374",
-            "name": "Butterscotch Sauce",
-            "label": "Butterscotch Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "364799005",
-            "icon": "https://cdn.kopikenangan.com/public/24a9d6b6-3f6a-d184-5b34-c7e81564823f",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          }
-        ]
-      },
-      {
-        "key": "2937",
-        "code": "2937",
-        "label": "Topping",
-        "name": "Topping",
-        "group": "Topping",
-        "type": "multi",
-        "only_one": false,
-        "mandatory": false,
-        "required": false,
-        "single": false,
-        "choices": [
-          {
-            "value": "4389",
-            "name": "Espresso Shot Kenangan Blend",
-            "label": "Espresso Shot Kenangan Blend",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "614734000",
-            "icon": "https://cdn.kopikenangan.com/public/0200ca31-9cef-5898-f09f-725ff562b200",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4390",
-            "name": "Espresso Shot Juwara Beans",
-            "label": "Espresso Shot Juwara Beans",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "614734001",
-            "icon": "https://cdn.kopikenangan.com/public/2285575e-d4a0-55e9-b220-4156e1ca19f5",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4391",
-            "name": "Golden boba",
-            "label": "Golden boba",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "614734002",
-            "icon": "https://cdn.kopikenangan.com/public/3cdab28d-556c-3a6f-bb10-ef2e8f31b517",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4392",
-            "name": "Grass Jelly",
-            "label": "Grass Jelly",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "614734003",
-            "icon": "https://cdn.kopikenangan.com/public/067ad550-441d-b48e-e82b-540e86b320cf",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4393",
-            "name": "Oreo",
-            "label": "Oreo",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "614734004",
-            "icon": "https://cdn.kopikenangan.com/public/7cd602a1-7e87-bfc1-4944-6578ff5a6068",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4394",
-            "name": "Whipped Cream Chocolate",
-            "label": "Whipped Cream Chocolate",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "614734005",
-            "icon": "https://cdn.kopikenangan.com/public/ba909195-0b0e-70bb-889e-5477c700bb0f",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4395",
-            "name": "Whipped Cream Vanilla",
-            "label": "Whipped Cream Vanilla",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "614734006",
-            "icon": "https://cdn.kopikenangan.com/public/4340087b-6510-1fb3-d5d5-8645288814ec",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4396",
-            "name": "Caramel Crumble",
-            "label": "Caramel Crumble",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "614734007",
-            "icon": "https://cdn.kopikenangan.com/public/3ebccacd-79cc-837c-7e62-fa664191db89",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4400",
-            "name": "Gula Aren",
-            "label": "Gula Aren",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "614734011",
-            "icon": "https://cdn.kopikenangan.com/public/3be37b71-6101-674d-7dd0-39d7ae741252",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          }
-        ]
-      }
-    ],
-    "is_promo": false,
-    "original_price": null
-  },
-  {
-    "id": "13",
-    "slug_id": "1913244000",
-    "name": "Pistachio Aren Latte",
-    "description": "Perpaduan espresso, saus pistachio, gula aren asli Indonesia dan susu",
-    "image": "https://cdn.kopikenangan.com/public/392219eb-08e1-daf9-69d6-a12a8242e5be",
-    "price_display": "Rp20.000",
-    "price": 20000,
-    "category_id": "Menu0002",
-    "category_name": "Coffee",
-    "modal_url": "https://jasdorkopi.id/produk/1913244000/modal",
-    "options": [
-      {
-        "key": "temperature",
-        "label": "TEMPERATURE",
-        "choices": [
-          {
-            "value": "ice",
-            "label": "Ice",
-            "price": 0
-          },
-          {
-            "value": "hot",
-            "label": "Hot",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "size",
-        "label": "SIZE",
-        "choices": [
-          {
-            "value": "regular",
-            "label": "Regular",
-            "price": 0
-          },
-          {
-            "value": "large",
-            "label": "Large",
-            "price": 8000
-          }
-        ]
-      },
-      {
-        "key": "milk_option",
-        "label": "PILIHAN SUSU",
-        "choices": [
-          {
-            "value": "milk",
-            "label": "Milk",
-            "price": 0
-          },
-          {
-            "value": "oatside",
-            "label": "Oatside",
-            "price": 3000
-          }
-        ]
-      },
-      {
-        "key": "beans",
-        "label": "PILIHAN BIJI KOPI",
-        "choices": [
-          {
-            "value": "kenangan_blend",
-            "label": "Kenangan Blend",
-            "price": 0
-          },
-          {
-            "value": "juwara_beans",
-            "label": "Juwara Beans",
-            "price": 3000
-          }
-        ]
-      },
-      {
-        "key": "sugar_level",
-        "label": "SUGAR LEVEL",
-        "choices": [
-          {
-            "value": "normal",
-            "label": "Normal Sugar",
-            "price": 0
-          },
-          {
-            "value": "less",
-            "label": "Less Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "ice_level",
-        "label": "ICE LEVEL",
-        "choices": [
-          {
-            "value": "normal",
-            "label": "Normal Ice",
-            "price": 0
-          },
-          {
-            "value": "less",
-            "label": "Less Ice",
-            "price": 0
-          },
-          {
-            "value": "no",
-            "label": "No Ice",
-            "price": 0
-          }
-        ]
-      }
-    ],
-    "addons": [
-      {
-        "key": "2904",
-        "code": "2904",
-        "label": "Syrup",
-        "name": "Syrup",
-        "group": "Syrup",
-        "type": "multi",
-        "only_one": false,
-        "mandatory": false,
-        "required": false,
-        "single": false,
-        "choices": [
-          {
-            "value": "4079",
-            "name": "Vanilla Syrup",
-            "label": "Vanilla Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741000",
-            "icon": "https://cdn.kopikenangan.com/public/9cd1e244-71b6-cda9-7b55-ad29237aaef3",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4080",
-            "name": "Hazelnut Syrup",
-            "label": "Hazelnut Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741001",
-            "icon": "https://cdn.kopikenangan.com/public/e1e67078-e333-f6a1-5c16-f04e52594d7f",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4081",
-            "name": "Caramel Syrup",
-            "label": "Caramel Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741002",
-            "icon": "https://cdn.kopikenangan.com/public/e1901c8d-edd6-ba82-10ef-a7f35a3f5d54",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4082",
-            "name": "Salted Caramel Sauce",
-            "label": "Salted Caramel Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741003",
-            "icon": "https://cdn.kopikenangan.com/public/7d0e8125-a3b1-b6c3-988c-5660a1513e53",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4083",
-            "name": "Choco Sauce",
-            "label": "Choco Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741004",
-            "icon": "https://cdn.kopikenangan.com/public/5387f50b-b088-9798-c686-90fbfc99865a",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4084",
-            "name": "Butterscotch Sauce",
-            "label": "Butterscotch Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741005",
-            "icon": "https://cdn.kopikenangan.com/public/ff8c3dc9-7fd5-0478-fdcc-69cdc9605766",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          }
-        ]
-      },
-      {
-        "key": "2905",
-        "code": "2905",
-        "label": "Topping",
-        "name": "Topping",
-        "group": "Topping",
-        "type": "multi",
-        "only_one": false,
-        "mandatory": false,
-        "required": false,
-        "single": false,
-        "choices": [
-          {
-            "value": "4099",
-            "name": "Espresso Shot Kenangan Blend",
-            "label": "Espresso Shot Kenangan Blend",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930000",
-            "icon": "https://cdn.kopikenangan.com/public/2dc93124-65e4-8981-dac3-f5eece9aa493",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4100",
-            "name": "Espresso Shot Juwara Beans",
-            "label": "Espresso Shot Juwara Beans",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930001",
-            "icon": "https://cdn.kopikenangan.com/public/cdccaaf5-d451-29a2-c2ea-e32278f1e94c",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4101",
-            "name": "Golden Boba",
-            "label": "Golden Boba",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930002",
-            "icon": "https://cdn.kopikenangan.com/public/e8e22b76-6836-8e77-3e19-1114521d1fff",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4102",
-            "name": "Grass Jelly",
-            "label": "Grass Jelly",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930003",
-            "icon": "https://cdn.kopikenangan.com/public/b9f6fe17-c85d-31f9-83b0-3055df1dd154",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4103",
-            "name": "Oreo",
-            "label": "Oreo",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930004",
-            "icon": "https://cdn.kopikenangan.com/public/0970165f-80dc-fa27-9e7a-5505b473e5f4",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4104",
-            "name": "Whipped Cream Chocolate",
-            "label": "Whipped Cream Chocolate",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930005",
-            "icon": "https://cdn.kopikenangan.com/public/47df3da7-bc88-6dbe-80af-6fff1e0667b0",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4105",
-            "name": "Whipped Cream Vanilla",
-            "label": "Whipped Cream Vanilla",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930006",
-            "icon": "https://cdn.kopikenangan.com/public/ecc6be1e-28bb-6149-d899-468176f6a044",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4106",
-            "name": "Caramel Crumble",
-            "label": "Caramel Crumble",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930007",
-            "icon": "https://cdn.kopikenangan.com/public/5b92ca12-3d21-c2fd-bbf5-b1f584f14da3",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4107",
-            "name": "Gula Aren",
-            "label": "Gula Aren",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930008",
-            "icon": "https://cdn.kopikenangan.com/public/f72288eb-ea81-fdf4-e268-e45cb0aa9110",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          }
-        ]
-      }
-    ],
-    "is_promo": false,
-    "original_price": null
-  },
-  {
-    "id": "25",
-    "slug_id": "9602810000",
-    "name": "Spanish Latte",
-    "description": "Perpaduan espresso, susu dan susu kental manis",
-    "image": "https://cdn.kopikenangan.com/public/e3aa23b8-278d-54a0-0769-0de6e82b4d60",
-    "price_display": "Rp20.000",
-    "price": 20000,
-    "category_id": "Menu0002",
-    "category_name": "Coffee",
-    "modal_url": "https://jasdorkopi.id/produk/9602810000/modal",
-    "options": [
-      {
-        "key": "temperature",
-        "label": "TEMPERATURE",
-        "choices": [
-          {
-            "value": "ice",
-            "label": "Ice",
-            "price": 0
-          },
-          {
-            "value": "hot",
-            "label": "Hot",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "size",
-        "label": "SIZE",
-        "choices": [
-          {
-            "value": "regular",
-            "label": "Regular",
-            "price": 0
-          },
-          {
-            "value": "large",
-            "label": "Large",
-            "price": 8000
-          }
-        ]
-      },
-      {
-        "key": "milk_option",
-        "label": "PILIHAN SUSU",
-        "choices": [
-          {
-            "value": "milk",
-            "label": "Milk",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "beans",
-        "label": "PILIHAN BIJI KOPI",
-        "choices": [
-          {
-            "value": "kenangan_blend",
-            "label": "Kenangan Blend",
-            "price": 0
-          },
-          {
-            "value": "juwara_beans",
-            "label": "Juwara Beans",
-            "price": 3000
-          }
-        ]
-      },
-      {
-        "key": "sugar_level",
-        "label": "SUGAR LEVEL",
-        "choices": [
-          {
-            "value": "normal",
-            "label": "Normal Sugar",
-            "price": 0
-          },
-          {
-            "value": "less",
-            "label": "Less Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "ice_level",
-        "label": "ICE LEVEL",
-        "choices": [
-          {
-            "value": "normal",
-            "label": "Normal Ice",
-            "price": 0
-          },
-          {
-            "value": "less",
-            "label": "Less Ice",
-            "price": 0
-          },
-          {
-            "value": "no",
-            "label": "No Ice",
-            "price": 0
-          }
-        ]
-      }
-    ],
-    "addons": [
-      {
-        "key": "2904",
-        "code": "2904",
-        "label": "Syrup",
-        "name": "Syrup",
-        "group": "Syrup",
-        "type": "multi",
-        "only_one": false,
-        "mandatory": false,
-        "required": false,
-        "single": false,
-        "choices": [
-          {
-            "value": "4079",
-            "name": "Vanilla Syrup",
-            "label": "Vanilla Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741000",
-            "icon": "https://cdn.kopikenangan.com/public/9cd1e244-71b6-cda9-7b55-ad29237aaef3",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4080",
-            "name": "Hazelnut Syrup",
-            "label": "Hazelnut Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741001",
-            "icon": "https://cdn.kopikenangan.com/public/e1e67078-e333-f6a1-5c16-f04e52594d7f",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4081",
-            "name": "Caramel Syrup",
-            "label": "Caramel Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741002",
-            "icon": "https://cdn.kopikenangan.com/public/e1901c8d-edd6-ba82-10ef-a7f35a3f5d54",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4082",
-            "name": "Salted Caramel Sauce",
-            "label": "Salted Caramel Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741003",
-            "icon": "https://cdn.kopikenangan.com/public/7d0e8125-a3b1-b6c3-988c-5660a1513e53",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4083",
-            "name": "Choco Sauce",
-            "label": "Choco Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741004",
-            "icon": "https://cdn.kopikenangan.com/public/5387f50b-b088-9798-c686-90fbfc99865a",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4084",
-            "name": "Butterscotch Sauce",
-            "label": "Butterscotch Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741005",
-            "icon": "https://cdn.kopikenangan.com/public/ff8c3dc9-7fd5-0478-fdcc-69cdc9605766",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          }
-        ]
-      },
-      {
-        "key": "2905",
-        "code": "2905",
-        "label": "Topping",
-        "name": "Topping",
-        "group": "Topping",
-        "type": "multi",
-        "only_one": false,
-        "mandatory": false,
-        "required": false,
-        "single": false,
-        "choices": [
-          {
-            "value": "4099",
-            "name": "Espresso Shot Kenangan Blend",
-            "label": "Espresso Shot Kenangan Blend",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930000",
-            "icon": "https://cdn.kopikenangan.com/public/2dc93124-65e4-8981-dac3-f5eece9aa493",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4100",
-            "name": "Espresso Shot Juwara Beans",
-            "label": "Espresso Shot Juwara Beans",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930001",
-            "icon": "https://cdn.kopikenangan.com/public/cdccaaf5-d451-29a2-c2ea-e32278f1e94c",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4101",
-            "name": "Golden Boba",
-            "label": "Golden Boba",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930002",
-            "icon": "https://cdn.kopikenangan.com/public/e8e22b76-6836-8e77-3e19-1114521d1fff",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4102",
-            "name": "Grass Jelly",
-            "label": "Grass Jelly",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930003",
-            "icon": "https://cdn.kopikenangan.com/public/b9f6fe17-c85d-31f9-83b0-3055df1dd154",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4103",
-            "name": "Oreo",
-            "label": "Oreo",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930004",
-            "icon": "https://cdn.kopikenangan.com/public/0970165f-80dc-fa27-9e7a-5505b473e5f4",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4104",
-            "name": "Whipped Cream Chocolate",
-            "label": "Whipped Cream Chocolate",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930005",
-            "icon": "https://cdn.kopikenangan.com/public/47df3da7-bc88-6dbe-80af-6fff1e0667b0",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4105",
-            "name": "Whipped Cream Vanilla",
-            "label": "Whipped Cream Vanilla",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930006",
-            "icon": "https://cdn.kopikenangan.com/public/ecc6be1e-28bb-6149-d899-468176f6a044",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4106",
-            "name": "Caramel Crumble",
-            "label": "Caramel Crumble",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930007",
-            "icon": "https://cdn.kopikenangan.com/public/5b92ca12-3d21-c2fd-bbf5-b1f584f14da3",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4107",
-            "name": "Gula Aren",
-            "label": "Gula Aren",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930008",
-            "icon": "https://cdn.kopikenangan.com/public/f72288eb-ea81-fdf4-e268-e45cb0aa9110",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          }
-        ]
-      }
-    ],
-    "is_promo": false,
-    "original_price": null
-  },
-  {
-    "id": "1483",
-    "slug_id": "7245645000",
-    "name": "Taro Cloud Latte",
-    "description": "Espresso, milk, hazelnut syrup and taro macchiato cream",
-    "image": "https://cdn.kopikenangan.com/ID/release/pub/kk-api-management/product/73af63fc-8f5c-48c0-aece-da0307e77af8?",
-    "price_display": "Rp25.000",
-    "price": 25000,
-    "category_id": "Menu0002",
-    "category_name": "Coffee",
-    "modal_url": "https://jasdorkopi.id/produk/7245645000/modal",
-    "options": [
-      {
-        "key": "temperature",
-        "label": "TEMPERATURE",
-        "choices": [
-          {
-            "value": "ice",
-            "label": "Ice",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "size",
-        "label": "SIZE",
-        "choices": [
-          {
-            "value": "regular",
-            "label": "Regular",
-            "price": 0
-          },
-          {
-            "value": "large",
-            "label": "Large",
-            "price": 8000
-          }
-        ]
-      },
-      {
-        "key": "milk_option",
-        "label": "PILIHAN SUSU",
-        "choices": [
-          {
-            "value": "milk",
-            "label": "Milk",
-            "price": 0
-          },
-          {
-            "value": "oatside",
-            "label": "Oatside",
-            "price": 3000
-          }
-        ]
-      },
-      {
-        "key": "beans",
-        "label": "PILIHAN BIJI KOPI",
-        "choices": [
-          {
-            "value": "kenangan_blend",
-            "label": "Kenangan Blend",
-            "price": 0
-          },
-          {
-            "value": "juwara_beans",
-            "label": "Juwara Beans",
-            "price": 3000
-          }
-        ]
-      },
-      {
-        "key": "sugar_level",
-        "label": "SUGAR LEVEL",
-        "choices": [
-          {
-            "value": "normal",
-            "label": "Normal Sugar",
-            "price": 0
-          },
-          {
-            "value": "less",
-            "label": "Less Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "ice_level",
-        "label": "ICE LEVEL",
-        "choices": [
-          {
-            "value": "normal",
-            "label": "Normal Ice",
-            "price": 0
-          },
-          {
-            "value": "less",
-            "label": "Less Ice",
-            "price": 0
-          },
-          {
-            "value": "no",
-            "label": "No Ice",
-            "price": 0
-          }
-        ]
-      }
-    ],
-    "addons": [
-      {
-        "key": "2904",
-        "code": "2904",
-        "label": "Syrup",
-        "name": "Syrup",
-        "group": "Syrup",
-        "type": "multi",
-        "only_one": false,
-        "mandatory": false,
-        "required": false,
-        "single": false,
-        "choices": [
-          {
-            "value": "4079",
-            "name": "Vanilla Syrup",
-            "label": "Vanilla Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741000",
-            "icon": "https://cdn.kopikenangan.com/public/9cd1e244-71b6-cda9-7b55-ad29237aaef3",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4080",
-            "name": "Hazelnut Syrup",
-            "label": "Hazelnut Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741001",
-            "icon": "https://cdn.kopikenangan.com/public/e1e67078-e333-f6a1-5c16-f04e52594d7f",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4081",
-            "name": "Caramel Syrup",
-            "label": "Caramel Syrup",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741002",
-            "icon": "https://cdn.kopikenangan.com/public/e1901c8d-edd6-ba82-10ef-a7f35a3f5d54",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4082",
-            "name": "Salted Caramel Sauce",
-            "label": "Salted Caramel Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741003",
-            "icon": "https://cdn.kopikenangan.com/public/7d0e8125-a3b1-b6c3-988c-5660a1513e53",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4083",
-            "name": "Choco Sauce",
-            "label": "Choco Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741004",
-            "icon": "https://cdn.kopikenangan.com/public/5387f50b-b088-9798-c686-90fbfc99865a",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4084",
-            "name": "Butterscotch Sauce",
-            "label": "Butterscotch Sauce",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "579741005",
-            "icon": "https://cdn.kopikenangan.com/public/ff8c3dc9-7fd5-0478-fdcc-69cdc9605766",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          }
-        ]
-      },
-      {
-        "key": "2905",
-        "code": "2905",
-        "label": "Topping",
-        "name": "Topping",
-        "group": "Topping",
-        "type": "multi",
-        "only_one": false,
-        "mandatory": false,
-        "required": false,
-        "single": false,
-        "choices": [
-          {
-            "value": "4099",
-            "name": "Espresso Shot Kenangan Blend",
-            "label": "Espresso Shot Kenangan Blend",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930000",
-            "icon": "https://cdn.kopikenangan.com/public/2dc93124-65e4-8981-dac3-f5eece9aa493",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4100",
-            "name": "Espresso Shot Juwara Beans",
-            "label": "Espresso Shot Juwara Beans",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930001",
-            "icon": "https://cdn.kopikenangan.com/public/cdccaaf5-d451-29a2-c2ea-e32278f1e94c",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4101",
-            "name": "Golden Boba",
-            "label": "Golden Boba",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930002",
-            "icon": "https://cdn.kopikenangan.com/public/e8e22b76-6836-8e77-3e19-1114521d1fff",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4102",
-            "name": "Grass Jelly",
-            "label": "Grass Jelly",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930003",
-            "icon": "https://cdn.kopikenangan.com/public/b9f6fe17-c85d-31f9-83b0-3055df1dd154",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4103",
-            "name": "Oreo",
-            "label": "Oreo",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930004",
-            "icon": "https://cdn.kopikenangan.com/public/0970165f-80dc-fa27-9e7a-5505b473e5f4",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4104",
-            "name": "Whipped Cream Chocolate",
-            "label": "Whipped Cream Chocolate",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930005",
-            "icon": "https://cdn.kopikenangan.com/public/47df3da7-bc88-6dbe-80af-6fff1e0667b0",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4105",
-            "name": "Whipped Cream Vanilla",
-            "label": "Whipped Cream Vanilla",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930006",
-            "icon": "https://cdn.kopikenangan.com/public/ecc6be1e-28bb-6149-d899-468176f6a044",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4106",
-            "name": "Caramel Crumble",
-            "label": "Caramel Crumble",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930007",
-            "icon": "https://cdn.kopikenangan.com/public/5b92ca12-3d21-c2fd-bbf5-b1f584f14da3",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          },
-          {
-            "value": "4107",
-            "name": "Gula Aren",
-            "label": "Gula Aren",
-            "price": 6000,
-            "delta": 6000,
-            "sku": "223930008",
-            "icon": "https://cdn.kopikenangan.com/public/f72288eb-ea81-fdf4-e268-e45cb0aa9110",
-            "default": false,
-            "available": true,
-            "api_sold_out": false
-          }
-        ]
-      }
-    ],
-    "is_promo": false,
-    "original_price": null
-  },
-  {
-    "id": "23",
-    "slug_id": "9903149000",
-    "name": "Vanilla Latte",
-    "description": "Perpaduan espresso, susu dan sirup vanilla",
-    "image": "https://cdn.kopikenangan.com/public/6831574a-3d7f-d543-9a0c-bd68e7dcb54a",
-    "price_display": "Rp27.000",
-    "price": 27000,
-    "category_id": "Menu0002",
-    "category_name": "Coffee",
-    "modal_url": "https://jasdorkopi.id/produk/9903149000/modal",
-    "options": [
-      {
-        "key": "temperature",
-        "label": "TEMPERATURE",
-        "choices": [
-          {
-            "value": "ice",
-            "label": "Ice",
-            "price": 0
-          },
-          {
-            "value": "hot",
-            "label": "Hot",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "size",
-        "label": "SIZE",
-        "choices": [
-          {
-            "value": "regular",
-            "label": "Regular",
-            "price": 0
-          },
-          {
-            "value": "large",
-            "label": "Large",
-            "price": 8000
-          }
-        ]
-      },
-      {
-        "key": "milk_option",
-        "label": "PILIHAN SUSU",
-        "choices": [
-          {
-            "value": "milk",
-            "label": "Milk",
-            "price": 0
-          },
-          {
-            "value": "oatside",
-            "label": "Oatside",
-            "price": 3000
+            "price": 6000
           }
         ]
       },
