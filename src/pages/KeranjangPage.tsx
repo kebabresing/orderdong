@@ -10,7 +10,6 @@ import {
   GlassDialogTitle
 } from '@/components/liquid-glass/glass-dialog';
 import { GlassInput } from '@/components/liquid-glass/glass-input';
-import { GlassSlideToConfirm } from '@/components/liquid-glass/glass-slide-to-confirm';
 import { GlassTabs } from '@/components/liquid-glass/glass-tabs';
 import { toast } from '@/components/liquid-glass/glass-toast';
 import { Outlet, CartItem } from '../types';
@@ -206,34 +205,6 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
   const handleOrder = () => {
     if (!validateBeforeCheckout()) return;
     setShowConfirmModal(true);
-  };
-
-  const handleSlideConfirmWhatsApp = () => {
-    if (!validateBeforeCheckout()) {
-      setShowConfirmModal(false);
-      throw new Error('Validasi checkout gagal');
-    }
-    const waUrl = generateWhatsAppOrderUrl();
-    const isMobile =
-      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
-      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-    toast.success('Membuka WhatsApp...', {
-      description: `${currentOutlet?.name || 'Outlet'} · ${formatRupiah(grandTotal)}`
-    });
-
-    if (isMobile) {
-      // Navigasi langsung ke Universal Link wa.me agar tidak pernah kena blokir pop-up di HP (iOS Safari / Chrome)
-      window.location.assign(waUrl);
-      return;
-    }
-
-    // Desktop: buka tab baru secara sinkron di dalam user gesture, fallback ke navigasi langsung
-    const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
-    if (!popup) {
-      window.location.assign(waUrl);
-    }
-    setTimeout(() => setShowConfirmModal(false), 900);
   };
 
   const handleConfirmClearCart = () => {
@@ -790,18 +761,31 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                 </div>
               </div>
 
-              {/* iPhone-style Liquid Glass Slide to Confirm WhatsApp */}
-              <GlassSlideToConfirm
-                size="md"
-                fillClassName="bg-[#1659b7] text-white"
-                pendingLabel="Membuka WA..."
-                successLabel="Terkirim ke WA"
-                errorLabel="Gagal, geser ulang"
-                resetAfter={3200}
-                onConfirm={handleSlideConfirmWhatsApp}
+              {/* Direct Native <a href="https://wa.me/..."> wrapped in Liquid Glass Button — 100% immune to mobile pop-up blockers */}
+              <GlassButton
+                asChild
+                size="lg"
+                material="tinted"
+                icon={<ArrowRight />}
+                className="w-full bg-[#1659b7] text-white font-extrabold"
               >
-                Geser untuk kirim ke WA
-              </GlassSlideToConfirm>
+                <a
+                  href={generateWhatsAppOrderUrl()}
+                  onClick={(e) => {
+                    if (!validateBeforeCheckout()) {
+                      e.preventDefault();
+                      setShowConfirmModal(false);
+                      return;
+                    }
+                    toast.success('Membuka WhatsApp...', {
+                      description: `${currentOutlet?.name || 'Outlet'} · ${formatRupiah(grandTotal)}`
+                    });
+                    setTimeout(() => setShowConfirmModal(false), 300);
+                  }}
+                >
+                  Kirim Pesanan ke WA
+                </a>
+              </GlassButton>
 
               <GlassDialogFooter>
                 <GlassDialogClose>Cek Lagi</GlassDialogClose>
