@@ -111,7 +111,7 @@ export const LoyaltyPage: React.FC = () => {
   };
 
   return (
-    <main className="shop-shell mx-auto px-4 py-5 pb-28">
+    <main className="max-w-2xl mx-auto px-4 sm:px-6 py-5 pb-24">
       {/* Header */}
       <div className="mb-6">
         <h1 className="text-2xl font-extrabold text-[#1A1614] tracking-tight">

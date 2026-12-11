@@ -53,9 +53,10 @@ export const ModalWrapper: React.FC<ModalWrapperProps> = ({
         onClick={onClose}
       />
 
-      {/* Sheet / Modal Container (centered to 440px mobile column) */}
+      {/* Responsive Sheet / Modal Container */}
       <div
-        className={`relative w-full max-w-[440px] bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col z-10 ${maxHeight}`}
+        className={`relative w-full max-w-full sm:max-w-[480px] bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col z-10 ${maxHeight}`}
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
         {showHandle && (
           <div className="flex justify-center pt-3 pb-1 cursor-grab">

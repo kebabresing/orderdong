@@ -202,7 +202,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* Sticky Liquid Glass Header (lightweight CSS controls + hero WebGL2 GlassTabs) */}
       <header className="sticky top-0 z-40 ios-glass-header">
         {/* Row 1: Compact 40px Top Bar */}
-        <div className="px-3.5 pt-2.5 pb-1.5 flex items-center gap-2">
+        <div className="px-3.5 sm:px-5 lg:px-6 pt-2.5 pb-1.5 flex items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={onOpenMenu}
@@ -216,7 +216,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={onSwitchOutlet}
-            className="flex-1 min-w-0 h-10 rounded-full ios-glass-pill pl-3.5 pr-2.5 flex items-center justify-between gap-2 text-left active:scale-[0.98] transition cursor-pointer"
+            className="flex-1 min-w-0 md:max-w-[440px] h-10 rounded-full ios-glass-pill pl-3.5 pr-2.5 flex items-center justify-between gap-2 text-left active:scale-[0.98] transition cursor-pointer"
           >
             <div className="min-w-0 flex-1">
               <p className="text-[12.5px] font-extrabold text-[#1d1d1f] truncate leading-tight tracking-[-0.01em]">
@@ -228,6 +228,8 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
             <ChevronDown className="w-4 h-4 text-[#1659b7] shrink-0" />
           </button>
+
+          <div className="hidden md:flex flex-1" />
 
           <div className="h-10 rounded-full ios-glass-pill px-1 flex items-center gap-0.5 shrink-0">
             <button
@@ -254,58 +256,61 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
 
-        {/* Row 2: Hero WebGL2 Liquid Glass Category Tabs */}
-        <div className="px-3.5 py-1 overflow-x-auto no-scrollbar">
-          <GlassTabs
-            aria-label="Kategori Menu"
-            size="sm"
-            value={activeCategory}
-            onValueChange={handleCategoryClick}
-            options={categoryTabOptions}
-            className="w-max"
-          />
-        </div>
-
-        {/* Row 3: Fast Search Capsule + Info Fee & WiFi */}
-        <div className="px-3.5 pt-1 pb-2.5 flex items-center gap-2">
-          <div className="relative flex-1 flex items-center rounded-full ios-glass-search transition">
-            <Search className="w-3.5 h-3.5 text-[#8e8e93] absolute left-3.5 pointer-events-none" />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari menu..."
-              className="w-full h-10 pl-9 pr-8 bg-transparent rounded-full text-[13px] font-medium text-[#1d1d1f] placeholder-[#8e8e93] focus:outline-none"
+        {/* Row 2 & Row 3: Stacked on mobile, side-by-side on desktop */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between md:gap-4 px-3.5 sm:px-5 lg:px-6 pb-2.5 pt-1 gap-2">
+          {/* Category Tabs */}
+          <div className="overflow-x-auto no-scrollbar -mx-3.5 px-3.5 md:mx-0 md:px-0">
+            <GlassTabs
+              aria-label="Kategori Menu"
+              size="sm"
+              value={activeCategory}
+              onValueChange={handleCategoryClick}
+              options={categoryTabOptions}
+              className="w-max"
             />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                aria-label="Hapus pencarian"
-                className="absolute right-2.5 w-5 h-5 rounded-full bg-black/10 hover:bg-black/20 text-[#1d1d1f] text-[10px] font-bold flex items-center justify-center cursor-pointer transition"
-              >
-                ✕
-              </button>
-            )}
           </div>
 
-          <button
-            type="button"
-            onClick={onOpenFee}
-            className="h-10 px-3.5 rounded-full border border-[#bcd3f0] bg-[#eff5fd] hover:bg-[#e1edfc] text-[12px] font-extrabold text-[#1659b7] whitespace-nowrap shrink-0 active:scale-95 transition cursor-pointer"
-          >
-            Info Fee
-          </button>
+          {/* Search Capsule + Info Fee & WiFi */}
+          <div className="flex items-center gap-2 md:w-[380px] lg:w-[420px] shrink-0">
+            <div className="relative flex-1 flex items-center rounded-full ios-glass-search transition">
+              <Search className="w-3.5 h-3.5 text-[#8e8e93] absolute left-3.5 pointer-events-none" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Cari menu..."
+                className="w-full h-10 pl-9 pr-8 bg-transparent rounded-full text-[13px] font-medium text-[#1d1d1f] placeholder-[#8e8e93] focus:outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Hapus pencarian"
+                  className="absolute right-2.5 w-5 h-5 rounded-full bg-black/10 hover:bg-black/20 text-[#1d1d1f] text-[10px] font-bold flex items-center justify-center cursor-pointer transition"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
 
-          <button
-            type="button"
-            onClick={onOpenWifi}
-            aria-label="Password WiFi"
-            title="Password WiFi"
-            className="w-10 h-10 rounded-full ios-glass-pill text-[#1d1d1f] flex items-center justify-center shrink-0 active:scale-95 transition cursor-pointer"
-          >
-            <Wifi className="w-4 h-4" />
-          </button>
+            <button
+              type="button"
+              onClick={onOpenFee}
+              className="h-10 px-3.5 rounded-full border border-[#bcd3f0] bg-[#eff5fd] hover:bg-[#e1edfc] text-[12px] font-extrabold text-[#1659b7] whitespace-nowrap shrink-0 active:scale-95 transition cursor-pointer"
+            >
+              Info Fee
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenWifi}
+              aria-label="Password WiFi"
+              title="Password WiFi"
+              className="w-10 h-10 rounded-full ios-glass-pill text-[#1d1d1f] flex items-center justify-center shrink-0 active:scale-95 transition cursor-pointer"
+            >
+              <Wifi className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -333,16 +338,16 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       )}
 
-      {/* Main Product Catalog */}
-      <main className={`px-3.5 pt-3 flex-1 ${totalItems > 0 ? 'pb-28' : 'pb-10'}`}>
+      {/* Main Product Catalog (2 cols mobile -> 3 sm -> 4 md -> 5 lg) */}
+      <main className={`px-3.5 sm:px-5 lg:px-6 pt-4 flex-1 ${totalItems > 0 ? 'pb-28' : 'pb-12'}`}>
         {groupedProducts ? (
-          <div className="space-y-8">
+          <div className="space-y-8 sm:space-y-10">
             {groupedProducts.map((group) => (
               <section key={group.id} id={`cat-${group.id}`} className="catalog-section">
-                <h2 className="text-[21px] font-extrabold leading-tight text-[#1f1f1f] mb-4">
+                <h2 className="text-[20px] sm:text-[22px] font-extrabold leading-tight text-[#1f1f1f] mb-4">
                   {group.name}
                 </h2>
-                <div className="grid grid-cols-2 gap-x-4 gap-y-6">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-3.5 gap-y-5 sm:gap-x-5 sm:gap-y-7">
                   {group.items.map((product) => renderProductCard(product))}
                 </div>
               </section>
@@ -364,11 +369,11 @@ export const HomePage: React.FC<HomePageProps> = ({
             ) : (
               <div>
                 {!searchQuery && activeCategory !== 'all' && (
-                  <h2 className="text-[21px] font-extrabold leading-tight text-[#1f1f1f] mb-4">
+                  <h2 className="text-[20px] sm:text-[22px] font-extrabold leading-tight text-[#1f1f1f] mb-4">
                     {categories.find((c) => c.id === activeCategory)?.name || 'Menu'}
                   </h2>
                 )}
-                <div className="grid grid-cols-2 gap-x-4 gap-y-6">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-3.5 gap-y-5 sm:gap-x-5 sm:gap-y-7">
                   {filteredProducts.map((product) => renderProductCard(product))}
                 </div>
               </div>
@@ -377,9 +382,12 @@ export const HomePage: React.FC<HomePageProps> = ({
         )}
       </main>
 
-      {/* Floating Bottom Cart Bar (WebGL2 Liquid Glass Royal Blue Capsule) */}
+      {/* Floating Bottom Cart Bar (WebGL2 Liquid Glass Royal Blue Capsule, safe-area aware) */}
       {totalItems > 0 && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[416px] z-40">
+        <div
+          className="fixed left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[440px] md:max-w-[500px] z-40"
+          style={{ bottom: 'max(16px, env(safe-area-inset-bottom))' }}
+        >
           <GlassButton
             size="xl"
             material="tinted"

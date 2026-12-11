@@ -101,7 +101,10 @@ export const OutletDetailModal: React.FC<OutletDetailModalProps> = ({
       />
 
       {/* Liquid Glass Modal Card */}
-      <div className="relative w-full max-w-[440px] rounded-t-[28px] sm:rounded-[28px] ios-glass-modal overflow-hidden flex flex-col z-10 max-h-[88vh] animate-orderdong-pop">
+      <div
+        className="relative w-full max-w-full sm:max-w-[480px] rounded-t-[28px] sm:rounded-[28px] ios-glass-modal overflow-hidden flex flex-col z-10 max-h-[88vh] animate-orderdong-pop"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      >
         {/* Mobile Handle */}
         <div className="flex justify-center pt-3 pb-1 sm:hidden">
           <div className="w-10 h-1.5 bg-black/15 rounded-full" />

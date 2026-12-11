@@ -271,7 +271,10 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
         </main>
       ) : (
         <>
-          <main className="flex-1 px-4 pt-4 pb-32 space-y-5">
+          <main className="flex-1 px-4 sm:px-6 pt-4 pb-32 lg:pb-12">
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] gap-5 lg:gap-6 items-start">
+              {/* Left Column: Outlet & Cart Items */}
+              <div className="space-y-5 min-w-0">
             {/* Outlet Summary Card */}
             {currentOutlet ? (
               <div className="rounded-[10px] border border-[#ececec] bg-white px-4 py-3.5 shadow-[0_4px_16px_rgba(15,23,42,0.08)] flex items-center justify-between gap-3">
@@ -420,8 +423,11 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                 );
               })}
             </div>
+              </div>
 
-            {/* Required Customer Name Card */}
+              {/* Right Column (Sticky on Desktop): Name, Checkout Time, Price Summary & Desktop CTA */}
+              <div className="space-y-5 lg:sticky lg:top-20 min-w-0">
+                {/* Required Customer Name Card */}
             <div
               className={`rounded-[10px] border bg-white p-4 shadow-[0_4px_16px_rgba(15,23,42,0.08)] transition ${
                 nameError ? 'border-[#bf1926] ring-2 ring-[#bf1926]/15' : 'border-[#ececec]'
@@ -609,11 +615,47 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                 </button>
                 <span className="font-bold text-[#1f1f1f]">{formatRupiah(fee)}</span>
               </div>
+
+              {/* Desktop Checkout Summary & CTA inside sticky right column */}
+              <div className="hidden lg:block pt-3 mt-2 border-t border-dashed border-[#e5e5e5] space-y-3">
+                <div className="flex items-baseline justify-between">
+                  <div>
+                    <span className="block text-[12px] font-bold text-[#555555]">Total Bayar</span>
+                    {discount - fee > 0 && (
+                      <span className="block text-[11px] font-extrabold text-[#047857] mt-0.5">
+                        Hemat {formatRupiah(discount - fee)}
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-right">
+                    <span className="block text-[19px] font-extrabold text-[#1659b7] leading-none">
+                      {formatRupiah(grandTotal)}
+                    </span>
+                    <span className="block text-[11.5px] font-bold text-[#9b9b9b] line-through mt-1">
+                      {formatRupiah(subtotal)}
+                    </span>
+                  </div>
+                </div>
+                <GlassButton
+                  size="lg"
+                  material="tinted"
+                  onClick={handleOrder}
+                  icon={<ArrowRight />}
+                  className="w-full bg-[#1659b7] text-white font-extrabold"
+                >
+                  Pesan Sekarang
+                </GlassButton>
+              </div>
+            </div>
+              </div>
             </div>
           </main>
 
-          {/* Sticky Checkout Footer (Exact Flappyyu Style) */}
-          <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white border-t border-[#ececec] px-4 py-3 flex items-center justify-between gap-3 z-40 shadow-[0_-4px_14px_rgba(0,0,0,0.05)]">
+          {/* Sticky Checkout Footer (Mobile & Tablet only; hidden on lg where right sidebar has CTA) */}
+          <div
+            className="lg:hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full sm:max-w-[680px] md:max-w-[920px] bg-white border-t border-[#ececec] px-4 sm:px-6 pt-3 flex items-center justify-between gap-3 z-40 shadow-[0_-4px_14px_rgba(0,0,0,0.05)]"
+            style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}
+          >
             <div className="min-w-0">
               <span className="block text-[11px] font-semibold text-[#867e80] leading-tight">
                 Total

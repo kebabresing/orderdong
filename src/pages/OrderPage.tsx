@@ -47,7 +47,7 @@ export const OrderPage: React.FC<OrderPageProps> = ({ onReorder, onGoHome }) => 
   };
 
   return (
-    <main className="px-4 py-5 pb-24 space-y-4">
+    <main className="px-4 sm:px-6 py-5 pb-24 space-y-4">
       <div className="flex items-center justify-between gap-2">
         <div>
           <h2 className="text-[17px] font-extrabold text-[#1f1f1f]">Riwayat Pesanan Kamu</h2>
@@ -88,7 +88,7 @@ export const OrderPage: React.FC<OrderPageProps> = ({ onReorder, onGoHome }) => 
           )}
         </div>
       ) : (
-        <div className="space-y-3.5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
           {orders.map((order) => {
             const totalQty = order.items.reduce((sum, i) => sum + i.quantity, 0);
             return (

@@ -199,7 +199,7 @@ export const PilihOutletPage: React.FC<PilihOutletPageProps> = ({
       </header>
 
       {/* Search + Geolocation Controls */}
-      <div className="px-4 pt-4 pb-3 border-b border-[#f0f0f0] bg-white space-y-3">
+      <div className="px-4 sm:px-6 pt-4 pb-3 border-b border-[#f0f0f0] bg-white space-y-3">
         {/* Liquid Glass Search Input with Auto Clear Droplet */}
         <GlassInput
           size="lg"
@@ -342,15 +342,16 @@ export const PilihOutletPage: React.FC<PilihOutletPageProps> = ({
         </div>
       )}
 
-      {/* Outlet Cards List (Flappyyu Elevated White Cards with Crimson Distance + Blue OPEN NOW) */}
-      <main className="p-4 space-y-4 flex-1 bg-white pb-12">
+      {/* Outlet Cards List (1 col mobile -> 2 cols tablet/desktop) */}
+      <main className="p-4 sm:p-6 flex-1 bg-white pb-12">
         {displayOutlets.length === 0 ? (
           <div className="text-center py-14">
             <p className="font-extrabold text-[15px] text-[#1f1f1f]">Outlet tidak ditemukan</p>
             <p className="text-[12px] text-[#867e80] mt-1">Coba gunakan kata kunci pencarian lain.</p>
           </div>
         ) : (
-          displayOutlets.map((outlet) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+            {displayOutlets.map((outlet) => {
             const isSelected = currentOutlet?.id === outlet.id;
             return (
               <div
@@ -441,7 +442,8 @@ export const PilihOutletPage: React.FC<PilihOutletPageProps> = ({
                 </div>
               </div>
             );
-          })
+          })}
+          </div>
         )}
       </main>
 

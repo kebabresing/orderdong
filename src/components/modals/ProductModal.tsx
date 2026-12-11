@@ -147,8 +147,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[2px]">
       <div className="fixed inset-0" onClick={onClose} />
 
-      {/* Centered Mobile-Column Product Detail Sheet (Flappyyu Style) */}
-      <div className="relative z-10 w-full max-w-[440px] h-full sm:h-[92vh] sm:rounded-2xl bg-white shadow-2xl overflow-hidden flex flex-col">
+      {/* Responsive Product Detail Sheet / Modal */}
+      <div className="relative z-10 w-full max-w-full sm:max-w-[480px] h-full sm:h-[90vh] sm:rounded-2xl bg-white shadow-2xl overflow-hidden flex flex-col">
         {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto">
           {/* Top Studio Gradient Hero Image + Lightweight Floating Back Button */}
@@ -371,8 +371,11 @@ export const ProductModal: React.FC<ProductModalProps> = ({
           </div>
         </div>
 
-        {/* Sticky Bottom Action Bar: 48px Row — Lightweight Stepper + Hero Liquid Glass "+ Keranjang" Action Button */}
-        <div className="px-4 py-3.5 border-t border-[#ececec] bg-white flex items-center justify-between gap-3 shrink-0 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+        {/* Sticky Bottom Action Bar: 48px Row — Safe-area aware */}
+        <div
+          className="px-4 pt-3.5 border-t border-[#ececec] bg-white flex items-center justify-between gap-3 shrink-0 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]"
+          style={{ paddingBottom: 'max(14px, env(safe-area-inset-bottom))' }}
+        >
           <div className="flex items-center border border-[#e5e5e5] rounded-full h-12 bg-white shrink-0">
             <button
               type="button"
