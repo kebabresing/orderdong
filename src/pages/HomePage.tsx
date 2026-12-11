@@ -326,7 +326,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {isRestArea && (
         <div className="mx-3.5 mt-2 rounded-2xl bg-[#eff5fd] border border-[#bcd3f0] px-3.5 py-2 flex items-center justify-between gap-2 text-[11px] text-[#1659b7]">
           <span className="font-bold leading-snug">
-            Outlet Rest Area aktif · Harga menyesuaikan tarif Rest Area (+Rp3.000) &amp; tersedia menu spesial Cheesecake!
+            Outlet Rest Area aktif · Harga otomatis menyesuaikan tarif Rest Area (+Rp3.000).
           </span>
         </div>
       )}

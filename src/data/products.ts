@@ -4,12 +4,12 @@ export const CATEGORIES_DATA = [
   {
     "id": "GRP_NEW_PRODUCT",
     "name": "Baru!",
-    "count": 7
+    "count": 10
   },
   {
     "id": "Menu0002",
     "name": "Coffee",
-    "count": 27
+    "count": 28
   },
   {
     "id": "Menu0003",
@@ -19,7 +19,7 @@ export const CATEGORIES_DATA = [
   {
     "id": "APPFRAPPESERIES",
     "name": "Kenangan Frappe",
-    "count": 5
+    "count": 7
   },
   {
     "id": "TOAST",
@@ -616,14 +616,13 @@ export const PRODUCTS_DATA: Product[] = [
     "product_id": "12681",
     "product_code": "8135202001",
     "name": "Creamy Cheesecake Latte",
-    "description": "Espresso khas Kopi Kenangan dipadukan susu segar dan krim cheesecake lembut (Khusus Rest Area)",
+    "description": "Espresso khas Kopi Kenangan dipadukan susu segar dan krim cheesecake lembut",
     "image": "/products/creamy-cheesecake-latte.png",
     "price_display": "Rp22.000",
     "price": 22000,
     "category_id": "Menu0002",
     "category_name": "Coffee",
     "is_promo": true,
-    "rest_area_only": true,
     "modal_url": "",
     "options": [
       {
@@ -16589,14 +16588,13 @@ export const PRODUCTS_DATA: Product[] = [
     "product_id": "12682",
     "product_code": "8135202002",
     "name": "Strawberry Cheesecake Frappe",
-    "description": "Ice blended cheesecake creamy dengan saus stroberi manis segar (Khusus Rest Area)",
+    "description": "Ice blended cheesecake creamy dengan saus stroberi manis segar",
     "image": "/products/strawberry-cheesecake-frappe.png",
     "price_display": "Rp26.000",
     "price": 26000,
     "category_id": "APPFRAPPESERIES",
     "category_name": "Kenangan Frappe",
     "is_promo": true,
-    "rest_area_only": true,
     "modal_url": "",
     "options": [
       {
@@ -16889,14 +16887,13 @@ export const PRODUCTS_DATA: Product[] = [
     "product_id": "12683",
     "product_code": "8135202003",
     "name": "Blueberry Cheesecake Frappe",
-    "description": "Ice blended cheesecake lembut dengan selai blueberry segar khas Kopi Kenangan (Khusus Rest Area)",
+    "description": "Ice blended cheesecake lembut dengan selai blueberry segar khas Kopi Kenangan",
     "image": "/products/blueberry-cheesecake-frappe.png",
     "price_display": "Rp26.000",
     "price": 26000,
     "category_id": "APPFRAPPESERIES",
     "category_name": "Kenangan Frappe",
     "is_promo": true,
-    "rest_area_only": true,
     "modal_url": "",
     "options": [
       {

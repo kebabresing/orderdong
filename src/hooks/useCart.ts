@@ -1,7 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
 import { CartItem, Outlet } from '../types';
 import { PRODUCTS_DATA } from '../data/products';
-import { isRestAreaOutlet, REST_AREA_SURCHARGE } from '../utils/outletPricing';
+import {
+  isProductAvailableAtOutlet,
+  isRestAreaOutlet,
+  REST_AREA_SURCHARGE
+} from '../utils/outletPricing';
 
 const CART_STORAGE_KEY = 'jasdor_cart';
 export const MAX_CART_ITEM_QTY = 50;
@@ -235,7 +239,7 @@ export function useCart() {
           next.push(item);
           continue;
         }
-        if (!isRestArea && catalogProduct.rest_area_only) {
+        if (!isProductAvailableAtOutlet(catalogProduct, outlet)) {
           changed = true;
           continue;
         }
