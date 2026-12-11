@@ -274,33 +274,34 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
 
-        {/* Row 2: Category Tabs (pure CSS so they never disappear on mobile GPUs) */}
-        <div
-          ref={tabsRef}
-          role="tablist"
-          aria-label="Kategori Menu"
-          className="px-3.5 py-1.5 overflow-x-auto no-scrollbar flex items-center gap-1.5"
-        >
-          {categoryTabOptions.map((tab) => {
-            const isActive = tab.value === activeCategory;
-            return (
-              <button
-                key={tab.value}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                data-active={isActive}
-                onClick={() => handleCategoryClick(tab.value)}
-                className={`h-8 px-3.5 rounded-full text-[12.5px] font-extrabold whitespace-nowrap shrink-0 transition active:scale-95 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1659b7]/40 ${
-                  isActive
-                    ? 'bg-[#1659b7] text-white shadow-sm'
-                    : 'bg-black/[0.05] text-[#555555] hover:bg-black/[0.08]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
+        {/* Row 2: CSS Liquid Glass Category Tabs (no WebGL, so they never disappear on mobile) */}
+        <div className="px-3.5 py-1.5">
+          <div
+            ref={tabsRef}
+            role="tablist"
+            aria-label="Kategori Menu"
+            className="glass-tab-track overflow-x-auto no-scrollbar flex items-center gap-1 p-1"
+            style={{ minHeight: 44 }}
+          >
+            {categoryTabOptions.map((tab) => {
+              const isActive = tab.value === activeCategory;
+              return (
+                <button
+                  key={tab.value}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  data-active={isActive}
+                  onClick={() => handleCategoryClick(tab.value)}
+                  className={`glass-tab h-9 px-4 rounded-full text-[12.5px] font-extrabold whitespace-nowrap shrink-0 active:scale-95 cursor-pointer focus:outline-none ${
+                    isActive ? 'glass-tab-active' : ''
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Row 3: Fast Search Capsule + Info Fee & WiFi */}
