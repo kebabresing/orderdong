@@ -170,8 +170,8 @@ export const KategoriPage: React.FC<KategoriPageProps> = ({
                         className={`w-10 h-10 rounded-xl ${meta.iconBg} text-[#6B4423] flex items-center justify-center shadow-xs group-hover:scale-110 transition-transform duration-200`}
                       >
                         <img
-                          src="https://jasdorkopi.id/storage/branding/01KYXYXERGVH7ZXQ1296QC3670.ico"
-                          alt="Icon"
+                          src="/logo.svg"
+                          alt="Orderdong"
                           className="w-7 h-7 object-contain drop-shadow-xs"
                         />
                       </div>

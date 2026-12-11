@@ -16,12 +16,15 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header className="sticky top-0 z-40 shop-header bg-[#FAF6F0]/95 backdrop-blur-md border-b border-[#EADFC8]/60 transition-colors">
       <div className="shop-shell mx-auto px-4 py-3">
         <div className="flex items-center justify-between gap-3">
-          <a href="#" onClick={(e) => { e.preventDefault(); window.location.hash = '#home'; }} className="flex items-center gap-2 min-w-0">
+          <a href="#" onClick={(e) => { e.preventDefault(); window.location.hash = '#home'; }} className="flex items-center gap-2.5 min-w-0">
             <img
-              src="https://jasdorkopi.id/storage/branding/01KYXYXERCTDM25S54PYRT9FWH.png"
-              alt="Jasdorkopi.id"
-              className="h-9 sm:h-10 w-auto object-contain max-w-[180px]"
+              src="/logo.svg"
+              alt="Orderdong"
+              className="w-9 h-9 rounded-[10px] object-contain shrink-0 shadow-xs"
             />
+            <span className="font-extrabold text-[19px] tracking-[-0.02em] text-[#1659b7] leading-none">
+              orderdong
+            </span>
           </a>
 
           <div className="flex items-center gap-2 shrink-0">

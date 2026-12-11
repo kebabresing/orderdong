@@ -140,12 +140,14 @@ export const MenuModal: React.FC<MenuModalProps> = ({
     <ModalWrapper
       isOpen={isOpen}
       onClose={onClose}
-      title="Menu Kopi Kenangan"
-      subtitle="Order hemat diskon 50%"
+      title="orderdong"
+      subtitle="Order Kopi Kenangan diskon 50%"
       icon={
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" />
-        </svg>
+        <img
+          src="/logo.svg"
+          alt="Orderdong"
+          className="w-7 h-7 rounded-[7px] object-contain"
+        />
       }
     >
       <div className="space-y-2 mb-4">
