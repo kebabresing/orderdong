@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
+import { toast } from '@/components/liquid-glass/glass-toast';
 import { ModalWrapper } from '../common/ModalWrapper';
 import { WIFI_PASSWORDS } from '../../data/wifi';
 import { APP_CONFIG } from '../../data/config';
@@ -32,6 +33,9 @@ export const WifiModal: React.FC<WifiModalProps> = ({ isOpen, onClose }) => {
   const handleCopy = async (password: string, isHeader = true, day?: number) => {
     const success = await copyToClipboard(password);
     if (success) {
+      toast.success('Password WiFi tersalin!', {
+        description: password
+      });
       if (isHeader) {
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);

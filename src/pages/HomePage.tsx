@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
-import { ArrowRight, ChevronDown, FileText, Menu, RefreshCw, Wifi } from 'lucide-react';
+import { ArrowRight, ChevronDown, FileText, Menu, RefreshCw, Search, Wifi } from 'lucide-react';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
+import { GlassInput } from '@/components/liquid-glass/glass-input';
 import {
   GlassButtonGroup,
   GlassButtonGroupItem,
@@ -263,34 +264,19 @@ export const HomePage: React.FC<HomePageProps> = ({
           />
         </div>
 
-        {/* Row 3: 40px Search Capsule + Liquid Glass Info Fee & WiFi */}
+        {/* Row 3: 40px Liquid Glass Search + Info Fee & WiFi */}
         <div className="px-3.5 pt-1 pb-2.5 flex items-center gap-2">
-          <div className="relative flex-1 flex items-center rounded-full ios-glass-search transition-all duration-200">
-            <svg
-              className="w-3.5 h-3.5 text-[#8e8e93] absolute left-3 pointer-events-none"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari menu..."
-              className="w-full h-10 pl-8 pr-8 bg-transparent rounded-full text-[13px] font-medium text-[#1d1d1f] placeholder-[#8e8e93] focus:outline-none"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                className="absolute right-2 w-4 h-4 rounded-full bg-[#8e8e93]/30 hover:bg-[#8e8e93]/50 text-[#1d1d1f] text-[9px] font-bold flex items-center justify-center cursor-pointer transition"
-              >
-                ✕
-              </button>
-            )}
-          </div>
+          <GlassInput
+            size="md"
+            material="tinted"
+            type="search"
+            value={searchQuery}
+            onValueChange={setSearchQuery}
+            placeholder="Cari menu..."
+            clearLabel="Hapus pencarian"
+            start={<Search />}
+            className="flex-1 min-w-0 border border-black/10 bg-white text-[#1d1d1f]"
+          />
 
           <GlassButton
             size="md"

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { ArrowLeft, LocateFixed, RotateCcw, Search } from 'lucide-react';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
+import { GlassInput } from '@/components/liquid-glass/glass-input';
 import { GlassTabs } from '@/components/liquid-glass/glass-tabs';
 import { Outlet } from '../types';
 import { OUTLETS_DATA } from '../data/outlets';
@@ -198,24 +199,18 @@ export const PilihOutletPage: React.FC<PilihOutletPageProps> = ({
 
       {/* Search + Geolocation Controls */}
       <div className="px-4 pt-4 pb-3 border-b border-[#f0f0f0] bg-white space-y-3">
-        {/* Pill Search Bar with Right Liquid Glass Royal Blue Search Button */}
-        <div className="relative flex items-center">
-          <input
-            type="search"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari nama atau alamat outlet"
-            className="w-full h-11 pl-4 pr-12 rounded-full bg-[#f3f3f3] border border-[#e8e8e8] text-[13px] font-semibold text-[#1f1f1f] placeholder-[#9a9a9a] focus:outline-none focus:border-[#1659b7] focus:bg-white transition"
-          />
-          <GlassButton
-            size="sm"
-            material="tinted"
-            aria-label="Cari outlet"
-            className="!absolute right-1.5 w-8 !px-0 bg-[#1659b7] text-white"
-          >
-            <Search />
-          </GlassButton>
-        </div>
+        {/* Liquid Glass Search Input with Auto Clear Droplet */}
+        <GlassInput
+          size="lg"
+          material="tinted"
+          type="search"
+          value={searchQuery}
+          onValueChange={setSearchQuery}
+          placeholder="Cari nama atau alamat outlet"
+          clearLabel="Hapus pencarian"
+          start={<Search />}
+          className="w-full border border-black/10 bg-white text-[#1f1f1f]"
+        />
 
         {/* Liquid Glass Pill: Gunakan lokasi saya */}
         <div className="flex items-center justify-between gap-2 flex-wrap">

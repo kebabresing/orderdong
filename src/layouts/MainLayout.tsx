@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
+import { toast } from '@/components/liquid-glass/glass-toast';
 import { NavTab } from '../components/common/BottomNav';
+import { CartItem, Outlet } from '../types';
+import { formatRupiah } from '../utils/formatters';
 import { HomePage } from '../pages/HomePage';
 import { PilihOutletPage } from '../pages/PilihOutletPage';
 import { KategoriPage } from '../pages/KategoriPage';
@@ -72,6 +75,20 @@ export const MainLayout: React.FC = () => {
     return () => window.removeEventListener('hashchange', handleHash);
   }, []);
 
+  const handleAddToCartWithToast = (item: CartItem) => {
+    addToCart(item);
+    toast.success(`${item.name} masuk keranjang`, {
+      description: `${item.quantity}x · ${formatRupiah(Math.floor(item.totalItemPrice * 0.5))}`
+    });
+  };
+
+  const handleSelectOutletWithToast = (outlet: Outlet) => {
+    selectOutlet(outlet);
+    toast.info('Outlet aktif diubah', {
+      description: outlet.name
+    });
+  };
+
   const handleSelectTab = (tab: NavTab | 'loyalty') => {
     setActiveTab(tab);
     window.location.hash = tab === 'home' ? '' : `#${tab}`;
@@ -93,7 +110,7 @@ export const MainLayout: React.FC = () => {
             onOpenMenu={() => setIsMenuOpen(true)}
             onOpenCart={() => handleSelectTab('keranjang')}
             onOpenOrder={() => handleSelectTab('order')}
-            onAddToCart={addToCart}
+            onAddToCart={handleAddToCartWithToast}
             onOpenBestSellers={() => setIsBestSellersOpen(true)}
             onOpenFaq={() => setIsFaqOpen(true)}
             onOpenAbout={() => setIsAboutOpen(true)}
@@ -106,7 +123,7 @@ export const MainLayout: React.FC = () => {
         {activeTab === 'lokasi' && (
           <PilihOutletPage
             currentOutlet={selectedOutlet}
-            onSelectOutlet={selectOutlet}
+            onSelectOutlet={handleSelectOutletWithToast}
             onBackToHome={() => handleSelectTab('home')}
           />
         )}
@@ -114,7 +131,7 @@ export const MainLayout: React.FC = () => {
         {activeTab === 'kategori' && (
           <KategoriPage
             onSelectCategory={() => handleSelectTab('home')}
-            onAddToCart={addToCart}
+            onAddToCart={handleAddToCartWithToast}
           />
         )}
 

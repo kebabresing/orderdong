@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Check, Copy, ExternalLink, X } from 'lucide-react';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
+import { toast } from '@/components/liquid-glass/glass-toast';
 import { Outlet } from '../../types';
 import { copyToClipboard } from '../../utils/formatters';
 
@@ -71,6 +72,9 @@ export const OutletDetailModal: React.FC<OutletDetailModalProps> = ({
     const success = await copyToClipboard(currentOutletData.address || outlet.address);
     if (success) {
       setCopied(true);
+      toast.success('Alamat outlet tersalin!', {
+        description: currentOutletData.name || outlet.name
+      });
       setTimeout(() => setCopied(false), 2000);
     }
   };

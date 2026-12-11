@@ -1,19 +1,28 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { ArrowLeft, ArrowRight, Minus, Plus, Trash2, X } from 'lucide-react';
-import { GlassActionButton } from '@/components/liquid-glass/glass-action-button';
+import { ArrowLeft, ArrowRight, Minus, Plus, Trash2, User } from 'lucide-react';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
 import {
   GlassButtonGroup,
   GlassButtonGroupItem,
   GlassButtonGroupText
 } from '@/components/liquid-glass/glass-button-group';
+import {
+  GlassDialog,
+  GlassDialogClose,
+  GlassDialogContent,
+  GlassDialogDescription,
+  GlassDialogFooter,
+  GlassDialogTitle
+} from '@/components/liquid-glass/glass-dialog';
+import { GlassInput } from '@/components/liquid-glass/glass-input';
+import { GlassSlideToConfirm } from '@/components/liquid-glass/glass-slide-to-confirm';
 import { GlassTabs } from '@/components/liquid-glass/glass-tabs';
+import { toast } from '@/components/liquid-glass/glass-toast';
 import { Outlet, CartItem } from '../types';
 import { formatRupiah } from '../utils/formatters';
 import { APP_CONFIG } from '../data/config';
 
 const MIN_LEAD_MS = 15 * 60 * 1000; // Minimal 15 menit dari waktu sekarang
-const ORDERDONG_BLUE_SWEEP = ['#0d3d85', '#1659b7', '#3b82f6', '#dbeafe'] as const;
 
 interface TimeSlotOption {
   value: string;
@@ -102,6 +111,7 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<string>('');
   const [timeError, setTimeError] = useState<string | null>(null);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [showClearDialog, setShowClearDialog] = useState(false);
 
   // Auto-clear selected slot if time passes and it becomes < 15 minutes away
   useEffect(() => {
@@ -203,23 +213,27 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
     setShowConfirmModal(true);
   };
 
-  const handleConfirmSendWhatsApp = async () => {
+  const handleSlideConfirmWhatsApp = async () => {
     if (!validateBeforeCheckout()) {
       setShowConfirmModal(false);
       throw new Error('Validasi checkout gagal');
     }
-    await new Promise((resolve) => setTimeout(resolve, 350));
+    const waUrl = generateWhatsAppOrderUrl();
+    await new Promise((resolve) => setTimeout(resolve, 420));
+    const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
+    if (!popup) {
+      window.location.href = waUrl;
+    }
+    toast.success('Pesanan diarahkan ke WhatsApp', {
+      description: `${currentOutlet?.name || 'Outlet'} · ${formatRupiah(grandTotal)}`
+    });
+    setTimeout(() => setShowConfirmModal(false), 950);
   };
 
-  const launchWhatsAppAfterSweep = () => {
-    const waUrl = generateWhatsAppOrderUrl();
-    setTimeout(() => {
-      const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
-      if (!popup) {
-        window.location.href = waUrl;
-      }
-      setShowConfirmModal(false);
-    }, 450);
+  const handleConfirmClearCart = () => {
+    onClearCart();
+    setShowClearDialog(false);
+    toast.info('Keranjang dikosongkan');
   };
 
   return (
@@ -242,7 +256,7 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
           <GlassButton
             size="md"
             material="tinted"
-            onClick={onClearCart}
+            onClick={() => setShowClearDialog(true)}
             className="w-10 !px-0 border border-[#fecaca] bg-[#fef2f2] text-[#bf1926]"
             title="Kosongkan Keranjang"
             aria-label="Kosongkan Keranjang"
@@ -451,20 +465,26 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                   Nama Pemesan <span className="text-[#bf1926]">*</span>
                 </span>
               </label>
-              <input
+              <GlassInput
                 id="input-nama-pemesan"
+                size="md"
+                material="tinted"
                 type="text"
                 value={customerName}
-                onChange={(e) => {
-                  setCustomerName(e.target.value);
-                  if (e.target.value.trim()) setNameError(false);
+                onValueChange={(val) => {
+                  setCustomerName(val);
+                  if (val.trim()) setNameError(false);
                 }}
+                aria-invalid={nameError || undefined}
+                shake
+                clearLabel="Hapus nama"
+                start={<User />}
                 placeholder="Masukkan nama pemesan (wajib)"
                 autoComplete="name"
-                className={`w-full h-10 px-3.5 rounded-lg border text-[13px] font-semibold text-[#1f1f1f] placeholder-[#9a9a9a] focus:outline-none transition ${
+                className={`w-full border ${
                   nameError
-                    ? 'border-[#bf1926] bg-[#fef2f2]'
-                    : 'border-[#e5e5e5] bg-[#fafafa] focus:border-[#1659b7] focus:bg-white'
+                    ? 'border-[#bf1926] bg-[#fef2f2] text-[#1f1f1f]'
+                    : 'border-black/10 bg-[#fafafa] text-[#1f1f1f]'
                 }`}
               />
               {nameError && (
@@ -649,183 +669,142 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
             </GlassButton>
           </div>
 
-          {/* Checkout Confirmation Popup Modal */}
-          {showConfirmModal && (
-            <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-              <div
-                className="fixed inset-0 bg-black/50 backdrop-blur-[2px] transition-opacity"
-                onClick={() => setShowConfirmModal(false)}
-              />
+          {/* Apple Alert Liquid Glass Dialog: Kosongkan Keranjang? */}
+          <GlassDialog alert open={showClearDialog} onOpenChange={setShowClearDialog}>
+            <GlassDialogContent>
+              <GlassDialogTitle>Kosongkan keranjang?</GlassDialogTitle>
+              <GlassDialogDescription>
+                Semua menu yang sudah kamu pilih akan dihapus dari keranjang.
+              </GlassDialogDescription>
+              <GlassDialogFooter>
+                <GlassDialogClose>Batal</GlassDialogClose>
+                <GlassDialogClose variant="solid" onClick={handleConfirmClearCart}>
+                  Kosongkan
+                </GlassDialogClose>
+              </GlassDialogFooter>
+            </GlassDialogContent>
+          </GlassDialog>
 
-              <div className="relative z-10 w-full max-w-[420px] bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
-                {/* Handle bar on mobile */}
-                <div className="flex justify-center pt-3 pb-1 sm:hidden">
-                  <div className="w-10 h-1.5 bg-[#e5e5e5] rounded-full" />
-                </div>
+          {/* Liquid Glass Checkout Confirmation Dialog + Slide to Confirm WhatsApp */}
+          <GlassDialog open={showConfirmModal} onOpenChange={setShowConfirmModal}>
+            <GlassDialogContent>
+              <GlassDialogTitle>Konfirmasi Pesanan</GlassDialogTitle>
+              <GlassDialogDescription>
+                Pastikan outlet pickup, waktu checkout, dan pesanan sudah sesuai sebelum dikirim ke Admin WhatsApp.
+              </GlassDialogDescription>
 
-                {/* Modal Header */}
-                <div className="px-5 py-3.5 border-b border-[#ececec] flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-xl bg-[#eff5fd] text-[#1659b7] border border-[#bcd3f0] flex items-center justify-center shrink-0">
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2.2"
-                          d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                        />
-                      </svg>
-                    </div>
-                    <div>
-                      <h2 className="text-[15px] font-extrabold text-[#1f1f1f]">
-                        Konfirmasi Pesanan
-                      </h2>
-                      <p className="text-[11px] text-[#867e80]">
-                        Pastikan detail pesanan sudah benar
-                      </p>
-                    </div>
+              {/* Scrollable Summary Child (min-h-0 overflow-y-auto, pane itself never scrolls) */}
+              <div className="min-h-0 max-h-[42vh] overflow-y-auto space-y-2.5 text-[12.5px] pr-0.5">
+                {/* Customer, Outlet & Time Summary */}
+                <div className="rounded-2xl bg-white/75 border border-black/[0.06] p-3 space-y-2">
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="text-[#6e6e73] shrink-0">Nama Pemesan</span>
+                    <span className="font-extrabold text-[#1f1f1f] text-right">
+                      {customerName.trim()}
+                    </span>
                   </div>
-
-                  <GlassButton
-                    size="sm"
-                    material="tinted"
-                    onClick={() => setShowConfirmModal(false)}
-                    aria-label="Tutup"
-                    className="w-8 !px-0 border border-black/10 bg-white text-[#555555]"
-                  >
-                    <X />
-                  </GlassButton>
-                </div>
-
-                {/* Modal Body */}
-                <div className="p-5 overflow-y-auto space-y-3.5 text-[12.5px]">
-                  {/* Customer, Outlet & Time Summary */}
-                  <div className="rounded-xl bg-[#f8fafc] border border-[#e8eef5] p-3.5 space-y-2.5">
-                    <div className="flex items-start justify-between gap-3">
-                      <span className="text-[#867e80] shrink-0">Nama Pemesan</span>
-                      <span className="font-extrabold text-[#1f1f1f] text-right">
-                        {customerName.trim()}
+                  <div className="flex items-start justify-between gap-3 border-t border-black/[0.06] pt-2">
+                    <span className="text-[#6e6e73] shrink-0">Outlet Pickup</span>
+                    <div className="text-right min-w-0">
+                      <span className="font-extrabold text-[#1659b7] block">
+                        {currentOutlet?.name}
                       </span>
-                    </div>
-                    <div className="flex items-start justify-between gap-3 border-t border-[#eef2f6] pt-2">
-                      <span className="text-[#867e80] shrink-0">Outlet Pickup</span>
-                      <div className="text-right min-w-0">
-                        <span className="font-extrabold text-[#1659b7] block">
-                          {currentOutlet?.name}
+                      {currentOutlet?.address && (
+                        <span className="text-[10.5px] text-[#6e6e73] line-clamp-1 block mt-0.5">
+                          {currentOutlet.address}
                         </span>
-                        {currentOutlet?.address && (
-                          <span className="text-[10.5px] text-[#867e80] line-clamp-1 block mt-0.5">
-                            {currentOutlet.address}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                    <div className="flex items-start justify-between gap-3 border-t border-[#eef2f6] pt-2">
-                      <span className="text-[#867e80] shrink-0">Waktu Checkout</span>
-                      <span className="font-extrabold text-[#1f1f1f] text-right">
-                        {checkoutTimeText}
-                      </span>
+                      )}
                     </div>
                   </div>
-
-                  {/* Ordered Items List */}
-                  <div className="rounded-xl border border-[#ececec] p-3.5 space-y-2">
-                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#867e80]">
-                      Daftar Menu ({items.reduce((acc, i) => acc + i.quantity, 0)} item)
-                    </p>
-                    <div className="divide-y divide-[#f3f3f3] max-h-40 overflow-y-auto pr-1">
-                      {items.map((item) => {
-                        const opts = Object.values(item.selectedOptions).map((o) => o.label);
-                        const addons = item.selectedAddons.map((a) => a.name);
-                        return (
-                          <div key={item.cartItemId} className="py-2 first:pt-1 last:pb-0 flex items-start justify-between gap-2">
-                            <div className="min-w-0">
-                              <p className="font-extrabold text-[#1f1f1f] leading-snug">
-                                {item.quantity}x {item.name}
-                              </p>
-                              {opts.length > 0 && (
-                                <p className="text-[11px] text-[#867e80] leading-snug">
-                                  {opts.join(' · ')}
-                                </p>
-                              )}
-                              {addons.length > 0 && (
-                                <p className="text-[11px] text-[#c39155] font-semibold">
-                                  + {addons.join(', ')}
-                                </p>
-                              )}
-                              {item.notes && (
-                                <p className="text-[10.5px] text-[#867e80] italic">
-                                  &ldquo;{item.notes}&rdquo;
-                                </p>
-                              )}
-                            </div>
-                            <span className="font-bold text-[#1f1f1f] shrink-0">
-                              {formatRupiah(item.totalItemPrice)}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
+                  <div className="flex items-start justify-between gap-3 border-t border-black/[0.06] pt-2">
+                    <span className="text-[#6e6e73] shrink-0">Waktu Checkout</span>
+                    <span className="font-extrabold text-[#1f1f1f] text-right">
+                      {checkoutTimeText}
+                    </span>
                   </div>
-
-                  {/* Final Price Summary */}
-                  <div className="rounded-xl border border-[#ececec] p-3.5 space-y-1.5">
-                    <div className="flex justify-between text-[#555555]">
-                      <span>Subtotal</span>
-                      <span className="font-bold text-[#1f1f1f]">{formatRupiah(subtotal)}</span>
-                    </div>
-                    <div className="flex justify-between text-[#047857]">
-                      <span className="font-bold">Diskon 50%</span>
-                      <span className="font-extrabold">−{formatRupiah(discount)}</span>
-                    </div>
-                    <div className="flex justify-between text-[#555555]">
-                      <span>Biaya Jasa ({feeLabel})</span>
-                      <span className="font-bold text-[#1f1f1f]">{formatRupiah(fee)}</span>
-                    </div>
-                    <div className="flex justify-between items-baseline pt-2 mt-1 border-t border-dashed border-[#e5e5e5]">
-                      <span className="text-[13px] font-extrabold text-[#1f1f1f]">Total Bayar</span>
-                      <span className="text-[16px] font-extrabold text-[#1659b7]">
-                        {formatRupiah(grandTotal)}
-                      </span>
-                    </div>
-                  </div>
-
-                  <p className="text-[11px] text-[#867e80] text-center leading-relaxed">
-                    Pastikan outlet pickup &amp; pesanan sudah sesuai sebelum dikirim ke Admin WhatsApp.
-                  </p>
                 </div>
 
-                {/* Modal Footer Actions (48px Row: Liquid Glass Cancel + Liquid Glass WA Action Button) */}
-                <div className="px-5 py-3.5 border-t border-[#ececec] bg-white flex items-center justify-between gap-3">
-                  <GlassButton
-                    size="lg"
-                    material="tinted"
-                    onClick={() => setShowConfirmModal(false)}
-                    className="border border-black/15 bg-white text-[#1f1f1f] font-extrabold"
-                  >
-                    Cek Lagi
-                  </GlassButton>
-                  <GlassActionButton
-                    size="lg"
-                    material="tinted"
-                    className="bg-[#1659b7] text-white"
-                    pendingLabel="Mengirim"
-                    successLabel="Terkirim"
-                    errorLabel="Coba Lagi"
-                    resetAfter={3200}
-                    onAction={handleConfirmSendWhatsApp}
-                    sweep={{
-                      from: 'center',
-                      colors: ORDERDONG_BLUE_SWEEP,
-                      change: launchWhatsAppAfterSweep
-                    }}
-                  >
-                    Lanjut ke WA
-                  </GlassActionButton>
+                {/* Ordered Items List */}
+                <div className="rounded-2xl bg-white/75 border border-black/[0.06] p-3 space-y-1.5">
+                  <p className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#6e6e73]">
+                    Daftar Menu ({items.reduce((acc, i) => acc + i.quantity, 0)} item)
+                  </p>
+                  <div className="divide-y divide-black/[0.05]">
+                    {items.map((item) => {
+                      const opts = Object.values(item.selectedOptions).map((o) => o.label);
+                      const addons = item.selectedAddons.map((a) => a.name);
+                      return (
+                        <div key={item.cartItemId} className="py-1.5 first:pt-0.5 last:pb-0 flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <p className="font-extrabold text-[#1f1f1f] leading-snug">
+                              {item.quantity}x {item.name}
+                            </p>
+                            {opts.length > 0 && (
+                              <p className="text-[11px] text-[#6e6e73] leading-snug">
+                                {opts.join(' · ')}
+                              </p>
+                            )}
+                            {addons.length > 0 && (
+                              <p className="text-[11px] text-[#c39155] font-semibold">
+                                + {addons.join(', ')}
+                              </p>
+                            )}
+                            {item.notes && (
+                              <p className="text-[10.5px] text-[#6e6e73] italic">
+                                &ldquo;{item.notes}&rdquo;
+                              </p>
+                            )}
+                          </div>
+                          <span className="font-bold text-[#1f1f1f] shrink-0">
+                            {formatRupiah(item.totalItemPrice)}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Final Price Summary */}
+                <div className="rounded-2xl bg-white/75 border border-black/[0.06] p-3 space-y-1.5">
+                  <div className="flex justify-between text-[#555555]">
+                    <span>Subtotal</span>
+                    <span className="font-bold text-[#1f1f1f]">{formatRupiah(subtotal)}</span>
+                  </div>
+                  <div className="flex justify-between text-[#047857]">
+                    <span className="font-bold">Diskon 50%</span>
+                    <span className="font-extrabold">−{formatRupiah(discount)}</span>
+                  </div>
+                  <div className="flex justify-between text-[#555555]">
+                    <span>Biaya Jasa ({feeLabel})</span>
+                    <span className="font-bold text-[#1f1f1f]">{formatRupiah(fee)}</span>
+                  </div>
+                  <div className="flex justify-between items-baseline pt-2 mt-1 border-t border-dashed border-black/[0.1]">
+                    <span className="text-[13px] font-extrabold text-[#1f1f1f]">Total Bayar</span>
+                    <span className="text-[16px] font-extrabold text-[#1659b7]">
+                      {formatRupiah(grandTotal)}
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+
+              {/* iPhone-style Liquid Glass Slide to Confirm WhatsApp */}
+              <GlassSlideToConfirm
+                size="md"
+                fillClassName="bg-[#1659b7] text-white"
+                pendingLabel="Membuka WA..."
+                successLabel="Terkirim ke WA"
+                errorLabel="Gagal, geser ulang"
+                resetAfter={3200}
+                onConfirm={handleSlideConfirmWhatsApp}
+              >
+                Geser untuk kirim ke WA
+              </GlassSlideToConfirm>
+
+              <GlassDialogFooter>
+                <GlassDialogClose>Cek Lagi</GlassDialogClose>
+              </GlassDialogFooter>
+            </GlassDialogContent>
+          </GlassDialog>
         </>
       )}
     </div>
