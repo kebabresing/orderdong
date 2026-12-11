@@ -110,13 +110,7 @@ export const HomePage: React.FC<HomePageProps> = ({
     );
     const isNewItem =
       Boolean(product.is_promo) ||
-      product.category_id === 'GRP_NEW_PRODUCT' ||
-      product.id.startsWith('coffee-bluebericano') ||
-      product.id.startsWith('coffee-strawbericano') ||
-      product.id.startsWith('coffee-creamy-cheesecake') ||
-      product.id.startsWith('frappe-strawberry-cheesecake') ||
-      product.id.startsWith('frappe-blueberry-cheesecake') ||
-      product.id.startsWith('food-vanilla-cream-long-bread');
+      product.category_id === 'GRP_NEW_PRODUCT';
     const discountedPrice = Math.floor(product.price * 0.5);
 
     return (

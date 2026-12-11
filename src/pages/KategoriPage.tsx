@@ -25,8 +25,18 @@ const CATEGORY_META: Record<string, { desc: string; gradient: string; iconBg: st
     gradient: 'from-[#065F46]/15 via-[#10B981]/10 to-transparent',
     iconBg: 'bg-[#DCFCE7]'
   },
+  APPFRAPPESERIES: {
+    desc: 'Ice Blended Creamy dengan Topping Whipped Cream Lembut',
+    gradient: 'from-[#1E3A8A]/15 via-[#3B82F6]/10 to-transparent',
+    iconBg: 'bg-[#DBEAFE]'
+  },
+  TOAST: {
+    desc: 'Roti Panggang Tebal Gurih & Manis Khas Kenangan Toast',
+    gradient: 'from-[#92400E]/15 via-[#D97706]/10 to-transparent',
+    iconBg: 'bg-[#FEF3C7]'
+  },
   Group0005: {
-    desc: 'Roti, Toast, Panini & Camilan Teman Ngopi',
+    desc: 'Cheesycake, Long Bread, Panini, Bagel & Camilan Teman Ngopi',
     gradient: 'from-[#C2410C]/15 via-[#F97316]/10 to-transparent',
     iconBg: 'bg-[#FFEDD5]'
   }

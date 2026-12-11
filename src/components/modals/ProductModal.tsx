@@ -34,7 +34,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
       const initialOptions: Record<string, { value: string; label: string; price: number }> = {};
       if (product.options && product.options.length > 0) {
+        const defaultTemp = product.options.find((o) => o.key === 'temperature')?.choices?.[0]?.value;
         product.options.forEach((opt) => {
+          if (opt.key === 'ice_level' && defaultTemp === 'hot') return;
           if (opt.choices && opt.choices.length > 0) {
             initialOptions[opt.key] = {
               value: opt.choices[0].value,
@@ -69,14 +71,31 @@ export const ProductModal: React.FC<ProductModalProps> = ({
   const discountedTotalPrice = Math.floor(totalPrice * 0.5);
 
   const handleSelectOption = (optKey: string, choice: ProductChoice) => {
-    setSelectedOptions((prev) => ({
-      ...prev,
-      [optKey]: {
-        value: choice.value,
-        label: choice.label,
-        price: choice.price || 0
+    setSelectedOptions((prev) => {
+      const next = {
+        ...prev,
+        [optKey]: {
+          value: choice.value,
+          label: choice.label,
+          price: choice.price || 0
+        }
+      };
+      if (optKey === 'temperature') {
+        if (choice.value === 'hot') {
+          delete next.ice_level;
+        } else if (!next.ice_level) {
+          const iceOpt = product.options?.find((o) => o.key === 'ice_level');
+          if (iceOpt && iceOpt.choices.length > 0) {
+            next.ice_level = {
+              value: iceOpt.choices[0].value,
+              label: iceOpt.choices[0].label,
+              price: iceOpt.choices[0].price || 0
+            };
+          }
+        }
       }
-    }));
+      return next;
+    });
   };
 
   const handleToggleAddon = (addon: ProductAddonChoice) => {
@@ -169,7 +188,12 @@ export const ProductModal: React.FC<ProductModalProps> = ({
           <div className="px-4 py-4 space-y-5">
             {/* Required Options (2-Column Grid with Caramel Gold Active Border & Radio Dot) */}
             {product.options &&
-              product.options.map((opt) => (
+              product.options
+                .filter(
+                  (opt) =>
+                    !(opt.key === 'ice_level' && selectedOptions.temperature?.value === 'hot')
+                )
+                .map((opt) => (
                 <div key={opt.key} className="space-y-2.5">
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-[14px] font-extrabold text-[#1f1f1f]">{opt.label}</span>

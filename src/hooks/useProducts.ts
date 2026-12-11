@@ -27,7 +27,8 @@ const CATEGORY_ORDER: { id: string; name: string; aliases: string[] }[] = [
   { id: 'Menu0002', name: 'Coffee', aliases: ['coffee', 'kopi'] },
   { id: 'Menu0003', name: 'Non Coffee', aliases: ['non coffee', 'non-coffee', 'noncoffee'] },
   { id: 'APPFRAPPESERIES', name: 'Kenangan Frappe', aliases: ['kenangan frappe', 'frappe'] },
-  { id: 'Group0005', name: 'Food', aliases: ['food', 'makanan', 'roti', 'snack', 'toast'] }
+  { id: 'TOAST', name: 'Kenangan Toast', aliases: ['kenangan toast', 'toast'] },
+  { id: 'Group0005', name: 'Food', aliases: ['food', 'makanan', 'roti', 'snack'] }
 ];
 
 function resolveCategory(rawCat: string): { id: string; name: string } {
