@@ -143,10 +143,16 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
       text += `${index + 1}. *${item.name}* (x${item.quantity}) - ${formatRupiah(item.totalItemPrice)}\n`;
       const optionsArr = Object.values(item.selectedOptions).map((o) => o.label);
       if (optionsArr.length > 0) {
-        text += `   - Opsi: ${optionsArr.join(', ')}\n`;
+        text += `   Opsi:\n`;
+        optionsArr.forEach((label) => {
+          text += `   • ${label}\n`;
+        });
       }
       if (item.selectedAddons.length > 0) {
-        text += `   - Addon (harga normal): ${item.selectedAddons.map((a) => a.name).join(', ')}\n`;
+        text += `   Addon (harga normal):\n`;
+        item.selectedAddons.forEach((a) => {
+          text += `   • ${a.name}\n`;
+        });
       }
       if (item.notes) {
         text += `   - Catatan: ${sanitizeText(item.notes).slice(0, 160)}\n`;
