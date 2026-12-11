@@ -222,7 +222,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* Sticky Liquid Glass Header (lightweight CSS controls + hero WebGL2 GlassTabs) */}
       <header className="sticky top-0 z-40 ios-glass-header">
         {/* Row 1: Compact 40px Top Bar */}
-        <div className="px-3.5 pt-2.5 pb-1.5 flex items-center gap-2">
+        <div className="px-3.5 pt-2.5 pb-2 flex items-center gap-2">
           <button
             type="button"
             onClick={onOpenMenu}
@@ -275,13 +275,12 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         {/* Row 2: CSS Liquid Glass Category Tabs (no WebGL, so they never disappear on mobile) */}
-        <div className="px-3.5 py-1.5">
+        <div className="px-3.5 pb-2">
           <div
             ref={tabsRef}
             role="tablist"
             aria-label="Kategori Menu"
-            className="glass-tab-track overflow-x-auto no-scrollbar flex items-center gap-1 p-1"
-            style={{ minHeight: 44 }}
+            className="glass-tab-track h-10 overflow-x-auto no-scrollbar flex items-center gap-0.5 p-[3px]"
           >
             {categoryTabOptions.map((tab) => {
               const isActive = tab.value === activeCategory;
@@ -293,7 +292,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   aria-selected={isActive}
                   data-active={isActive}
                   onClick={() => handleCategoryClick(tab.value)}
-                  className={`glass-tab h-9 px-4 rounded-full text-[12.5px] font-extrabold whitespace-nowrap shrink-0 active:scale-95 cursor-pointer focus:outline-none ${
+                  className={`glass-tab h-full px-3.5 rounded-full text-[12px] font-bold whitespace-nowrap shrink-0 active:scale-95 cursor-pointer focus:outline-none ${
                     isActive ? 'glass-tab-active' : ''
                   }`}
                 >
@@ -305,7 +304,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         {/* Row 3: Fast Search Capsule + Info Fee & WiFi */}
-        <div className="px-3.5 pt-1 pb-2.5 flex items-center gap-2">
+        <div className="px-3.5 pb-2.5 flex items-center gap-2">
           <div className="relative flex-1 flex items-center rounded-full ios-glass-search transition">
             <Search className="w-3.5 h-3.5 text-[#8e8e93] absolute left-3.5 pointer-events-none" />
             <input
