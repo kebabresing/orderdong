@@ -4,15 +4,15 @@ import { Outlet } from '../types';
 const OUTLET_STORAGE_KEY = 'jasdor_selected_outlet';
 
 const DEFAULT_OUTLET: Outlet = {
-  id: '391',
-  name: 'JB Tower',
-  address: 'Jakarta Box Tower, Basement Floor, Jl. Kebon Sirih No.48-50, RT.11/RW.2, Gambir, Jakarta Pusat, Jakarta, 10110',
-  distance: '200 m',
+  id: '1157',
+  name: 'Singosari Malang',
+  address: 'Singosari Malang, Jl. Raya Singosari No.141, Pangetan, Pagentan, Kec. Singosari, Kabupaten Malang, Jawa Timur 65153',
+  distance: '',
   is_open: true,
-  hours: '07:00 - 18:15 WIB',
+  hours: '07:00 - 23:00 WIB',
   is_drive_thru: false,
   phone: '08128888400',
-  maps_url: 'https://www.google.com/maps/search/?api=1&query=JB%20Tower'
+  maps_url: 'https://www.google.com/maps/search/?api=1&query=Singosari%20Malang'
 };
 
 function isValidOutlet(obj: unknown): obj is Outlet {

@@ -16,6 +16,10 @@ interface PilihOutletPageProps {
 }
 
 const POPULAR_CITIES = [
+  { name: 'Malang', fullName: 'Kota Malang', lat: -7.9666, lng: 112.6326 },
+  { name: 'Singosari', fullName: 'Singosari Malang', lat: -7.8924, lng: 112.6656 },
+  { name: 'Batu', fullName: 'Kota Batu', lat: -7.8711, lng: 112.5269 },
+  { name: 'Surabaya', fullName: 'Surabaya', lat: -7.2575, lng: 112.7521 },
   { name: 'Jaksel', fullName: 'Jakarta Selatan', lat: -6.2615, lng: 106.8106 },
   { name: 'Jakpus', fullName: 'Jakarta Pusat', lat: -6.1754, lng: 106.8272 },
   { name: 'Jakbar', fullName: 'Jakarta Barat', lat: -6.1674, lng: 106.7637 },
@@ -27,7 +31,6 @@ const POPULAR_CITIES = [
   { name: 'Depok', fullName: 'Depok', lat: -6.4025, lng: 106.7942 },
   { name: 'Bogor', fullName: 'Bogor', lat: -6.5971, lng: 106.8060 },
   { name: 'Bandung', fullName: 'Bandung', lat: -6.9175, lng: 107.6191 },
-  { name: 'Surabaya', fullName: 'Surabaya', lat: -7.2575, lng: 112.7521 },
   { name: 'Semarang', fullName: 'Semarang', lat: -6.9667, lng: 110.4167 },
   { name: 'Yogyakarta', fullName: 'Yogyakarta', lat: -7.7956, lng: 110.3695 },
   { name: 'Medan', fullName: 'Medan', lat: 3.5952, lng: 98.6722 },
@@ -363,9 +366,9 @@ export const PilihOutletPage: React.FC<PilihOutletPageProps> = ({
                   {/* Left Square Store Thumbnail */}
                   <div className="w-[74px] h-[74px] rounded-lg bg-[#f6f6f6] border border-[#ececec] shrink-0 overflow-hidden flex items-center justify-center">
                     <img
-                      src="https://jasdorkopi.id/images/outlet-default.png"
+                      src="/favicon.png"
                       alt={outlet.name}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain p-2"
                       loading="lazy"
                     />
                   </div>

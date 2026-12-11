@@ -14,6 +14,7 @@ import { GlassTabs } from '@/components/liquid-glass/glass-tabs';
 import { toast } from '@/components/liquid-glass/glass-toast';
 import { Outlet, CartItem } from '../types';
 import { formatRupiah } from '../utils/formatters';
+import { generateOrderId, saveOrderToHistory } from '../utils/orderHistory';
 import { APP_CONFIG } from '../data/config';
 
 const MIN_LEAD_MS = 15 * 60 * 1000; // Minimal 15 menit dari waktu sekarang
@@ -149,7 +150,7 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
     text += `\n*Ringkasan Biaya:*\n`;
     text += `• Subtotal: ${formatRupiah(subtotal)}\n`;
     text += `• Diskon 50%: -${formatRupiah(discount)}\n`;
-    text += `• Fee Jasdor (${feeLabel}): ${formatRupiah(fee)}\n`;
+    text += `• Fee Orderdong (${feeLabel}): ${formatRupiah(fee)}\n`;
     text += `• *TOTAL BAYAR: ${formatRupiah(grandTotal)}*\n\n`;
     text += `Mohon diproses pesanannya ya kak. Terima kasih! 🙏`;
 
@@ -777,6 +778,20 @@ export const KeranjangPage: React.FC<KeranjangPageProps> = ({
                       setShowConfirmModal(false);
                       return;
                     }
+                    const waUrl = generateWhatsAppOrderUrl();
+                    saveOrderToHistory({
+                      id: generateOrderId(),
+                      customerName: customerName.trim(),
+                      outletName: currentOutlet?.name || 'Outlet Pilihan',
+                      checkoutTime: checkoutTimeText || 'Sekarang',
+                      items: items.map((i) => ({ ...i })),
+                      subtotal,
+                      discount,
+                      fee,
+                      grandTotal,
+                      waUrl,
+                      createdAt: Date.now()
+                    });
                     toast.success('Membuka WhatsApp...', {
                       description: `${currentOutlet?.name || 'Outlet'} · ${formatRupiah(grandTotal)}`
                     });

@@ -220,7 +220,13 @@ export const MainLayout: React.FC = () => {
                 <h1 className="text-[16px] font-extrabold text-[#1f1f1f]">Riwayat & Lacak Pesanan</h1>
                 <div className="w-10" />
               </header>
-              <OrderPage />
+              <OrderPage
+                onReorder={(reorderItems) => {
+                  reorderItems.forEach((item) => addToCart(item));
+                  handleSelectTab('keranjang');
+                }}
+                onGoHome={() => handleSelectTab('home')}
+              />
             </div>
           )}
         </Suspense>

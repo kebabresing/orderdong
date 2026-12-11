@@ -22,7 +22,7 @@ const LOYALTY_TIERS: LoyaltyTier[] = [
     )
   },
   {
-    name: 'Anak Jasdor',
+    name: 'Teman Orderdong',
     vibe: 'Mulai sering',
     range: '3–5x',
     minOrders: 3,
@@ -33,7 +33,7 @@ const LOYALTY_TIERS: LoyaltyTier[] = [
     )
   },
   {
-    name: 'Jasdor Regular',
+    name: 'Orderdong Regular',
     vibe: 'Udah langganan',
     range: '6–10x',
     minOrders: 6,
@@ -44,7 +44,7 @@ const LOYALTY_TIERS: LoyaltyTier[] = [
     )
   },
   {
-    name: 'Jasdor Addict',
+    name: 'Orderdong Addict',
     vibe: 'Mulai ketagihan',
     range: '11–20x',
     minOrders: 11,
@@ -55,7 +55,7 @@ const LOYALTY_TIERS: LoyaltyTier[] = [
     )
   },
   {
-    name: 'Jasdor Veteran',
+    name: 'Orderdong Veteran',
     vibe: 'Udah jadi keluarga',
     range: '21x+',
     minOrders: 21,
@@ -115,7 +115,7 @@ export const LoyaltyPage: React.FC = () => {
       {/* Header */}
       <div className="mb-6">
         <h1 className="text-2xl font-extrabold text-[#1A1614] tracking-tight">
-          Jasdor Loyalty
+          Orderdong Loyalty
         </h1>
         <p className="text-[13px] text-[#A08972] mt-2 leading-relaxed max-w-md">
           Masukkan nomor WhatsApp yang dipakai saat transaksi. Rank naik otomatis dari pesanan yang sudah dibayar.
@@ -192,7 +192,7 @@ export const LoyaltyPage: React.FC = () => {
 
       {/* Loyalty Ladder */}
       <h2 className="text-xs uppercase font-extrabold tracking-wider text-[#A08972] mb-3 px-1">
-        Peta Rank Jasdor
+        Peta Rank Orderdong
       </h2>
       <ol className="space-y-3 mb-8">
         {LOYALTY_TIERS.map((tier, idx) => (

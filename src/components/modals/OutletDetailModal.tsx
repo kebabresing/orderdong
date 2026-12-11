@@ -145,7 +145,7 @@ export const OutletDetailModal: React.FC<OutletDetailModalProps> = ({
           <div className="ios-glass-inner-card p-4 rounded-2xl flex items-start gap-3.5">
             <div className="w-16 h-16 rounded-xl bg-white/80 border border-white shrink-0 overflow-hidden flex items-center justify-center p-1.5 shadow-xs">
               <img
-                src={currentOutletData.image_url || 'https://jasdorkopi.id/images/outlet-default.png'}
+                src={currentOutletData.image_url || '/favicon.png'}
                 alt={outlet.name}
                 className="w-full h-full object-contain"
               />
