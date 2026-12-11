@@ -1,4 +1,6 @@
 import React from 'react';
+import { MapPin, Menu } from 'lucide-react';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { Outlet } from '../../types';
 
 interface NavbarProps {
@@ -29,30 +31,29 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <div className="flex items-center gap-2 shrink-0">
             {selectedOutlet && (
-              <button
+              <GlassButton
+                size="md"
+                material="tinted"
                 onClick={onSwitchOutlet}
-                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#EADFC8] text-xs text-[#5C4A3A] hover:border-[#6B4423] transition-all max-w-[200px]"
+                icon={<MapPin />}
+                iconPosition="start"
+                className="hidden sm:inline-flex max-w-[210px] border border-black/10 bg-white text-[#1d1d1f]"
                 title="Ganti Outlet"
               >
-                <svg className="w-3.5 h-3.5 text-[#6B4423] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                <span className="truncate font-medium">{selectedOutlet.name}</span>
-              </button>
+                <span className="truncate font-semibold">{selectedOutlet.name}</span>
+              </GlassButton>
             )}
 
-            <button
-              type="button"
+            <GlassButton
+              size="md"
+              material="tinted"
               aria-label="Buka Menu Utama"
               title="Menu Utama"
               onClick={onOpenMenu}
-              className="w-9 h-9 rounded-xl bg-[#F3E9DB] text-[#1A1614] hover:bg-[#EADFC8] active:scale-95 flex items-center justify-center transition border border-[#EADFC8] shadow-sm cursor-pointer"
+              className="w-10 !px-0 border border-black/10 bg-white text-[#1d1d1f]"
             >
-              <svg className="w-5 h-5 text-[#1A1614]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-              </svg>
-            </button>
+              <Menu />
+            </GlassButton>
           </div>
         </div>
       </div>

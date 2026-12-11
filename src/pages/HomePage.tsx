@@ -1,4 +1,12 @@
 import React, { useState, useMemo } from 'react';
+import { ArrowRight, ChevronDown, FileText, Menu, RefreshCw, Wifi } from 'lucide-react';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
+import {
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+  GlassButtonGroupSeparator
+} from '@/components/liquid-glass/glass-button-group';
+import { GlassTabs } from '@/components/liquid-glass/glass-tabs';
 import { Outlet, Product, CartItem } from '../types';
 import { useProducts } from '../hooks/useProducts';
 import { formatRupiah } from '../utils/formatters';
@@ -87,6 +95,14 @@ export const HomePage: React.FC<HomePageProps> = ({
       items: products.filter((p) => p.category_id === cat.id)
     })).filter((g) => g.items.length > 0);
   }, [products, categories, activeCategory, searchQuery]);
+
+  const categoryTabOptions = useMemo(
+    () => [
+      { value: 'all', label: 'Semua' },
+      ...categories.map((cat) => ({ value: cat.id, label: cat.name }))
+    ],
+    [categories]
+  );
 
   const handleCategoryClick = (catId: string) => {
     setActiveCategory(catId);
@@ -181,123 +197,73 @@ export const HomePage: React.FC<HomePageProps> = ({
     <div className="flex flex-col min-h-screen bg-white">
       {/* Sticky iOS 27 Liquid Glass Top Header */}
       <header className="sticky top-0 z-40 ios-glass-header">
-        {/* Row 1: Compact Minimal Top Bar (Menu + Outlet + Riwayat) */}
+        {/* Row 1: 40px Liquid Glass Top Bar (Menu + Outlet + Action Group) */}
         <div className="px-3.5 pt-2.5 pb-1.5 flex items-center gap-2">
           {/* Left: Circular Liquid Glass Menu Button */}
-          <button
-            type="button"
+          <GlassButton
+            size="md"
+            material="tinted"
             onClick={onOpenMenu}
             aria-label="Menu Utama"
             title="Menu Utama"
-            className="w-9 h-9 rounded-full ios-glass-pill text-[#1d1d1f] flex items-center justify-center shrink-0 active:scale-95 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007aff]/40"
+            className="w-10 !px-0 border border-black/10 bg-white text-[#1d1d1f]"
           >
-            <svg className="w-[17px] h-[17px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-          </button>
+            <Menu />
+          </GlassButton>
 
-          {/* Center: Compact Liquid Glass Capsule Outlet Pill */}
-          <button
-            type="button"
+          {/* Center: Liquid Glass Capsule Outlet Selector */}
+          <GlassButton
+            size="md"
+            material="tinted"
             onClick={onSwitchOutlet}
-            className="flex-1 min-w-0 h-10 rounded-full ios-glass-pill pl-3.5 pr-2 flex items-center justify-between gap-2 text-left active:scale-[0.98] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007aff]/40"
+            icon={<ChevronDown />}
+            className="flex-1 min-w-0 !justify-between border border-black/10 bg-white !px-3.5 text-[#1d1d1f]"
           >
-            <div className="min-w-0 flex-1">
-              <p className="text-[12.5px] font-extrabold text-[#1d1d1f] truncate leading-tight tracking-[-0.01em]">
-                {currentOutlet ? currentOutlet.name : 'Pilih Outlet'}
-              </p>
-              <p className="text-[10px] font-medium text-[#6e6e73] truncate leading-tight mt-0.5">
-                {currentOutlet ? currentOutlet.address : 'Ketuk untuk memilih outlet'}
-              </p>
-            </div>
-            <span className="w-6 h-6 rounded-full bg-black/[0.045] text-[#1659b7] flex items-center justify-center shrink-0">
-              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" />
-              </svg>
+            <span className="block max-w-[175px] truncate text-left text-[12.5px] font-extrabold tracking-[-0.01em]">
+              {currentOutlet ? currentOutlet.name : 'Pilih Outlet'}
             </span>
-          </button>
+          </GlassButton>
 
-          {/* Right: Compact Grouped Action Capsule (Refresh + Riwayat) */}
-          <div className="h-9 rounded-full ios-glass-pill px-1 flex items-center gap-0.5 shrink-0">
-            <button
-              type="button"
+          {/* Right: Grouped Liquid Glass Action Capsule (Refresh + Riwayat) */}
+          <GlassButtonGroup
+            size="md"
+            material="tinted"
+            aria-label="Aksi Cepat"
+            className="border border-black/10 bg-white text-[#1d1d1f]"
+          >
+            <GlassButtonGroupItem
               onClick={handleRefresh}
               aria-label="Refresh Menu"
               title="Refresh Menu"
-              className="w-7 h-7 rounded-full text-[#1d1d1f] hover:bg-black/[0.05] flex items-center justify-center active:scale-90 transition cursor-pointer focus:outline-none"
             >
-              <svg
-                className={`w-[15px] h-[15px] ${isRefreshing || isSyncing ? 'animate-spin text-[#007aff]' : ''}`}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-                />
-              </svg>
-            </button>
-
-            <span className="w-px h-3.5 bg-black/[0.08]" />
-
-            <button
-              type="button"
+              <RefreshCw
+                className={isRefreshing || isSyncing ? 'animate-spin text-[#1659b7]' : ''}
+              />
+            </GlassButtonGroupItem>
+            <GlassButtonGroupSeparator />
+            <GlassButtonGroupItem
               onClick={onOpenOrder}
               aria-label="Riwayat Pesanan"
               title="Riwayat & Lacak Pesanan"
-              className="w-7 h-7 rounded-full text-[#1d1d1f] hover:bg-black/[0.05] flex items-center justify-center active:scale-90 transition cursor-pointer focus:outline-none"
             >
-              <svg className="w-[15px] h-[15px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                />
-              </svg>
-            </button>
-          </div>
+              <FileText />
+            </GlassButtonGroupItem>
+          </GlassButtonGroup>
         </div>
 
-        {/* Row 2: Compact Category Tabs */}
+        {/* Row 2: Liquid Glass Category Tabs with Sliding Clear Lens */}
         <div className="px-3.5 py-1 overflow-x-auto no-scrollbar">
-          <div className="inline-flex items-center gap-0.5 p-0.5 rounded-full ios-glass-track w-max">
-            <button
-              type="button"
-              onClick={() => handleCategoryClick('all')}
-              className={`h-7 px-3 rounded-full text-[12px] whitespace-nowrap transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007aff]/40 ${
-                activeCategory === 'all'
-                  ? 'ios-glass-tab-active font-extrabold text-[#1d1d1f]'
-                  : 'font-semibold text-[#6e6e73] hover:text-[#1d1d1f]'
-              }`}
-            >
-              Semua
-            </button>
-
-            {categories.map((cat) => {
-              const isActive = activeCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => handleCategoryClick(cat.id)}
-                  className={`h-7 px-3 rounded-full text-[12px] whitespace-nowrap transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007aff]/40 ${
-                    isActive
-                      ? 'ios-glass-tab-active font-extrabold text-[#1d1d1f]'
-                      : 'font-semibold text-[#6e6e73] hover:text-[#1d1d1f]'
-                  }`}
-                >
-                  {cat.name}
-                </button>
-              );
-            })}
-          </div>
+          <GlassTabs
+            aria-label="Kategori Menu"
+            size="sm"
+            value={activeCategory}
+            onValueChange={handleCategoryClick}
+            options={categoryTabOptions}
+            className="w-max"
+          />
         </div>
 
-        {/* Row 3: Slim Search Capsule + Inline Fee/WiFi Quick Icons */}
+        {/* Row 3: 40px Search Capsule + Liquid Glass Info Fee & WiFi */}
         <div className="px-3.5 pt-1 pb-2.5 flex items-center gap-2">
           <div className="relative flex-1 flex items-center rounded-full ios-glass-search transition-all duration-200">
             <svg
@@ -313,7 +279,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari menu..."
-              className="w-full h-9 pl-8 pr-8 bg-transparent rounded-full text-[13px] font-medium text-[#1d1d1f] placeholder-[#8e8e93] focus:outline-none"
+              className="w-full h-10 pl-8 pr-8 bg-transparent rounded-full text-[13px] font-medium text-[#1d1d1f] placeholder-[#8e8e93] focus:outline-none"
             />
             {searchQuery && (
               <button
@@ -326,30 +292,25 @@ export const HomePage: React.FC<HomePageProps> = ({
             )}
           </div>
 
-          <button
-            type="button"
+          <GlassButton
+            size="md"
+            material="tinted"
             onClick={onOpenFee}
-            className="h-9 px-3 rounded-full ios-glass-pill text-[11.5px] font-bold text-[#1659b7] whitespace-nowrap shrink-0 active:scale-95 transition cursor-pointer focus:outline-none"
+            className="border border-[#bcd3f0] bg-[#eff5fd] !px-3.5 text-[12px] font-extrabold text-[#1659b7]"
           >
             Info Fee
-          </button>
+          </GlassButton>
 
-          <button
-            type="button"
+          <GlassButton
+            size="md"
+            material="tinted"
             onClick={onOpenWifi}
             aria-label="Password WiFi"
             title="Password WiFi"
-            className="w-9 h-9 rounded-full ios-glass-pill text-[#1d1d1f] flex items-center justify-center shrink-0 active:scale-95 transition cursor-pointer focus:outline-none"
+            className="w-10 !px-0 border border-black/10 bg-white text-[#1d1d1f]"
           >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"
-              />
-            </svg>
-          </button>
+            <Wifi />
+          </GlassButton>
         </div>
       </header>
 
@@ -421,13 +382,15 @@ export const HomePage: React.FC<HomePageProps> = ({
         )}
       </main>
 
-      {/* Floating Bottom Cart Bar (iOS 27 Liquid Glass Blue Capsule) */}
+      {/* Floating Bottom Cart Bar (WebGL2 Liquid Glass Royal Blue Capsule) */}
       {totalItems > 0 && (
         <div className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[416px] z-40">
-          <button
-            type="button"
+          <GlassButton
+            size="xl"
+            material="tinted"
             onClick={onOpenCart}
-            className="w-full min-h-[60px] rounded-full ios-glass-blue px-5 py-2.5 text-white flex items-center justify-between active:scale-[0.97] transition-all duration-200 cursor-pointer focus:outline-none"
+            icon={<ArrowRight />}
+            className="w-full !justify-between bg-[#1659b7] !px-5 text-white shadow-lg"
           >
             <div className="text-left">
               <span className="block text-[11px] font-bold text-white/90 leading-tight">
@@ -442,13 +405,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </span>
               </div>
             </div>
-
-            <span className="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center shrink-0">
-              <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.8" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </span>
-          </button>
+          </GlassButton>
         </div>
       )}
 

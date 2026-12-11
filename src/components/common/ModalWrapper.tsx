@@ -1,4 +1,6 @@
 import React, { useEffect } from 'react';
+import { X } from 'lucide-react';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 
 interface ModalWrapperProps {
   isOpen: boolean;
@@ -76,16 +78,15 @@ export const ModalWrapper: React.FC<ModalWrapperProps> = ({
               </div>
             </div>
 
-            <button
-              type="button"
+            <GlassButton
+              size="sm"
+              material="tinted"
               onClick={onClose}
-              className="w-8 h-8 rounded-full bg-[#f6f6f6] hover:bg-[#ececec] text-[#555555] flex items-center justify-center transition cursor-pointer"
+              className="w-8 !px-0 border border-black/10 bg-white text-[#555555]"
               aria-label="Tutup"
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
+              <X />
+            </GlassButton>
           </div>
         )}
 

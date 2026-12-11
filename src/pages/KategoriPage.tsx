@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { ChevronLeft } from 'lucide-react';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { CATEGORIES_DATA, PRODUCTS_DATA } from '../data/products';
 import { formatRupiah } from '../utils/formatters';
 import { Product, CartItem } from '../types';
@@ -60,15 +62,16 @@ export const KategoriPage: React.FC<KategoriPageProps> = ({
         /* Detailed view of products inside category */
         <div>
           <div className="flex items-center justify-between mb-4">
-            <button
+            <GlassButton
+              size="sm"
+              material="tinted"
               onClick={() => setSelectedCategoryDetail(null)}
-              className="text-xs text-[#6B4423] font-bold flex items-center gap-1.5 bg-white border border-[#EADFC8] px-3 py-1.5 rounded-xl shadow-xs hover:bg-[#FAF6F0] cursor-pointer"
+              icon={<ChevronLeft />}
+              iconPosition="start"
+              className="border border-black/10 bg-white text-[#1659b7] font-bold"
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
-              </svg>
-              <span>Semua Kategori</span>
-            </button>
+              Semua Kategori
+            </GlassButton>
             <span className="text-xs text-[#A08972] font-semibold">
               {categoryProducts.length} Menu
             </span>

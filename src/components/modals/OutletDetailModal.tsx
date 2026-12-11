@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { Check, Copy, ExternalLink, X } from 'lucide-react';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { Outlet } from '../../types';
 import { copyToClipboard } from '../../utils/formatters';
 
@@ -122,16 +124,15 @@ export const OutletDetailModal: React.FC<OutletDetailModalProps> = ({
             </div>
           </div>
 
-          <button
-            type="button"
+          <GlassButton
+            size="sm"
+            material="tinted"
             onClick={onClose}
             aria-label="Tutup"
-            className="w-8 h-8 rounded-full ios-glass-pill text-[#555555] hover:text-[#1d1d1f] flex items-center justify-center transition cursor-pointer focus:outline-none"
+            className="w-8 !px-0 border border-black/10 bg-white text-[#555555]"
           >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.3" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
+            <X />
+          </GlassButton>
         </div>
 
         {/* Body */}
@@ -181,26 +182,36 @@ export const OutletDetailModal: React.FC<OutletDetailModalProps> = ({
               </p>
             </div>
             <div className="flex items-center gap-2 pt-2 border-t border-black/[0.05]">
-              <button
-                type="button"
+              <GlassButton
+                size="md"
+                material="tinted"
                 onClick={handleCopy}
-                className="flex-1 h-9 px-3 rounded-full ios-glass-pill text-[#1659b7] text-[12px] font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer focus:outline-none"
+                icon={copied ? <Check /> : <Copy />}
+                iconPosition="start"
+                className="flex-1 border border-[#bcd3f0] bg-[#eff5fd] text-[12px] font-extrabold text-[#1659b7]"
               >
-                <span>{copied ? '✓ Tersalin' : 'Salin Alamat'}</span>
-              </button>
+                {copied ? 'Tersalin' : 'Salin Alamat'}
+              </GlassButton>
 
-              <a
-                href={
-                  currentOutletData.maps_url ||
-                  outlet.maps_url ||
-                  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(outlet.name)}`
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 h-9 px-3 rounded-full ios-glass-pill text-[#1d1d1f] text-[12px] font-extrabold transition flex items-center justify-center gap-1.5"
+              <GlassButton
+                asChild
+                size="md"
+                material="tinted"
+                icon={<ExternalLink />}
+                className="flex-1 border border-black/10 bg-white text-[12px] font-extrabold text-[#1d1d1f]"
               >
-                <span>Buka Maps ↗</span>
-              </a>
+                <a
+                  href={
+                    currentOutletData.maps_url ||
+                    outlet.maps_url ||
+                    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(outlet.name)}`
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Buka Maps
+                </a>
+              </GlassButton>
             </div>
           </div>
 
@@ -240,16 +251,17 @@ export const OutletDetailModal: React.FC<OutletDetailModalProps> = ({
 
         {/* Footer CTA */}
         <div className="p-4 border-t border-black/[0.06]">
-          <button
-            type="button"
+          <GlassButton
+            size="lg"
+            material="tinted"
             onClick={() => {
               onSelect(currentOutletData || outlet);
               onClose();
             }}
-            className="w-full h-12 rounded-full ios-glass-blue text-white text-[14px] font-extrabold active:scale-[0.98] transition cursor-pointer focus:outline-none"
+            className="w-full bg-[#1659b7] text-white font-extrabold"
           >
             Pilih Outlet Ini
-          </button>
+          </GlassButton>
         </div>
       </div>
     </div>

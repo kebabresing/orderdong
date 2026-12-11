@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { X } from 'lucide-react';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { formatRupiah } from '../utils/formatters';
 
 interface RealtimeOrder {
@@ -119,12 +121,14 @@ export const OrderPage: React.FC = () => {
               required
               className="flex-1 min-w-0 border-0 bg-transparent py-2.5 pr-2 text-sm font-semibold text-[#1A1614] placeholder-[#D2B996] outline-none"
             />
-            <button
+            <GlassButton
               type="submit"
-              className="bg-[#6B4423] hover:bg-[#5C4A3A] text-white px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm shrink-0 shadow-xs transition-colors active:scale-95 cursor-pointer"
+              size="md"
+              material="tinted"
+              className="bg-[#1659b7] text-white font-bold"
             >
               Cek Status
-            </button>
+            </GlassButton>
           </div>
         </form>
       </div>
@@ -245,12 +249,15 @@ export const OrderPage: React.FC = () => {
           <div className="bg-white rounded-3xl p-5 w-full max-w-sm relative z-10 border border-[#EADFC8] shadow-2xl">
             <div className="flex items-center justify-between pb-3 border-b border-[#EADFC8] mb-3">
               <h3 className="font-bold text-sm text-[#1A1614]">Detail Pesanan Real-time</h3>
-              <button
+              <GlassButton
+                size="sm"
+                material="tinted"
                 onClick={() => setSelectedDetailOrder(null)}
-                className="w-7 h-7 rounded-full bg-[#FAF6F0] flex items-center justify-center text-[#5C4A3A] cursor-pointer"
+                aria-label="Tutup"
+                className="w-8 !px-0 border border-black/10 bg-white text-[#555555]"
               >
-                ✕
-              </button>
+                <X />
+              </GlassButton>
             </div>
 
             <div className="space-y-3 text-xs">
@@ -280,12 +287,14 @@ export const OrderPage: React.FC = () => {
               </div>
             </div>
 
-            <button
+            <GlassButton
+              size="lg"
+              material="tinted"
               onClick={() => setSelectedDetailOrder(null)}
-              className="w-full mt-4 py-2.5 bg-[#1A1614] text-white rounded-xl text-xs font-semibold cursor-pointer"
+              className="w-full mt-4 bg-[#1659b7] text-white font-extrabold"
             >
               Tutup
-            </button>
+            </GlassButton>
           </div>
         </div>
       )}

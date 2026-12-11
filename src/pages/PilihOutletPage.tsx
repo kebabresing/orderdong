@@ -1,4 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { ArrowLeft, LocateFixed, RotateCcw, Search } from 'lucide-react';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
+import { GlassTabs } from '@/components/liquid-glass/glass-tabs';
 import { Outlet } from '../types';
 import { OUTLETS_DATA } from '../data/outlets';
 import { useLocation } from '../hooks/useLocation';
@@ -178,25 +181,24 @@ export const PilihOutletPage: React.FC<PilihOutletPageProps> = ({
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
-      {/* Sticky Top Header (Flappyyu Style: Back arrow left, centered bold title) */}
+      {/* Sticky Top Header (40px Liquid Glass Back Button) */}
       <header className="sticky top-0 z-30 bg-white border-b border-[#ececec] px-4 h-14 flex items-center justify-between">
-        <button
-          type="button"
+        <GlassButton
+          size="md"
+          material="tinted"
           onClick={onBackToHome}
-          className="w-9 h-9 rounded-full flex items-center justify-center text-[#1f1f1f] hover:bg-[#f6f6f6] transition cursor-pointer"
           aria-label="Kembali"
+          className="w-10 !px-0 border border-black/10 bg-white text-[#1f1f1f]"
         >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.3" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-          </svg>
-        </button>
+          <ArrowLeft />
+        </GlassButton>
         <h1 className="text-[16px] font-extrabold text-[#1f1f1f]">Pilih Outlet</h1>
-        <div className="w-9" />
+        <div className="w-10" />
       </header>
 
       {/* Search + Geolocation Controls */}
       <div className="px-4 pt-4 pb-3 border-b border-[#f0f0f0] bg-white space-y-3">
-        {/* Pill Search Bar with Right Royal Blue Magnifying Glass Circle */}
+        {/* Pill Search Bar with Right Liquid Glass Royal Blue Search Button */}
         <div className="relative flex items-center">
           <input
             type="search"
@@ -205,49 +207,40 @@ export const PilihOutletPage: React.FC<PilihOutletPageProps> = ({
             placeholder="Cari nama atau alamat outlet"
             className="w-full h-11 pl-4 pr-12 rounded-full bg-[#f3f3f3] border border-[#e8e8e8] text-[13px] font-semibold text-[#1f1f1f] placeholder-[#9a9a9a] focus:outline-none focus:border-[#1659b7] focus:bg-white transition"
           />
-          <button
-            type="button"
+          <GlassButton
+            size="sm"
+            material="tinted"
             aria-label="Cari outlet"
-            className="absolute right-1.5 w-8 h-8 rounded-full bg-[#1659b7] hover:bg-[#124a9a] text-white flex items-center justify-center shadow-xs transition cursor-pointer"
+            className="!absolute right-1.5 w-8 !px-0 bg-[#1659b7] text-white"
           >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.4" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-          </button>
+            <Search />
+          </GlassButton>
         </div>
 
-        {/* Soft Blue Pill: Gunakan lokasi saya */}
+        {/* Liquid Glass Pill: Gunakan lokasi saya */}
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <button
-            type="button"
+          <GlassButton
+            size="md"
+            material="tinted"
             disabled={location.status === 'requesting'}
             onClick={() => {
               setSelectedCityName(null);
               requestLocation(true);
             }}
-            className="h-9 px-4 rounded-full border border-[#bcd3f0] bg-[#eff5fd] hover:bg-[#e1edfc] text-[#1659b7] text-[12px] font-extrabold inline-flex items-center gap-1.5 active:scale-95 transition cursor-pointer disabled:opacity-60"
-          >
-            <svg
-              className={`w-4 h-4 ${location.status === 'requesting' ? 'animate-spin' : ''}`}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2.2"
-                d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            icon={
+              <LocateFixed
+                className={location.status === 'requesting' ? 'animate-spin' : ''}
               />
-            </svg>
-            <span>
-              {location.status === 'requesting'
-                ? 'Mendeteksi lokasi...'
-                : location.status === 'granted' && !selectedCityName
-                ? 'Perbarui lokasi saya'
-                : 'Gunakan lokasi saya'}
-            </span>
-          </button>
+            }
+            iconPosition="start"
+            className="border border-[#bcd3f0] bg-[#eff5fd] text-[12.5px] font-extrabold text-[#1659b7]"
+          >
+            {location.status === 'requesting'
+              ? 'Mendeteksi lokasi...'
+              : location.status === 'granted' && !selectedCityName
+              ? 'Perbarui lokasi saya'
+              : 'Gunakan lokasi saya'}
+          </GlassButton>
 
           {location.status === 'granted' && (
             <div className="flex items-center gap-2 text-[11px] font-bold text-[#1659b7]">
@@ -255,16 +248,19 @@ export const PilihOutletPage: React.FC<PilihOutletPageProps> = ({
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 {selectedCityName ? selectedCityName : 'GPS Aktif'}
               </span>
-              <button
-                type="button"
+              <GlassButton
+                size="sm"
+                material="tinted"
                 onClick={() => {
                   setSelectedCityName(null);
                   clearLocation();
                 }}
-                className="text-[#867e80] hover:text-[#bf1926] underline cursor-pointer"
+                icon={<RotateCcw />}
+                iconPosition="start"
+                className="border border-black/10 bg-white text-[11.5px] text-[#555555]"
               >
                 Reset
-              </button>
+              </GlassButton>
             </div>
           )}
         </div>
@@ -296,25 +292,17 @@ export const PilihOutletPage: React.FC<PilihOutletPageProps> = ({
 
             {showTroubleshootGuide && (
               <div className="mt-2 bg-white rounded-lg border border-[#ececec] p-2.5 text-[#1f1f1f]">
-                <div className="flex gap-3 border-b border-[#ececec] pb-1.5 mb-2">
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('ios')}
-                    className={`text-[11px] font-extrabold cursor-pointer ${
-                      activeTab === 'ios' ? 'text-[#1659b7]' : 'text-[#867e80]'
-                    }`}
-                  >
-                    iPhone (Safari)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('android')}
-                    className={`text-[11px] font-extrabold cursor-pointer ${
-                      activeTab === 'android' ? 'text-[#1659b7]' : 'text-[#867e80]'
-                    }`}
-                  >
-                    Android (Chrome)
-                  </button>
+                <div className="mb-2.5">
+                  <GlassTabs
+                    aria-label="Panduan Sistem Operasi"
+                    size="sm"
+                    value={activeTab}
+                    onValueChange={setActiveTab}
+                    options={[
+                      { value: 'ios', label: 'iPhone (Safari)' },
+                      { value: 'android', label: 'Android (Chrome)' }
+                    ]}
+                  />
                 </div>
                 {activeTab === 'ios' ? (
                   <ol className="list-decimal pl-4 space-y-1 text-[11px] text-[#555]">

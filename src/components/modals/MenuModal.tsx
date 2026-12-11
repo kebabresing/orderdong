@@ -1,4 +1,5 @@
 import React from 'react';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { ModalWrapper } from '../common/ModalWrapper';
 import { Outlet } from '../../types';
 
@@ -188,13 +189,14 @@ export const MenuModal: React.FC<MenuModalProps> = ({
         ))}
       </div>
 
-      <button
+      <GlassButton
+        size="lg"
+        material="tinted"
         onClick={onClose}
-        type="button"
-        className="w-full h-11 rounded-[8px] bg-[#1659b7] hover:bg-[#124a9a] text-white text-[14px] font-extrabold transition cursor-pointer"
+        className="w-full bg-[#1659b7] text-white font-extrabold"
       >
         Tutup Menu
-      </button>
+      </GlassButton>
     </ModalWrapper>
   );
 };

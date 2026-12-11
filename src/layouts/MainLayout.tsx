@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { ArrowLeft } from 'lucide-react';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { NavTab } from '../components/common/BottomNav';
 import { HomePage } from '../pages/HomePage';
 import { PilihOutletPage } from '../pages/PilihOutletPage';
@@ -139,18 +141,17 @@ export const MainLayout: React.FC = () => {
         {activeTab === 'loyalty' && (
           <div>
             <header className="sticky top-0 z-30 bg-white border-b border-[#ececec] px-4 h-14 flex items-center justify-between">
-              <button
-                type="button"
+              <GlassButton
+                size="md"
+                material="tinted"
                 onClick={() => handleSelectTab('home')}
-                className="w-9 h-9 rounded-full flex items-center justify-center text-[#1f1f1f] hover:bg-[#f6f6f6] transition cursor-pointer"
                 aria-label="Kembali"
+                className="w-10 !px-0 border border-black/10 bg-white text-[#1f1f1f]"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                </svg>
-              </button>
+                <ArrowLeft />
+              </GlassButton>
               <h1 className="text-[16px] font-extrabold text-[#1f1f1f]">Loyalty Card</h1>
-              <div className="w-9" />
+              <div className="w-10" />
             </header>
             <LoyaltyPage />
           </div>
@@ -159,18 +160,17 @@ export const MainLayout: React.FC = () => {
         {activeTab === 'order' && (
           <div>
             <header className="sticky top-0 z-30 bg-white border-b border-[#ececec] px-4 h-14 flex items-center justify-between">
-              <button
-                type="button"
+              <GlassButton
+                size="md"
+                material="tinted"
                 onClick={() => handleSelectTab('home')}
-                className="w-9 h-9 rounded-full flex items-center justify-center text-[#1f1f1f] hover:bg-[#f6f6f6] transition cursor-pointer"
                 aria-label="Kembali"
+                className="w-10 !px-0 border border-black/10 bg-white text-[#1f1f1f]"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                </svg>
-              </button>
+                <ArrowLeft />
+              </GlassButton>
               <h1 className="text-[16px] font-extrabold text-[#1f1f1f]">Riwayat & Lacak Pesanan</h1>
-              <div className="w-9" />
+              <div className="w-10" />
             </header>
             <OrderPage />
           </div>

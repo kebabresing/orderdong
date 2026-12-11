@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { ModalWrapper } from '../common/ModalWrapper';
 import { FAQ_DATA } from '../../data/faq';
 
@@ -58,13 +59,14 @@ export const FaqModal: React.FC<FaqModalProps> = ({ isOpen, onClose }) => {
         })}
       </div>
 
-      <button
+      <GlassButton
+        size="lg"
+        material="tinted"
         onClick={onClose}
-        type="button"
-        className="w-full py-3 rounded-xl bg-[#1A1614] text-white text-sm font-semibold hover:bg-[#2A221C] transition cursor-pointer"
+        className="w-full bg-[#1659b7] text-white font-extrabold"
       >
         Tutup
-      </button>
+      </GlassButton>
     </ModalWrapper>
   );
 };

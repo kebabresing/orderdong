@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { Check, Copy } from 'lucide-react';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { ModalWrapper } from '../common/ModalWrapper';
 import { WIFI_PASSWORDS } from '../../data/wifi';
 import { APP_CONFIG } from '../../data/config';
@@ -76,32 +78,16 @@ export const WifiModal: React.FC<WifiModalProps> = ({ isOpen, onClose }) => {
           <span className="font-bold text-lg text-[#1A1614] tracking-wide font-mono">
             {todayWifi.password}
           </span>
-          <button
-            type="button"
+          <GlassButton
+            size="sm"
+            material="tinted"
             onClick={() => handleCopy(todayWifi.password, true)}
-            className="px-3 py-1.5 rounded-xl bg-[#1A1614] text-white text-xs font-semibold hover:bg-[#2A221C] transition active:scale-95 flex items-center gap-1.5 shrink-0 cursor-pointer"
+            icon={copied ? <Check /> : <Copy />}
+            iconPosition="start"
+            className="bg-[#1659b7] text-white font-bold"
           >
-            {copied ? (
-              <>
-                <svg className="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
-                </svg>
-                <span>Tersalin!</span>
-              </>
-            ) : (
-              <>
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"
-                  />
-                </svg>
-                <span>Salin</span>
-              </>
-            )}
-          </button>
+            {copied ? 'Tersalin!' : 'Salin'}
+          </GlassButton>
         </div>
       </div>
 
@@ -170,13 +156,14 @@ export const WifiModal: React.FC<WifiModalProps> = ({ isOpen, onClose }) => {
         })}
       </div>
 
-      <button
+      <GlassButton
+        size="lg"
+        material="tinted"
         onClick={onClose}
-        type="button"
-        className="w-full py-3 rounded-xl bg-[#1A1614] text-white text-sm font-semibold hover:bg-[#2A221C] transition mt-4 cursor-pointer"
+        className="w-full mt-4 bg-[#1659b7] text-white font-extrabold"
       >
         Tutup
-      </button>
+      </GlassButton>
     </ModalWrapper>
   );
 };

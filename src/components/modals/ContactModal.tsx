@@ -1,4 +1,5 @@
 import React from 'react';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { ModalWrapper } from '../common/ModalWrapper';
 import { APP_CONFIG } from '../../data/config';
 
@@ -68,13 +69,14 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
         </a>
       </div>
 
-      <button
+      <GlassButton
+        size="lg"
+        material="tinted"
         onClick={onClose}
-        type="button"
-        className="w-full py-3 rounded-xl bg-[#FAF6F0] text-[#5C4A3A] text-sm font-semibold hover:bg-[#EADFC8] transition cursor-pointer"
+        className="w-full bg-[#1659b7] text-white font-extrabold"
       >
         Tutup
-      </button>
+      </GlassButton>
     </ModalWrapper>
   );
 };

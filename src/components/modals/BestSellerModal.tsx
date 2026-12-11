@@ -1,4 +1,5 @@
 import React from 'react';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { ModalWrapper } from '../common/ModalWrapper';
 import { BEST_SELLERS_DATA } from '../../data/bestsellers';
 import { Product } from '../../types';
@@ -85,13 +86,14 @@ export const BestSellerModal: React.FC<BestSellerModalProps> = ({
         })}
       </div>
 
-      <button
+      <GlassButton
+        size="lg"
+        material="tinted"
         onClick={onClose}
-        type="button"
-        className="w-full py-3 rounded-xl bg-[#1A1614] text-white text-sm font-semibold hover:bg-[#2A221C] transition mt-4 cursor-pointer"
+        className="w-full mt-4 bg-[#1659b7] text-white font-extrabold"
       >
         Tutup
-      </button>
+      </GlassButton>
     </ModalWrapper>
   );
 };

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 
 interface LoyaltyTier {
   name: string;
@@ -133,12 +134,14 @@ export const LoyaltyPage: React.FC = () => {
             required
             className="flex-1 min-w-0 border-0 bg-transparent py-2.5 px-4 text-sm sm:text-base font-medium text-[#1A1614] placeholder-[#C4B09A] outline-none"
           />
-          <button
+          <GlassButton
             type="submit"
-            className="bg-[#6B4423] hover:bg-[#5C4A3A] text-white px-5 py-2.5 rounded-full font-semibold text-xs sm:text-sm shrink-0 transition-colors shadow-xs active:scale-95 cursor-pointer"
+            size="md"
+            material="tinted"
+            className="bg-[#1659b7] text-white font-bold"
           >
             Cek Rank
-          </button>
+          </GlassButton>
         </div>
       </form>
 
