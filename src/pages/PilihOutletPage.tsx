@@ -34,8 +34,15 @@ const POPULAR_CITIES = [
   { name: 'Semarang', fullName: 'Semarang', lat: -6.9667, lng: 110.4167 },
   { name: 'Yogyakarta', fullName: 'Yogyakarta', lat: -7.7956, lng: 110.3695 },
   { name: 'Medan', fullName: 'Medan', lat: 3.5952, lng: 98.6722 },
+  { name: 'Batam', fullName: 'Batam', lat: 1.0456, lng: 104.0305 },
+  { name: 'Palembang', fullName: 'Palembang', lat: -2.9761, lng: 104.7754 },
+  { name: 'Pekanbaru', fullName: 'Pekanbaru', lat: 0.5071, lng: 101.4478 },
+  { name: 'Balikpapan', fullName: 'Balikpapan', lat: -1.2379, lng: 116.8529 },
+  { name: 'Samarinda', fullName: 'Samarinda', lat: -0.5022, lng: 117.1536 },
+  { name: 'Manado', fullName: 'Manado', lat: 1.4748, lng: 124.8421 },
   { name: 'Bali', fullName: 'Denpasar / Bali', lat: -8.6705, lng: 115.2126 },
-  { name: 'Makassar', fullName: 'Makassar', lat: -5.1477, lng: 119.4327 }
+  { name: 'Makassar', fullName: 'Makassar', lat: -5.1477, lng: 119.4327 },
+  { name: 'Karawang', fullName: 'Karawang', lat: -6.3227, lng: 107.3376 }
 ];
 
 export const PilihOutletPage: React.FC<PilihOutletPageProps> = ({
